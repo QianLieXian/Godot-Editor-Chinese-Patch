@@ -2,7 +2,14 @@
 param([Parameter(Position=0)][string]$Project, [switch]$PickProject, [switch]$VerifyOnly)
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
-function Get-Sha([string]$Name) { (Get-FileHash -LiteralPath $Name -Algorithm SHA256).Hash.ToLowerInvariant() }
+function Get-Sha([string]$Name) {
+    $digest=[Security.Cryptography.SHA256]::Create()
+    try {
+        $stream=[IO.File]::OpenRead($Name)
+        try { return [BitConverter]::ToString($digest.ComputeHash($stream)).Replace('-','').ToLowerInvariant() }
+        finally { $stream.Dispose() }
+    } finally { $digest.Dispose() }
+}
 function Write-Utf8([string]$Path,[string]$Value) { [IO.File]::WriteAllText($Path,$Value,[Text.UTF8Encoding]::new($false)) }
 function Set-LocalSettings([string]$Portable) {
     $policy=[ordered]@{

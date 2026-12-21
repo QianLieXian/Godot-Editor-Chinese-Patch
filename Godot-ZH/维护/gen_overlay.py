@@ -27,7 +27,7 @@ for d,t in source.items():
  final=set(translated_official[d])
  revisions=0
  for s,tr in edits[d].items():
-  context,msgid=s.split('\t',1) if '\t' in s else ('',s)
+  context,msgid=s.split('\t',1) if d != 'doc' and '\t' in s else ('',s)
   k=context,msgid
   if k not in t or t[k].msgid_plural:errors.append((d,'unknown or plural',s[:60]));continue
   if not tr.strip() or format_tokens(msgid)!=format_tokens(tr):errors.append((d,'format',s[:120]));continue

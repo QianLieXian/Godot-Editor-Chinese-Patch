@@ -46,7 +46,7 @@ func _initialize() -> void:
 			_fail("No official zh_Hans translations loaded for " + group, ci)
 			return
 		for raw: String in records:
-			var fields := raw.split("\t", true, 1)
+			var fields := raw.split("\t", true, 1) if group != "doc" else PackedStringArray([raw])
 			var context := StringName(fields[0]) if fields.size() == 2 else &""
 			var source := StringName(fields[-1])
 			var dest := StringName(records[raw])

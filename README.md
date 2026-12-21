@@ -1,57 +1,43 @@
-# Godot 4.8 编辑器简体中文汉化补全补丁
+# Godot 4.8 编辑器简体中文补全补丁
 
-**[下载最新正式版](https://github.com/QianLieXian/Godot-Editor-Chinese-Patch/releases/latest)** · [下载匹配的官方 Godot](https://godotengine.org/download/archive/4.8-stable/) · [提交漏译与问题](https://github.com/QianLieXian/Godot-Editor-Chinese-Patch/issues/new)
+[下载补丁](https://github.com/QianLieXian/Godot-Editor-Chinese-Patch/releases/latest) · [下载原版 Godot](https://godotengine.org/download/archive/4.8-stable/) · [报告漏译或启动问题](https://github.com/QianLieXian/Godot-Editor-Chinese-Patch/issues/new)
 
-Godot 4.8 Editor Simplified Chinese Patch for Windows x64. Community localization overlay for the official standard editor; no modified executable.
+适用于 **Godot 4.8-stable Windows x64 标准版**，不支持 .NET、ARM64 或其他版本。补丁不包含 Godot 本体，也不修改原版 EXE。
 
-适配官方 Godot 4.8-stable Windows x64 **标准版**（非 .NET）。这是外部启动补丁，不附带原版 Godot 或完整游戏工程。
+Simplified Chinese localization supplement for the Godot 4.8 Windows x64 standard editor.
 
-## v1.1.0：补译词表以外的下拉选项和悬停提示
+## 安装和使用
 
-v1.0.0 的覆盖率只针对官方词表。原版 Godot 有些控件直接显示英文，不查询这些词表。本版增加运行时显示层补译：
+1. 解压官方 Godot Windows x64 标准版。
+2. 将补丁 ZIP 完整解压到原版 EXE 所在的可写目录。升级前先退出 Godot，再覆盖旧补丁。
+3. 双击 `用汉化打开项目.bat` 选择 `project.godot`，也可以把项目文件夹或 `project.godot` 拖到 `启动汉化.bat` 上。直接双击后者只会打开项目管理器。
 
-- 检视器的旋转编辑模式显示「欧拉角／四元数／基矩阵」；自动翻译显示「继承／始终／禁用」；物理插值显示「继承／开启／关闭」。
-- 检视器中「可见性」等组的普通悬停提示不再回显英文。项目设置、编辑器设置等树形菜单的同类提示，也会在能确定与中文标题等义时替换。
-- 按 4.8-stable 引擎实际暴露的类型审阅 **723 项**数值枚举和位标志定义，涉及节点、资源、项目设置及编辑器设置。整理 **1,083 个**不同选项标签，其中 **963 个**显示方式与英文原文不同；其余保留数字、轴向、代码符号或标准名称。不修改选项的数值、ID、项目文件、撤销行为和自定义字符串选项。
+从项目管理器点「编辑」会另起一个进程，不会带上补译脚本。要完整加载补译，请用上面的 BAT 打开项目。
 
-升级前请关闭旧的汉化进程，把正式版 ZIP 完整解压到原版 EXE 旁，同名文件覆盖即可。仍使用原来的 BAT。
+首次启动会创建约 160 MB 的原版副本。卸载时移除两个 BAT 和 `Godot-ZH` 目录即可；如需保留补丁使用的编辑器设置，先备份其中的 `editor_data`。
 
-## 安装与启动
-1. 从 [Godot 官方归档](https://godotengine.org/download/archive/4.8-stable/) 获取 Windows x86_64 标准版并解压。
-2. 把本 ZIP 解压到 Godot 原版 EXE 同一个可写文件夹。不要把 EXE 放进 `Godot-ZH`。
-3. 双击 **启动汉化.bat** 打开汉化项目管理器。把 `project.godot` 或项目目录拖到同一 BAT 上，可直接启动带补译词表的编辑器；也可双击 **用汉化打开项目.bat** 选文件。
+## 补了哪些内容
 
-**打开项目请用 BAT 或拖拽。** Godot 的项目管理器用「编辑」按钮另起进程时，没有传递本补丁的脚本参数；直接从项目管理器进入，只会保留官方简中和本地化属性设置，不会加载额外补译。正常运行自己的项目也不会带上这套译文。
+- 补齐内置类参考和通用控件词表中的缺译，修订部分界面和属性译名。
+- 补译检视器、项目设置、编辑器设置中的原生数值选项、标志复选框及部分内置悬停提示。
+- 将检视器的属性名称样式设为「本地化」。类名、API 标识符、代码示例和项目自定义文本保留原样。
 
-## 为什么截图里的属性默认是英文？
-Godot 4.8 编辑器默认以英文标题样式显示属性名，即使界面已选中文。补丁在自己的配置里把检视器属性名预设为「本地化」，同时启用编辑器/项目设置的本地化。Node2D、GDScript、API 标识符和项目自定义文本不翻译。
+[词表覆盖统计](Godot-ZH/data/coverage.json)只统计收录的官方词条，不代表所有编辑器页面都已汉化。不包含第三方插件或系统对话框，也不会影响项目本身的语言。
 
-## 覆盖与未覆盖
-- 编辑器专用词表：6,583 / 6,583；属性词表：4,461 / 4,461。两表已有官方译文，此版本在保留官方术语体系的前提下调整了 11 处原本未汉化或显示不统一的词。
-- 通用控件词表：从 73 / 160 补齐到 160 / 160。新增 87 条，其中 25 条原来能从编辑器词表回退取到中文。重点覆盖选色器、调色板、文件对话框和图编辑器辅助提示。
-- 内置类参考：接着 v0.1 补完了剩余 **1,029 条**，合计补译 1,069 条，覆盖 **24,695 / 24,695**。核对结果见 `Godot-ZH/data/coverage.json`。以上四张官方词表均无空缺；这不等于未收录的硬编码提示、第三方插件、操作系统对话框以及用户项目文字也已汉化。代码标识符与代码示例不改。
+## 汉化原理
 
-## 原版和隐私
-BAT 会按文件大小与 SHA-256 在同目录识别匹配的原版。生成的是字节完全相同的副本，保留签名；运行时才通过 Godot 的翻译域接口加载外部词表。不联网、不修改原 EXE，不改原版编辑器的全局设置，不往你的项目安装插件。Godot 本身的项目导入与编辑行为照常。
+**启动层。** [Start.ps1](Godot-ZH/Start.ps1) 按文件大小和 SHA-256 识别匹配的官方 EXE，将未经修改的副本放进独立目录。用 `_sc_` 启用便携配置，设置 `zh_Hans` 和本地化属性名，再用 `--language zh_Hans --script` 启动编辑器。原版全局设置不变，启动器不会联网下载文件。
 
-第一次运行需要约 160 MB 存储空间（原版副本及便携配置）。如果不再使用，关闭 Godot 后移走两个 BAT 和 `Godot-ZH` 文件夹即可；需要保留汉化副本的主题、最近项目等设置时，请先备份其中的 `editor_data`。
+**词表层。** [Overlay.gd](Godot-ZH/Overlay.gd) 在官方简中词表加载后，读取 [overlay.json](Godot-ZH/data/overlay.json)，通过 Godot 的翻译域接口补充或修订词条。按原文和语境匹配，不重新打包 EXE。编辑器和通用控件走 `godot.editor`，属性走 `godot.properties`，类参考走 `godot.documentation`。
 
-原版官方 Windows x64 EXE SHA-256：
-```
-8c7728414c31641c0ce9411dc0e00f2f06915890d7fbf94e63b6592379ee491c
-```
+**控件层。** 有些原生下拉框、复选框和提示不查词表。[InspectorZh.gd](Godot-ZH/InspectorZh.gd) 在控件创建后，核对属性类型、原标签和选项的数字值，再通过 [inspector.json](Godot-ZH/data/inspector.json) 替换显示文字。字符串选项、数值、ID、项目属性和富文本帮助引用不改。
 
-## 词表来源
-- [Godot 4.8 源码及官方翻译](https://github.com/godotengine/godot/tree/4.8-stable)；[官方词表提取模板](https://github.com/godotengine/godot-editor-l10n/tree/39ff6eadd580457fe947dfbc35c860f62aeed04e)。
-- 补丁沿用官方词表，新增译文按原文和界面语境逐条校对，未调用外部机翻。保留占位符与文档引用标签。
+## 如何维护译文
 
-## 验证范围
-- 按官方模板逐项核对键、语境、格式占位符和文档标记。
-- 使用官方同版本 Godot 的 Linux 构建分别执行项目管理器、编辑器的无头启动测试，逐条回读 1,167 项补译或修订，并检查 15 项官方检视器词条。上一版还实例化过 Node2D 检视器，验证位置、旋转、缩放、偏斜、Z 索引、Z 为相对量、启用 Y 排序七项均为中文。
-- v1.1.0 在同版引擎中实例化真实检视器，回归检查下拉按钮、鼠标按键标志、分组提示、选择后的数值和自定义字符串枚举。启动器新增对额外词表的 SHA-256 校验。尚未做 Windows 实机界面全量回归。
+1. 固定原版版本以及对应的 [官方翻译源码](https://github.com/godotengine/godot/tree/4.8-stable) 和 [POT 模板](https://github.com/godotengine/godot-editor-l10n/tree/39ff6eadd580457fe947dfbc35c860f62aeed04e)。按 `msgctxt + msgid` 对照模板与简中 PO；同一个英文词出现在不同语境时，分别处理。
+2. 界面和控件补译写入 `Godot-ZH/维护/edits.json`，类参考补译写入 `doc_rows.txt`。保留格式占位符、引用标签、API 名称和代码。用 `gen_overlay.py` 生成补丁词表并检查缺项。生成脚本会输出独立的清单，合并到当前打包目录时不要覆盖另一个词表的校验字段。
+3. 没走翻译域的控件，先用同版引擎导出属性清单，再维护选项译文和语境覆盖，用 `build_inspector.py` 重新生成检视器词表。两份词表修改后分别更新 `manifest.json` 里的校验值。
 
-## 问题反馈
-请附上 Godot 版本、打开方式、英文原文或出问题的界面截图；打不开时请附上 BAT 显示的报错。
+[维护说明](Godot-ZH/%E7%BB%B4%E6%8A%A4/%E8%AF%B4%E6%98%8E.md)包含生成命令和校验步骤。更换 Godot 版本时，应重新提取词表、核对属性定义并测试启动，不要只改版本号或 EXE 校验值。
 
-## 上游与致谢
-这是独立社区补丁，非 Godot 官方发行。官方词表及引用自上游的文档归 Godot 贡献者所有，见 [Godot 上游 MIT 许可证](GODOT-LICENSE.txt)；此仓库不附带官方 EXE。
+这是社区补丁，非 Godot 官方发行。[Godot 上游许可证](GODOT-LICENSE.txt)。

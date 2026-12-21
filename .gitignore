@@ -1,0 +1,7 @@
+Godot-ZH/Godot-*/
+editor_data/
+.godot/
+*.exe
+*.dll
+*.pck
+__pycache__/

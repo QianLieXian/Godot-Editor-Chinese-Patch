@@ -1,0 +1,1894 @@
+{
+  "context": {
+    "AnimationPlayer/playback_auto_capture_transition_type": {
+      "Back": "回弹"
+    },
+    "BaseMaterial3D/cull_mode": {
+      "Back": "背面",
+      "Disabled": "禁用",
+      "Front": "正面"
+    },
+    "CanvasItem/clip_children": {
+      "Clip + Draw": "裁剪并绘制",
+      "Clip Only": "仅裁剪",
+      "Disabled": "禁用"
+    },
+    "EditorSettings/interface/inspector/default_property_name_style": {
+      "Localized (e.g. \"Z Index\")": "本地化（如「Z 索引」）"
+    },
+    "LookAtModifier3D/transition_type": {
+      "Back": "回弹"
+    },
+    "Node/auto_translate_mode": {
+      "Always": "始终",
+      "Disabled": "禁用",
+      "Inherit": "继承"
+    },
+    "Node/physics_interpolation_mode": {
+      "Inherit": "继承",
+      "Off": "关闭",
+      "On": "开启"
+    },
+    "Node/process_thread_messages": {
+      "Physics Process": "物理处理",
+      "Process": "普通处理"
+    },
+    "Node3D/rotation_edit_mode": {
+      "Basis": "基矩阵",
+      "Euler": "欧拉角",
+      "Quaternion": "四元数"
+    },
+    "ProjectSettings/display/window/size/mode": {
+      "Maximized": "最大化",
+      "Minimized": "最小化"
+    },
+    "VisualShaderNodeFloatFunc/function": {
+      "Round": "四舍五入"
+    },
+    "VisualShaderNodeVectorFunc/function": {
+      "Round": "四舍五入"
+    },
+    "VisualShaderNodeVectorOp/operator": {
+      "Cross": "叉积"
+    }
+  },
+  "settings": {
+    "EditorSettings/editors/3d/freelook/freelook_activation_modifier": [
+      2,
+      "None,Shift,Alt,Meta,Ctrl"
+    ],
+    "EditorSettings/editors/3d/freelook/freelook_navigation_scheme": [
+      2,
+      "Default,Partially Axis-Locked (id Tech),Fully Axis-Locked (Minecraft)"
+    ],
+    "EditorSettings/editors/3d/navigation/navigation_scheme": [
+      2,
+      "Godot:0,Maya:1,Modo:2,Tablet/Trackpad:4,Custom:3"
+    ],
+    "EditorSettings/editors/3d/navigation/orbit_mouse_button": [
+      2,
+      "Left Mouse,Middle Mouse,Right Mouse,Mouse Button 4,Mouse Button 5"
+    ],
+    "EditorSettings/editors/3d/navigation/pan_mouse_button": [
+      2,
+      "Left Mouse,Middle Mouse,Right Mouse,Mouse Button 4,Mouse Button 5"
+    ],
+    "EditorSettings/editors/3d/navigation/zoom_mouse_button": [
+      2,
+      "Left Mouse,Middle Mouse,Right Mouse,Mouse Button 4,Mouse Button 5"
+    ],
+    "EditorSettings/editors/3d/navigation/zoom_style": [
+      2,
+      "Vertical,Horizontal"
+    ],
+    "EditorSettings/editors/3d/show_gizmo_during_rotation": [
+      6,
+      "Global,Local"
+    ],
+    "EditorSettings/editors/3d_gizmos/gizmo_settings/bone_shape": [
+      2,
+      "Wire,Octahedron"
+    ],
+    "EditorSettings/editors/animation/default_fps_mode": [
+      2,
+      "Seconds,FPS"
+    ],
+    "EditorSettings/editors/panning/2d_editor_panning_scheme": [
+      2,
+      "Scroll Zooms,Scroll Pans"
+    ],
+    "EditorSettings/editors/panning/animation_editors_panning_scheme": [
+      2,
+      "Scroll Zooms,Scroll Pans"
+    ],
+    "EditorSettings/editors/panning/sub_editors_panning_scheme": [
+      2,
+      "Scroll Zooms,Scroll Pans"
+    ],
+    "EditorSettings/editors/panning/zoom_style": [
+      2,
+      "Vertical,Horizontal"
+    ],
+    "EditorSettings/editors/visual_editors/grid_pattern": [
+      2,
+      "Lines,Dots"
+    ],
+    "EditorSettings/filesystem/file_dialog/display_mode": [
+      2,
+      "Thumbnails,List"
+    ],
+    "EditorSettings/filesystem/quick_open_dialog/default_display_mode": [
+      2,
+      "Adaptive,Last Used"
+    ],
+    "EditorSettings/interface/accessibility/accessibility_support": [
+      2,
+      "Auto (When Screen Reader is Running),Always Active,Disabled"
+    ],
+    "EditorSettings/interface/editor/appearance/accept_dialog_cancel_ok_buttons": [
+      2,
+      "Auto (Cancel First),Cancel First,OK First"
+    ],
+    "EditorSettings/interface/editor/appearance/display_scale": [
+      2,
+      "Auto (100%),75%,100%,125%,150%,175%,200%,Custom"
+    ],
+    "EditorSettings/interface/editor/appearance/editor_screen": [
+      2,
+      "Auto (Remembers last position):-5,Screen With Mouse Pointer:-4,Screen With Keyboard Focus:-3,Primary Screen:-2"
+    ],
+    "EditorSettings/interface/editor/appearance/project_manager_screen": [
+      2,
+      "Screen With Mouse Pointer:-4,Screen With Keyboard Focus:-3,Primary Screen:-2"
+    ],
+    "EditorSettings/interface/editor/appearance/show_update_spinner": [
+      2,
+      "Auto (Disabled),Enabled,Disabled"
+    ],
+    "EditorSettings/interface/editor/behavior/show_internal_errors_in_toast_notifications": [
+      2,
+      "Auto (Disabled),Enabled,Disabled"
+    ],
+    "EditorSettings/interface/editor/display/vsync_mode": [
+      2,
+      "Disabled,Enabled,Adaptive,Mailbox"
+    ],
+    "EditorSettings/interface/editor/docks/bottom_dock_tab_style": [
+      2,
+      "Text Only,Icon Only,Text and Icon"
+    ],
+    "EditorSettings/interface/editor/docks/dock_tab_style": [
+      2,
+      "Text Only,Icon Only,Text and Icon"
+    ],
+    "EditorSettings/interface/editor/docks/main_screen_dock_tab_style": [
+      2,
+      "Text Only,Icon Only,Text and Icon"
+    ],
+    "EditorSettings/interface/editor/fonts/code_font_contextual_ligatures": [
+      2,
+      "Enabled,Disable Contextual Alternates (Coding Ligatures),Use Custom OpenType Feature Set"
+    ],
+    "EditorSettings/interface/editor/fonts/font_antialiasing": [
+      2,
+      "None,Grayscale,LCD Subpixel"
+    ],
+    "EditorSettings/interface/editor/fonts/font_hinting": [
+      2,
+      "Auto (Light),None,Light,Normal"
+    ],
+    "EditorSettings/interface/editor/fonts/font_subpixel_positioning": [
+      2,
+      "Disabled,Auto,One Half of a Pixel,One Quarter of a Pixel"
+    ],
+    "EditorSettings/interface/editor/input/tablet_driver": [
+      2,
+      "Default:-1"
+    ],
+    "EditorSettings/interface/editor/localization/ui_layout_direction": [
+      2,
+      "Based on Application Locale,Left-to-Right,Right-to-Left,Based on System Locale"
+    ],
+    "EditorSettings/interface/inspector/default_color_picker_mode": [
+      2,
+      "RGB,HSV,RAW,OKHSL"
+    ],
+    "EditorSettings/interface/inspector/default_color_picker_shape": [
+      2,
+      "HSV Rectangle,HSV Rectangle Wheel,VHS Circle,OKHSL Circle,OK HS Rectangle:5,OK HL Rectangle"
+    ],
+    "EditorSettings/interface/inspector/default_property_name_style": [
+      2,
+      "Raw (e.g. \"z_index\"),Capitalized (e.g. \"Z Index\"),Localized (e.g. \"Z Index\")"
+    ],
+    "EditorSettings/interface/inspector/nested_color_mode": [
+      2,
+      "Containers & Resources,Resources,External Resources"
+    ],
+    "EditorSettings/interface/scene_tabs/display_close_button": [
+      2,
+      "Never,If Tab Active,Always"
+    ],
+    "EditorSettings/interface/theme/draw_relationship_lines": [
+      2,
+      "None,Selected Only,All"
+    ],
+    "EditorSettings/interface/theme/icon_and_font_color": [
+      2,
+      "Auto,Dark,Light"
+    ],
+    "EditorSettings/interface/touchscreen/touch_actions_panel": [
+      2,
+      "Disabled:0,Embedded Panel:1,Floating Panel:2"
+    ],
+    "EditorSettings/network/connection/check_for_updates": [
+      2,
+      "Disable Update Checks,Auto (Stable),Check Newest Preview,Check Newest Stable,Check Newest Patch"
+    ],
+    "EditorSettings/network/connection/network_mode": [
+      2,
+      "Offline,Online"
+    ],
+    "EditorSettings/project_manager/directory_naming_convention": [
+      2,
+      "No Convention,kebab-case,snake_case,camelCase,PascalCase,Title Case"
+    ],
+    "EditorSettings/project_manager/sorting_order": [
+      2,
+      "Last Edited,Name,Path"
+    ],
+    "EditorSettings/run/bottom_panel/action_on_play": [
+      2,
+      "Do Nothing,Open Output,Open Debugger"
+    ],
+    "EditorSettings/run/bottom_panel/action_on_stop": [
+      2,
+      "Do Nothing,Close Bottom Panel"
+    ],
+    "EditorSettings/run/window_placement/android_window": [
+      2,
+      "Auto (based on screen size):0,Same as Editor:1,Side-by-side with Editor:2"
+    ],
+    "EditorSettings/run/window_placement/game_embed_mode": [
+      2,
+      "Disabled:-1,Use Per-Project Configuration:0,Embed Game:1,Make Game Workspace Floating:2"
+    ],
+    "EditorSettings/run/window_placement/rect": [
+      2,
+      "Top Left,Centered,Custom Position,Force Maximized,Force Fullscreen"
+    ],
+    "EditorSettings/run/window_placement/screen": [
+      2,
+      "Same as Editor:-5,Previous Screen:-4,Next Screen:-3,Primary Screen:-2"
+    ],
+    "EditorSettings/text_editor/appearance/caret/type": [
+      2,
+      "Line,Block"
+    ],
+    "EditorSettings/text_editor/appearance/lines/autowrap_mode": [
+      2,
+      "Arbitrary:1,Word:2,Word (Smart):3"
+    ],
+    "EditorSettings/text_editor/appearance/lines/word_wrap": [
+      2,
+      "None,Boundary"
+    ],
+    "EditorSettings/text_editor/behavior/indent/type": [
+      2,
+      "Tabs,Spaces"
+    ],
+    "EditorSettings/text_editor/help/class_reference_examples": [
+      2,
+      "GDScript,C#,GDScript and C#"
+    ],
+    "EditorSettings/text_editor/script_list/list_script_names_as": [
+      2,
+      "Name,Parent Directory And Name,Full Path"
+    ],
+    "EditorSettings/text_editor/script_list/sort_scripts_by": [
+      2,
+      "None:2,Name:0,Path:1"
+    ],
+    "ProjectSettings/accessibility/general/accessibility_support": [
+      2,
+      "Auto (When Screen Reader is Running),Always Active,Disabled"
+    ],
+    "ProjectSettings/application/boot_splash/stretch_mode": [
+      2,
+      "Disabled,Keep,Keep Width,Keep Height,Cover,Ignore"
+    ],
+    "ProjectSettings/audio/general/default_playback_type": [
+      2,
+      "Stream,Sample"
+    ],
+    "ProjectSettings/audio/general/default_playback_type.web": [
+      2,
+      "Stream,Sample"
+    ],
+    "ProjectSettings/audio/general/ios/session_category": [
+      2,
+      "Ambient,Multi Route,Play and Record,Playback,Record,Solo Ambient"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/assert_always_false": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/assert_always_true": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/confusable_capture_reassignment": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/confusable_identifier": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/confusable_local_declaration": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/confusable_local_usage": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/confusable_temporary_modification": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/constant_used_as_function": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/deprecated_keyword": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/empty_file": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/enum_variable_without_default": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/function_used_as_property": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/get_node_default_without_onready": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/incompatible_ternary": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/inference_on_variant": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/inferred_declaration": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/int_as_enum_without_cast": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/int_as_enum_without_match": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/integer_division": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/missing_await": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/missing_tool": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/narrowing_conversion": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/native_method_override": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/onready_with_cast": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/onready_with_export": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/property_used_as_function": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/redundant_await": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/redundant_static_unload": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/return_value_discarded": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/shadowed_global_identifier": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/shadowed_variable": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/shadowed_variable_base_class": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/standalone_expression": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/standalone_ternary": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/static_called_on_instance": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/unassigned_variable": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/unassigned_variable_op_assign": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/unreachable_code": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/unreachable_pattern": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/unsafe_call_argument": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/unsafe_cast": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/unsafe_method_access": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/unsafe_property_access": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/unsafe_void_return": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/untyped_declaration": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/unused_local_constant": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/unused_parameter": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/unused_private_class_variable": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/unused_signal": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/debug/gdscript/warnings/unused_variable": [
+      2,
+      "Ignore,Warn,Error"
+    ],
+    "ProjectSettings/display/window/frame_pacing/android/swappy_mode": [
+      2,
+      "pipeline_forced_on,auto_fps_pipeline_forced_on,auto_fps_auto_pipeline"
+    ],
+    "ProjectSettings/display/window/handheld/orientation": [
+      2,
+      "Landscape,Portrait,Reverse Landscape,Reverse Portrait,Sensor Landscape,Sensor Portrait,Sensor"
+    ],
+    "ProjectSettings/display/window/size/initial_position_type": [
+      2,
+      "Absolute:0,Center of Primary Screen:1,Center of Other Screen:3,Center of Screen With Mouse Pointer:4,Center of Screen With Keyboard Focus:5"
+    ],
+    "ProjectSettings/display/window/size/mode": [
+      2,
+      "Windowed,Minimized,Maximized,Fullscreen,Exclusive Fullscreen"
+    ],
+    "ProjectSettings/display/window/vsync/vsync_mode": [
+      2,
+      "Disabled,Enabled,Adaptive,Mailbox"
+    ],
+    "ProjectSettings/editor/movie_writer/audio_bit_depth": [
+      2,
+      "16:16,32:32"
+    ],
+    "ProjectSettings/editor/movie_writer/ogv/encoding_speed": [
+      2,
+      "Fastest (Lowest Efficiency):4,Fast (Low Efficiency):3,Slow (High Efficiency):2,Slowest (Highest Efficiency):1"
+    ],
+    "ProjectSettings/editor/movie_writer/speaker_mode": [
+      2,
+      "Stereo,3.1,5.1,7.1"
+    ],
+    "ProjectSettings/editor/naming/node_name_casing": [
+      2,
+      "PascalCase,camelCase,snake_case,kebab-case"
+    ],
+    "ProjectSettings/editor/naming/node_name_num_separator": [
+      2,
+      "None,Space,Underscore,Dash"
+    ],
+    "ProjectSettings/editor/naming/scene_name_casing": [
+      2,
+      "Auto,PascalCase,snake_case,kebab-case,camelCase"
+    ],
+    "ProjectSettings/editor/naming/script_name_casing": [
+      2,
+      "Auto,PascalCase,snake_case,kebab-case,camelCase"
+    ],
+    "ProjectSettings/gui/common/auto_focus_strategy": [
+      2,
+      "Legacy,Balloon"
+    ],
+    "ProjectSettings/gui/common/show_focus_state_on_pointer_event": [
+      2,
+      "Never,Text Input Controls,Always"
+    ],
+    "ProjectSettings/gui/common/swap_cancel_ok": [
+      2,
+      "Auto,Cancel First,OK First"
+    ],
+    "ProjectSettings/gui/theme/default_font_antialiasing": [
+      2,
+      "None,Grayscale,LCD Subpixel"
+    ],
+    "ProjectSettings/gui/theme/default_font_hinting": [
+      2,
+      "None,Light,Normal"
+    ],
+    "ProjectSettings/gui/theme/default_font_subpixel_positioning": [
+      2,
+      "Disabled,Auto,One Half of a Pixel,One Quarter of a Pixel"
+    ],
+    "ProjectSettings/gui/theme/lcd_subpixel_layout": [
+      2,
+      "Disabled,Horizontal RGB,Horizontal BGR,Vertical RGB,Vertical BGR"
+    ],
+    "ProjectSettings/input_devices/pointing/android/rotary_input_scroll_axis": [
+      2,
+      "Horizontal,Vertical"
+    ],
+    "ProjectSettings/internationalization/locale/line_breaking_strictness": [
+      2,
+      "Auto,Loose,Normal,Strict"
+    ],
+    "ProjectSettings/internationalization/rendering/root_node_layout_direction": [
+      2,
+      "Based on Application Locale,Left-to-Right,Right-to-Left,Based on System Locale"
+    ],
+    "ProjectSettings/physics/jolt_physics_3d/joints/world_node": [
+      2,
+      "Node A,Node B"
+    ],
+    "ProjectSettings/rendering/2d/sdf/oversize": [
+      2,
+      "100%,120%,150%,200%"
+    ],
+    "ProjectSettings/rendering/2d/sdf/scale": [
+      2,
+      "100%,50%,25%"
+    ],
+    "ProjectSettings/rendering/anti_aliasing/quality/msaa_2d": [
+      2,
+      "Disabled (Fastest),2× (Average),4× (Slow),8× (Slowest)"
+    ],
+    "ProjectSettings/rendering/anti_aliasing/quality/msaa_3d": [
+      2,
+      "Disabled (Fastest),2× (Average),4× (Slow),8× (Slowest)"
+    ],
+    "ProjectSettings/rendering/anti_aliasing/quality/screen_space_aa": [
+      2,
+      "Disabled (Fastest),FXAA (Fast),SMAA (Average)"
+    ],
+    "ProjectSettings/rendering/camera/depth_of_field/depth_of_field_bokeh_quality": [
+      2,
+      "Very Low (Fastest),Low (Fast),Medium (Average),High (Slow)"
+    ],
+    "ProjectSettings/rendering/camera/depth_of_field/depth_of_field_bokeh_shape": [
+      2,
+      "Box (Fast),Hexagon (Average),Circle (Slowest)"
+    ],
+    "ProjectSettings/rendering/driver/threads/thread_model": [
+      2,
+      "Unsafe (deprecated),Safe,Separate"
+    ],
+    "ProjectSettings/rendering/environment/glow/upscale_mode": [
+      2,
+      "Linear (Fast),Bicubic (Slow)"
+    ],
+    "ProjectSettings/rendering/environment/glow/upscale_mode.mobile": [
+      2,
+      "Linear (Fast),Bicubic (Slow)"
+    ],
+    "ProjectSettings/rendering/environment/ssao/quality": [
+      2,
+      "Very Low (Fast),Low (Fast),Medium (Average),High (Slow),Ultra (Custom)"
+    ],
+    "ProjectSettings/rendering/environment/ssil/quality": [
+      2,
+      "Very Low (Fast),Low (Fast),Medium (Average),High (Slow),Ultra (Custom)"
+    ],
+    "ProjectSettings/rendering/environment/subsurface_scattering/subsurface_scattering_quality": [
+      2,
+      "Disabled (Fastest),Low (Fast),Medium (Average),High (Slow)"
+    ],
+    "ProjectSettings/rendering/environment/volumetric_fog/use_filter": [
+      2,
+      "No (Faster),Yes (Higher Quality)"
+    ],
+    "ProjectSettings/rendering/global_illumination/sdfgi/frames_to_converge": [
+      2,
+      "5 (Less Latency but Lower Quality),10,15,20,25,30 (More Latency but Higher Quality)"
+    ],
+    "ProjectSettings/rendering/global_illumination/sdfgi/frames_to_update_lights": [
+      2,
+      "1 (Slower),2,4,8,16 (Faster)"
+    ],
+    "ProjectSettings/rendering/global_illumination/sdfgi/probe_ray_count": [
+      2,
+      "8 (Fastest),16,32,64,96,128 (Slowest)"
+    ],
+    "ProjectSettings/rendering/global_illumination/voxel_gi/quality": [
+      2,
+      "Low (4 Cones - Fast),High (6 Cones - Slow)"
+    ],
+    "ProjectSettings/rendering/lightmapping/denoising/denoiser": [
+      2,
+      "JNLM,OIDN"
+    ],
+    "ProjectSettings/rendering/lights_and_shadows/contact_shadow/shadow_length": [
+      2,
+      "Short (Fast),Medium (Average),Long (Slow)"
+    ],
+    "ProjectSettings/rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality": [
+      2,
+      "Hard (Fastest),Soft Very Low (Faster),Soft Low (Fast),Soft Medium (Average),Soft High (Slow),Soft Ultra (Slowest)"
+    ],
+    "ProjectSettings/rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality.mobile": [
+      2,
+      "Hard (Fastest),Soft Very Low (Faster),Soft Low (Fast),Soft Medium (Average),Soft High (Slow),Soft Ultra (Slowest)"
+    ],
+    "ProjectSettings/rendering/lights_and_shadows/positional_shadow/atlas_quadrant_0_subdiv": [
+      2,
+      "Disabled,1 Shadow,4 Shadows,16 Shadows,64 Shadows,256 Shadows,1024 Shadows"
+    ],
+    "ProjectSettings/rendering/lights_and_shadows/positional_shadow/atlas_quadrant_1_subdiv": [
+      2,
+      "Disabled,1 Shadow,4 Shadows,16 Shadows,64 Shadows,256 Shadows,1024 Shadows"
+    ],
+    "ProjectSettings/rendering/lights_and_shadows/positional_shadow/atlas_quadrant_2_subdiv": [
+      2,
+      "Disabled,1 Shadow,4 Shadows,16 Shadows,64 Shadows,256 Shadows,1024 Shadows"
+    ],
+    "ProjectSettings/rendering/lights_and_shadows/positional_shadow/atlas_quadrant_3_subdiv": [
+      2,
+      "Disabled,1 Shadow,4 Shadows,16 Shadows,64 Shadows,256 Shadows,1024 Shadows"
+    ],
+    "ProjectSettings/rendering/lights_and_shadows/positional_shadow/soft_shadow_filter_quality": [
+      2,
+      "Hard (Fastest),Soft Very Low (Faster),Soft Low (Fast),Soft Medium (Average),Soft High (Slow),Soft Ultra (Slowest)"
+    ],
+    "ProjectSettings/rendering/lights_and_shadows/positional_shadow/soft_shadow_filter_quality.mobile": [
+      2,
+      "Hard (Fastest),Soft Very Low (Faster),Soft Low (Fast),Soft Medium (Average),Soft High (Slow),Soft Ultra (Slowest)"
+    ],
+    "ProjectSettings/rendering/occlusion_culling/bvh_build_quality": [
+      2,
+      "Low,Medium,High"
+    ],
+    "ProjectSettings/rendering/scaling_3d/mode": [
+      2,
+      "Nearest (Fastest):5,Bilinear (Fastest):0,FSR 1.0 (Fast):1,FSR 2.2 (Slow):2"
+    ],
+    "ProjectSettings/rendering/scaling_3d/mode.ios": [
+      2,
+      "Nearest (Fastest):5,Bilinear (Fastest):0,FSR 1.0 (Fast):1,FSR 2.2 (Slow):2,MetalFX (Spatial - Fast):3,MetalFX (Temporal - Slow):4"
+    ],
+    "ProjectSettings/rendering/scaling_3d/mode.macos": [
+      2,
+      "Nearest (Fastest):5,Bilinear (Fastest):0,FSR 1.0 (Fast):1,FSR 2.2 (Slow):2,MetalFX (Spatial - Fast):3,MetalFX (Temporal - Slow):4"
+    ],
+    "ProjectSettings/rendering/textures/canvas_textures/default_texture_filter": [
+      2,
+      "Nearest,Linear,Linear Mipmap,Nearest Mipmap"
+    ],
+    "ProjectSettings/rendering/textures/canvas_textures/default_texture_repeat": [
+      2,
+      "Disable,Enable,Mirror"
+    ],
+    "ProjectSettings/rendering/textures/decals/filter": [
+      2,
+      "Nearest (Fast),Linear (Fast),Nearest Mipmap (Fast),Linear Mipmap (Fast),Nearest Mipmap Anisotropic (Average),Linear Mipmap Anisotropic (Average)"
+    ],
+    "ProjectSettings/rendering/textures/default_filters/anisotropic_filtering_level": [
+      2,
+      "Disabled (Fastest),2× (Faster),4× (Fast),8× (Average),16× (Slow)"
+    ],
+    "ProjectSettings/rendering/textures/light_projectors/filter": [
+      2,
+      "Nearest (Fast),Linear (Fast),Nearest Mipmap (Fast),Linear Mipmap (Fast),Nearest Mipmap Anisotropic (Average),Linear Mipmap Anisotropic (Average)"
+    ],
+    "ProjectSettings/rendering/vrs/mode": [
+      2,
+      "Disabled,Texture,XR"
+    ],
+    "ProjectSettings/xr/openxr/environment_blend_mode": [
+      2,
+      "Opaque,Additive,Alpha"
+    ],
+    "ProjectSettings/xr/openxr/extensions/debug_message_types": [
+      6,
+      "General,Validation,Performance,Conformance"
+    ],
+    "ProjectSettings/xr/openxr/extensions/debug_utils": [
+      2,
+      "Disabled,Error,Warning,Info,Verbose"
+    ],
+    "ProjectSettings/xr/openxr/extensions/spatial_container/bounds_mode": [
+      2,
+      "Bounded,Immersive"
+    ],
+    "ProjectSettings/xr/openxr/extensions/spatial_entity/marker_tracking/april_tag_dict": [
+      2,
+      "4x4H5,5x5H9,6x6H10,6x6H11"
+    ],
+    "ProjectSettings/xr/openxr/extensions/spatial_entity/marker_tracking/aruco_dict": [
+      2,
+      "4x4 50 IDs,4x4 100 IDs,4x4 250 IDs,4x4 1000 IDs,5x5 50 IDs,5x5 100 IDs,5x5 250 IDs,5x5 1000 IDs,6x6 50 IDs,6x6 100 IDs,6x6 250 IDs,6x6 1000 IDs,7x7 50 IDs,7x7 100 IDs,7x7 250 IDs,7x7 1000 IDs"
+    ],
+    "ProjectSettings/xr/openxr/extensions/spatial_entity/marker_tracking/enable_builtin_for_types": [
+      6,
+      "QR codes,Micro QR codes,ArUco markers,April tags"
+    ],
+    "ProjectSettings/xr/openxr/form_factor": [
+      2,
+      "Head Mounted,Handheld"
+    ],
+    "ProjectSettings/xr/openxr/foveation_level": [
+      2,
+      "Off,Low,Medium,High"
+    ],
+    "ProjectSettings/xr/openxr/reference_space": [
+      2,
+      "Local,Stage,Local Floor"
+    ],
+    "ProjectSettings/xr/openxr/view_configuration": [
+      2,
+      "Mono,Stereo,Stereo with Foveated Inset"
+    ],
+    "ProjectSettings/xr/visionos/persistent_system_overlays": [
+      2,
+      "Automatic,Visible,Hidden"
+    ],
+    "ProjectSettings/xr/visionos/upper_limb_visibility": [
+      2,
+      "Automatic,Visible,Hidden"
+    ]
+  },
+  "terms": {
+    "+X": "+X",
+    "+Y": "+Y",
+    "+Z": "+Z",
+    "-X": "-X",
+    "-Y": "-Y",
+    "-Z": "-Z",
+    "0": "0",
+    "1": "1",
+    "1 (Slower)": "1（较慢）",
+    "1 Shadow": "1 个阴影",
+    "10": "10",
+    "100%": "100%",
+    "100% (Sparse)": "100%（稀疏）",
+    "1024": "1024",
+    "1024 (Average)": "1024（中等）",
+    "1024 Shadows": "1024 个阴影",
+    "11": "11",
+    "12": "12",
+    "12 dB": "12 dB",
+    "120%": "120%",
+    "125%": "125%",
+    "128": "128",
+    "128 (Slowest)": "128（最慢）",
+    "13": "13",
+    "15": "15",
+    "150%": "150%",
+    "16": "16",
+    "16 (Faster)": "16（较快）",
+    "16 Shadows": "16 个阴影",
+    "16-Bit": "16 位",
+    "16x (Slow)": "16x（慢）",
+    "16× (Slow)": "16×（慢）",
+    "175%": "175%",
+    "18 dB": "18 dB",
+    "1×": "1×",
+    "2": "2",
+    "20": "20",
+    "200%": "200%",
+    "2048": "2048",
+    "2048 (Slow)": "2048（慢）",
+    "24 dB": "24 dB",
+    "25": "25",
+    "25%": "25%",
+    "256": "256",
+    "256 (Fastest)": "256（最快）",
+    "256 Shadows": "256 个阴影",
+    "2D": "2D",
+    "2x": "2x",
+    "2×": "2×",
+    "2× (Average)": "2×（中等）",
+    "2× (Faster)": "2×（较快）",
+    "3": "3",
+    "3.1": "3.1",
+    "30 (More Latency but Higher Quality)": "30（延迟较高，质量较高）",
+    "32": "32",
+    "3D": "3D",
+    "3DOF": "三自由度（3DOF）",
+    "4": "4",
+    "4 Shadows": "4 个阴影",
+    "4096": "4096",
+    "4096 (Slower)": "4096（较慢）",
+    "4x": "4x",
+    "4x4 100 IDs": "4×4（100 个 ID）",
+    "4x4 1000 IDs": "4×4（1000 个 ID）",
+    "4x4 250 IDs": "4×4（250 个 ID）",
+    "4x4 50 IDs": "4×4（50 个 ID）",
+    "4x4H5": "4x4H5",
+    "4×": "4×",
+    "4× (Fast)": "4×（快）",
+    "4× (Slow)": "4×（慢）",
+    "5": "5",
+    "5 (Less Latency but Lower Quality)": "5（延迟较低，质量较低）",
+    "5.1": "5.1",
+    "50%": "50%",
+    "50% (Compact)": "50%（紧凑）",
+    "512": "512",
+    "512 (Fast)": "512（快）",
+    "5x5 100 IDs": "5×5（100 个 ID）",
+    "5x5 1000 IDs": "5×5（1000 个 ID）",
+    "5x5 250 IDs": "5×5（250 个 ID）",
+    "5x5 50 IDs": "5×5（50 个 ID）",
+    "5x5H9": "5x5H9",
+    "6": "6",
+    "6 dB": "6 dB",
+    "64": "64",
+    "64 Shadows": "64 个阴影",
+    "6DOFJoint": "六自由度关节",
+    "6x6 100 IDs": "6×6（100 个 ID）",
+    "6x6 1000 IDs": "6×6（1000 个 ID）",
+    "6x6 250 IDs": "6×6（250 个 ID）",
+    "6x6 50 IDs": "6×6（50 个 ID）",
+    "6x6H10": "6x6H10",
+    "6x6H11": "6x6H11",
+    "7": "7",
+    "7.1": "7.1",
+    "75%": "75%",
+    "75% (Balanced)": "75%（均衡）",
+    "7x7 100 IDs": "7×7（100 个 ID）",
+    "7x7 1000 IDs": "7×7（1000 个 ID）",
+    "7x7 250 IDs": "7×7（250 个 ID）",
+    "7x7 50 IDs": "7×7（50 个 ID）",
+    "8": "8",
+    "8 (Fastest)": "8（最快）",
+    "8-Bit": "8 位",
+    "8192 (Slowest)": "8192（最慢）",
+    "8x": "8x",
+    "8×": "8×",
+    "8× (Average)": "8×（中等）",
+    "8× (Slowest)": "8×（最慢）",
+    "9": "9",
+    "96": "96",
+    "A + B": "A + B",
+    "A - B": "A - B",
+    "A / B": "A / B",
+    "A x B": "A x B",
+    "A x B (3x3)": "A × B（3×3）",
+    "A x B(per component)": "A × B（逐分量）",
+    "ACES": "ACES",
+    "ACos": "反余弦",
+    "ACosH": "反双曲余弦",
+    "ASin": "反正弦",
+    "ASinH": "反双曲正弦",
+    "AStar": "A*",
+    "ATan": "反正切",
+    "ATan2": "双参数反正切",
+    "ATanH": "反双曲正切",
+    "Abs": "绝对值",
+    "Absolute": "绝对位置",
+    "Accessibility": "无障碍",
+    "Adaptive": "自适应",
+    "Add": "添加",
+    "Add Upward Velocity": "叠加向上速度",
+    "Add Velocity": "叠加速度",
+    "Additive": "加法混合",
+    "AgX": "AgX",
+    "Align to Velocity": "沿速度方向对齐",
+    "All": "全部",
+    "Alpha": "Alpha（透明度）",
+    "Alpha Edge Blend": "Alpha 边缘混合",
+    "Alpha Edge Clip": "Alpha 边缘裁剪",
+    "Alpha Hash": "Alpha 哈希",
+    "Alpha Scissor": "Alpha 阈值裁剪",
+    "Alt": "Alt",
+    "Always": "始终",
+    "Always (Slow)": "始终（慢）",
+    "Always Active": "始终启用",
+    "Always Show": "始终显示",
+    "Ambient": "环境",
+    "Anchors": "锚点",
+    "Anisotropic": "各向异性",
+    "Any": "任意",
+    "Application Menu": "应用程序菜单",
+    "April tags": "AprilTag 标记",
+    "ArUco markers": "ArUco 标记",
+    "Arbitrary": "任意位置换行",
+    "AreaLight3D Atlas": "AreaLight3D 图集",
+    "AreaLight3D Cluster": "AreaLight3D 集群",
+    "Arrow": "箭头",
+    "Assertive": "立即播报",
+    "At Collision": "发生碰撞时",
+    "At End": "在结尾",
+    "At Least One Walkable": "至少一侧可通行",
+    "At Start": "开始时",
+    "Auto": "自动",
+    "Auto (100%)": "自动（100%）",
+    "Auto (Cancel First)": "自动（取消在前）",
+    "Auto (Disabled)": "自动（默认禁用）",
+    "Auto (Light)": "自动（轻度）",
+    "Auto (Remembers last position)": "自动（记住上次位置）",
+    "Auto (Stable)": "自动（正式版）",
+    "Auto (When Screen Reader is Running)": "自动（运行屏幕阅读器时）",
+    "Auto (based on screen size)": "自动（根据屏幕尺寸）",
+    "Automatic": "自动",
+    "B - A": "B - A",
+    "B / A": "B / A",
+    "B x A": "B x A",
+    "B x A (3x3)": "B × A（3×3）",
+    "B x A(per component)": "B × A（逐分量）",
+    "Back": "背面",
+    "Background": "背景",
+    "Backward": "反向",
+    "Balloon": "气泡",
+    "Based on Application Locale": "根据应用程序区域设置",
+    "Based on System Locale": "根据系统区域设置",
+    "Basic Grid": "基础网格",
+    "Basis": "基矩阵",
+    "Begin": "起点",
+    "Begin to End": "从起点到终点",
+    "Bevel": "斜角",
+    "Bicubic (Slow)": "双三次（慢）",
+    "Bilinear (Fastest)": "双线性（最快）",
+    "Bilinear (Left and Right)": "从中央向左右填充",
+    "Bilinear (Top and Bottom)": "从中央向上下填充",
+    "Billboard": "公告板",
+    "Bitwise AND": "按位与",
+    "Bitwise Left Shift": "按位左移",
+    "Bitwise NOT": "按位取反",
+    "Bitwise OR": "按位或",
+    "Bitwise Right Shift": "按位右移",
+    "Bitwise XOR": "按位异或",
+    "Black": "黑色",
+    "Blend": "混合",
+    "Block": "块状",
+    "Blue": "蓝色",
+    "Bold": "粗体",
+    "Boolean": "布尔值",
+    "Both": "两侧",
+    "Bottom": "底",
+    "Bottom Left": "左下",
+    "Bottom Right": "右下",
+    "Bottom Wide": "底部全幅",
+    "Bottom and Right": "下侧和右侧",
+    "Bottom to Top": "从下到上",
+    "Bounce": "反弹",
+    "Boundary": "按边界换行",
+    "Bounded": "有界",
+    "Box": "立方体",
+    "Box (Fast)": "方形（快）",
+    "Box (Local)": "长方体（局部）",
+    "Burley": "Burley",
+    "Burn": "加深",
+    "Busy": "繁忙",
+    "Button Press": "按下按钮时",
+    "Button Release": "松开按钮时",
+    "C#": "C#",
+    "Camera Feed": "摄像头画面",
+    "Can Drop": "可放置",
+    "Cancel First": "取消在前",
+    "Canvas": "画布",
+    "Canvas Items": "画布项",
+    "Capitalized (e.g. \"Z Index\")": "英文标题式（如 \"Z Index\"）",
+    "Carry": "保留播放位置",
+    "Cast Ray": "射线投射",
+    "Cast Shape": "形状投射",
+    "Ceil": "向上取整",
+    "Cell Value": "单元格值",
+    "Cellular": "细胞",
+    "Center": "居中",
+    "Center Bottom": "底部居中",
+    "Center Left": "左侧居中",
+    "Center Right": "右侧居中",
+    "Center Top": "顶部居中",
+    "Center of Main Window Screen": "主窗口所在屏幕的中央",
+    "Center of Other Screen": "其他屏幕的中央",
+    "Center of Primary Screen": "主屏幕中央",
+    "Center of Screen With Keyboard Focus": "键盘焦点所在屏幕的中央",
+    "Center of Screen With Mouse Pointer": "鼠标指针所在屏幕的中央",
+    "Centered": "居中",
+    "Characters After Shaping": "字形塑形后按字符计数",
+    "Characters Before Shaping": "字形塑形前按字符计数",
+    "Chebyshev": "切比雪夫",
+    "Check Newest Patch": "检查最新补丁版",
+    "Check Newest Preview": "检查最新预览版",
+    "Check Newest Stable": "检查最新正式版",
+    "Circ": "圆形缓动",
+    "Circle (Slowest)": "圆形（最慢）",
+    "Clamp to Border": "钳制到边框",
+    "Clamp to Edge": "钳制到边缘",
+    "Clear Color": "清除颜色",
+    "Click": "点击",
+    "Clip": "削波",
+    "Clip + Draw": "裁剪并绘制",
+    "Clip Only": "仅裁剪",
+    "ClockWise": "顺时针",
+    "Clockwise": "顺时针",
+    "Clockwise and Counter Clockwise": "顺时针与逆时针",
+    "Close Bottom Panel": "关闭底部面板",
+    "Coarse": "粗略",
+    "Color": "颜色",
+    "Combine": "合并",
+    "Combine-Replace": "合并后替换",
+    "Cone (Local)": "圆锥体（局部）",
+    "ConeJoint": "锥形关节",
+    "Conform to controller": "限制为控制器可实现的范围",
+    "Conformance": "一致性",
+    "Conic": "锥形",
+    "Constant": "常量",
+    "Constant Color": "恒定颜色",
+    "Constrain Ellipsis": "保留省略号",
+    "Container": "容器",
+    "Containers & Resources": "容器和资源",
+    "Controller": "控制器",
+    "Convex Partition": "凸多边形划分",
+    "Corridorfunnel": "走廊漏斗",
+    "Cos": "余弦",
+    "CosH": "双曲余弦",
+    "Counter Clockwise": "逆时针",
+    "CounterClockWise": "逆时针",
+    "Cover": "天穹",
+    "Cross": "十字",
+    "Ctrl": "Ctrl",
+    "Cube": "立方体",
+    "Cubic": "三次",
+    "Custom": "自定义",
+    "Custom Color": "自定义颜色",
+    "Custom Position": "自定义位置",
+    "Custom Rate": "自定义采样率",
+    "Custom Sky": "自定义天空",
+    "Cyclic Constant": "循环恒定",
+    "Cyclic Mutable": "循环可变",
+    "Cylinder (Local)": "圆柱体（局部）",
+    "Dark": "深色",
+    "Darken": "变暗",
+    "Dash": "连字符",
+    "Data": "数据",
+    "Decal Atlas": "贴花图集",
+    "Decal Cluster": "贴花集群",
+    "Decimal": "小数",
+    "Default": "默认",
+    "Default Additive": "默认加法混合",
+    "Deferred": "延迟",
+    "Degrees": "度数",
+    "Dependencies": "依赖项",
+    "Depth": "深度",
+    "Depth Pre-Pass": "深度预通道",
+    "Diamond Down": "菱形向下",
+    "Diamond Right": "菱形向右",
+    "Difference": "差值",
+    "Directed Points": "定向点",
+    "Directional Shadow Map": "方向阴影图",
+    "Directional Shadow Splits": "方向阴影拆分",
+    "Disable": "禁用",
+    "Disable Contextual Alternates (Coding Ligatures)": "禁用上下文替代（代码连字）",
+    "Disable Mesh LOD": "禁用网格 LOD",
+    "Disable Update Checks": "不检查更新",
+    "Disabled": "禁用",
+    "Disabled (Fastest)": "禁用（最快）",
+    "Discard": "忽略",
+    "Discard All Textures": "丢弃所有纹理",
+    "Discrete": "离散",
+    "Distance": "距离",
+    "Distance2": "第二近距离",
+    "Distance2Add": "最近与第二近距离相加",
+    "Distance2Div": "最近与第二近距离相除",
+    "Distance2Mul": "最近与第二近距离相乘",
+    "Distance2Sub": "最近与第二近距离相减",
+    "Divide": "除法",
+    "Do Not Skip Single Line": "不跳过单行",
+    "Do Nothing": "不处理",
+    "Dock": "程序坞",
+    "Dodge": "减淡",
+    "Dominant": "主导",
+    "Dots": "点阵",
+    "Double-Sided": "双面",
+    "Drag": "拖动",
+    "Drag Center": "拖动居中",
+    "Dual Paraboloid": "双抛物面",
+    "Dynamic": "动态",
+    "Edgecentered": "边中点",
+    "Elastic": "弹性",
+    "Ellipsis": "省略号",
+    "Ellipsis (6+ Characters)": "省略号（至少 6 个字符）",
+    "Ellipsis (Always)": "省略号（始终显示）",
+    "Ellipsoid (Local)": "椭球体（局部）",
+    "Email": "电子邮件",
+    "Embed Game": "嵌入游戏",
+    "Embed as Basis Universal": "嵌入为 Basis Universal 格式",
+    "Embed as Uncompressed": "不经压缩直接嵌入",
+    "Embedded Panel": "嵌入式面板",
+    "Enable": "启用",
+    "Enabled": "启用",
+    "End": "行尾",
+    "End to Begin": "从末尾到开头",
+    "Enum": "枚举",
+    "Environment": "环境",
+    "Equal": "等于",
+    "Error": "错误",
+    "Euclidean": "欧几里得距离",
+    "Euclidean Squared": "欧几里得距离平方",
+    "Euler": "欧拉角",
+    "Exclusive Fullscreen": "独占全屏",
+    "Exp": "自然指数（exp）",
+    "Exp2": "以 2 为底的指数（exp2）",
+    "Expand": "扩展",
+    "Expo": "指数",
+    "Exponential": "指数",
+    "External Resources": "外部资源",
+    "ExternalNode": "外部节点",
+    "Extract Textures": "提取纹理",
+    "FBM": "FBM",
+    "FPS": "FPS",
+    "FSR 1.0 (Fast)": "FSR 1.0（快）",
+    "FSR 2.2 (Slow)": "FSR 2.2（慢）",
+    "FXAA": "FXAA",
+    "FXAA (Fast)": "FXAA（快）",
+    "Face X": "朝向 X 轴",
+    "Face Y": "朝向 Y 轴",
+    "Face Z": "朝向 Z 轴",
+    "Fast": "快速",
+    "Fast (Low Efficiency)": "快（效率低）",
+    "Fastest (Lowest Efficiency)": "最快（效率最低）",
+    "File": "文件",
+    "File System": "文件系统",
+    "Fill": "填充",
+    "Filmic": "电影风格",
+    "Fine": "精细",
+    "Fit": "适应",
+    "Fit Content": "适配内容",
+    "Fit Height": "适应高度",
+    "Fit Height Proportional": "等比适应高度",
+    "Fit Width": "适应宽度",
+    "Fit Width Proportional": "等比适应宽度",
+    "Fit to LineEdit": "适应单行编辑框",
+    "Fit to Text": "适应文本",
+    "Fixed": "固定",
+    "Fixed Size": "固定大小",
+    "Fixed Top Left": "固定左上角",
+    "Flat": "扁平",
+    "Float": "浮点数",
+    "Floating": "浮动",
+    "Floating Panel": "浮动面板",
+    "Floor": "地面",
+    "Following": "跟随",
+    "Forbidden": "禁止",
+    "Force Continuous": "强制连续",
+    "Force Fullscreen": "强制全屏",
+    "Force Hide": "强制隐藏",
+    "Force Maximized": "强制最大化",
+    "Force Show": "强制显示",
+    "Forward": "正向",
+    "Fract": "小数部分（fract）",
+    "Fractional": "分数倍",
+    "Front": "正面",
+    "Frustum": "视锥",
+    "Full": "完整",
+    "Full Path": "完整路径",
+    "Full Rect": "整个矩形",
+    "Fullscreen": "全屏",
+    "Fully Axis-Locked (Minecraft)": "完全锁定轴向（Minecraft）",
+    "GDScript": "GDScript",
+    "GDScript and C#": "GDScript 和 C#",
+    "General": "常规",
+    "Global": "全局",
+    "Glyphs (Layout Direction)": "字形（按布局方向）",
+    "Glyphs (Left-to-Right)": "字形（从左到右）",
+    "Glyphs (Right-to-Left)": "字形（从右到左）",
+    "Godot": "Godot",
+    "Grapheme Bound": "字素边界",
+    "Gray": "灰色",
+    "Grayscale": "灰度",
+    "Greater": "大于",
+    "Greater Or Equal": "大于或等于",
+    "Green": "绿色",
+    "Grounded": "地面",
+    "Group Explicit": "仅使用组内节点",
+    "Group With Children": "包含组内节点的子节点",
+    "Grouped": "已分组",
+    "HCenter Wide": "水平居中全幅",
+    "HSV": "HSV",
+    "HSV Rectangle": "HSV 矩形",
+    "HSV Rectangle Wheel": "HSV 矩形色轮",
+    "HSV2RGB": "HSV 转 RGB",
+    "Half-Offset Square": "半偏移正方形",
+    "Handheld": "手持设备",
+    "Hands": "手部",
+    "Hard (Fastest)": "硬阴影（最快）",
+    "Hard Light": "强光",
+    "Head Mounted": "头戴式",
+    "Height Controls Width": "高度决定宽度",
+    "Help": "帮助",
+    "Help Menu": "帮助菜单",
+    "Hexagon": "六边形",
+    "Hexagon (Average)": "六边形（中速）",
+    "Hidden": "隐藏",
+    "Hidden and Collapsed": "隐藏并折叠",
+    "Hide": "隐藏",
+    "Hide On Contact": "接触时隐藏",
+    "High": "高",
+    "High (6 Cones - Slow)": "高（6 个锥体，慢）",
+    "High (Slow)": "高（慢）",
+    "High-Quality": "高质量",
+    "High-Quality Incremental": "高质量增量更新",
+    "HingeJoint": "铰链关节",
+    "Horizontal": "水平",
+    "Horizontal BGR": "水平 BGR",
+    "Horizontal Offset": "水平偏移",
+    "Horizontal RGB": "水平 RGB",
+    "Horizontal Resize": "水平调整大小",
+    "Horizontal Split": "水平拆分",
+    "Humanoid": "人形",
+    "Hybrid": "混合距离",
+    "I-Beam": "工字形",
+    "IMA ADPCM": "IMA ADPCM",
+    "Icon Only": "仅图标",
+    "Idle": "空闲",
+    "If Tab Active": "仅活动标签页",
+    "Ignore": "忽略",
+    "Ignore Size": "忽略尺寸",
+    "Immediate": "立即",
+    "Immersive": "沉浸式",
+    "In": "入",
+    "In Between": "项目之间",
+    "InOut": "缓入缓出",
+    "Include Owners": "包含所有者",
+    "Include RIDs": "包含 RID",
+    "Include Types": "包含类型",
+    "Independent": "独立",
+    "Index": "索引",
+    "Inf": "无穷大（Inf）",
+    "Info": "信息",
+    "Inherit": "继承",
+    "Inherited": "继承",
+    "Instance": "实例",
+    "Instance + Index": "实例与索引",
+    "Int": "整数",
+    "Integer": "整数倍",
+    "Internal Buffer": "内部缓冲",
+    "Interpolated": "插值",
+    "Intersection": "相交",
+    "Inverse": "反比",
+    "Inverse Square": "平方反比",
+    "InverseSqrt": "平方根的倒数",
+    "Inverted": "反向",
+    "Isometric": "等距",
+    "IsometricDown": "等距（向下）",
+    "IsometricRight": "等距（向右）",
+    "Italic": "斜体",
+    "JNLM": "JNLM",
+    "Justify": "两端对齐",
+    "Justify Only After Last Tab": "仅对齐最后一个制表符之后的内容",
+    "Kashida Justification": "Kashida 拉伸对齐",
+    "Keep": "保留",
+    "Keep Active": "保持活动",
+    "Keep Aspect": "保持长宽比",
+    "Keep Aspect Centered": "保持宽高比并居中",
+    "Keep Aspect Covered": "保持宽高比并铺满",
+    "Keep Centered": "保持居中",
+    "Keep Height": "保持高度",
+    "Keep Size": "保持尺寸",
+    "Keep Width": "保持宽度",
+    "KeepActive": "保持活动",
+    "Kinematic": "运动学",
+    "LCD Subpixel": "LCD 子像素",
+    "LINEAR": "线性",
+    "Lambert": "兰伯特",
+    "Lambert Wrap": "环绕兰伯特",
+    "Landscape": "横屏",
+    "Last Edited": "最近编辑",
+    "Last Used": "上次使用的方式",
+    "Layers": "层",
+    "Left": "左",
+    "Left Hand": "左手",
+    "Left Mouse": "鼠标左键",
+    "Left Side Bottom-Left": "左侧下方偏左",
+    "Left Side Bottom-Right": "左侧下方偏右",
+    "Left Side Upper-Left": "左侧上方偏左",
+    "Left Side Upper-Right": "左侧上方偏右",
+    "Left Wide": "左侧全幅",
+    "Left and Right": "左侧和右侧",
+    "Left to Right": "从左到右",
+    "Left-to-Right": "从左至右",
+    "Left-to-right": "从左到右",
+    "Legacy": "旧版",
+    "Length": "长度",
+    "Less": "小于",
+    "Less Or Equal": "小于或等于",
+    "Lifetime": "生命期",
+    "Light": "灯光",
+    "Light Only": "仅灯光",
+    "Light and Sky": "灯光和天空",
+    "Lighten": "变亮",
+    "Lighting": "光照",
+    "Line": "行",
+    "Linear": "线性",
+    "Linear (Fast)": "线性（快）",
+    "Linear Mipmap": "线性 mipmap",
+    "Linear Mipmap (Fast)": "线性 mipmap（快）",
+    "Linear Mipmap Anisotropic": "线性 mipmap（各向异性）",
+    "Linear Mipmap Anisotropic (Average)": "线性 mipmap（各向异性，中速）",
+    "Linear sRGB": "线性 sRGB",
+    "LinearToSRGB": "线性色彩转 sRGB",
+    "Lines": "行",
+    "List": "列表",
+    "LoFi": "低保真",
+    "Local": "局部",
+    "Local Billboard": "局部广告牌",
+    "Local Floor": "局部地面",
+    "Localized (e.g. \"Z Index\")": "本地化（例如“Z 索引”）",
+    "Log": "自然对数（log）",
+    "Log2": "以 2 为底的对数（log2）",
+    "Logarithmic": "对数",
+    "Long (Slow)": "长（慢）",
+    "Loose": "宽松",
+    "Low": "低",
+    "Low (4 Cones - Fast)": "低（4 个锥体，快）",
+    "Low (Fast)": "低（快）",
+    "Lower Body": "下半身",
+    "Mailbox": "邮箱模式",
+    "Main Diagonal Resize": "主对角线调整大小",
+    "Main Screen": "主屏幕",
+    "Main Thread": "主线程",
+    "Make Game Workspace Floating": "让游戏工作区浮动",
+    "Make Static": "转为静态",
+    "Mandatory": "强制换行",
+    "Manhattan": "曼哈顿距离",
+    "Manual": "手动",
+    "Max": "最大值",
+    "Maximize": "最大化",
+    "Maximize First": "优先最大化",
+    "Maximized": "已最大化",
+    "Maya": "Maya",
+    "Medium": "中等",
+    "Medium (Average)": "中等（中速）",
+    "Mesh Instances": "网格实例",
+    "Meshes and Static Colliders": "网格与静态碰撞体",
+    "Meta": "Meta",
+    "MetalFX (Spatial - Fast)": "MetalFX（空间，快）",
+    "MetalFX (Temporal - Slow)": "MetalFX（时间，慢）",
+    "Micro QR codes": "微型 QR 码",
+    "Middle Mouse": "鼠标中键",
+    "Min": "最小值",
+    "Minimized": "已最小化",
+    "Mirror": "镜像",
+    "Mirror Clamp to Edge": "镜像并钳制到边缘",
+    "Mirror Repeat": "镜像重复",
+    "Mirrored Repeat": "镜像重复",
+    "Mix": "混合",
+    "Modo": "Modo",
+    "Mono": "单声道",
+    "Monotone": "单调分区",
+    "Motion Vectors": "运动向量",
+    "Mouse Button 4": "鼠标键 4",
+    "Mouse Button 5": "鼠标键 5",
+    "Mouse Left": "鼠标左键",
+    "Mouse Middle": "鼠标中键",
+    "Mouse Right": "鼠标右键",
+    "Move": "移动",
+    "Multi": "多选",
+    "Multi Route": "多路由",
+    "Multiline": "多行",
+    "Multiply": "相乘",
+    "NaN": "非数值（NaN）",
+    "Name": "名称",
+    "Named Pipes": "命名管道",
+    "Nearest": "最近邻",
+    "Nearest (Fast)": "最近邻（快）",
+    "Nearest (Fastest)": "最近邻（最快）",
+    "Nearest Mipmap": "最近邻 mipmap",
+    "Nearest Mipmap (Fast)": "最近邻 mipmap（快）",
+    "Nearest Mipmap Anisotropic": "最近邻 mipmap（各向异性）",
+    "Nearest Mipmap Anisotropic (Average)": "最近邻 mipmap（各向异性，中速）",
+    "Negate": "取负",
+    "Nested": "嵌套",
+    "Network Shares": "网络共享",
+    "Never": "从不",
+    "Never Show": "始终隐藏",
+    "Next Frame": "下一帧",
+    "Next Screen": "下一个屏幕",
+    "No (Faster)": "否（较快）",
+    "No Convention": "无命名约定",
+    "No Repeat": "不重复",
+    "Node A": "节点 A",
+    "Node B": "节点 B",
+    "None": "无",
+    "None (Fast)": "无（快）",
+    "None set": "未设置",
+    "Normal": "普通",
+    "Normal Buffer": "法线缓冲",
+    "Normal Map": "法线贴图",
+    "Normal3D": "3D 法线",
+    "NormalMap2D": "2D 法线贴图",
+    "NormalRoughness": "法线与粗糙度",
+    "Normalize": "归一化",
+    "Normalized": "归一化",
+    "Not Equal": "不等于",
+    "Number": "数字",
+    "OIDN": "OIDN",
+    "OK First": "确定在前",
+    "OK HL Rectangle": "OK HL 矩形",
+    "OK HS Rectangle": "OK HS 矩形",
+    "OKHSL": "OKHSL",
+    "OKHSL Circle": "OKHSL 圆形",
+    "ObjectDither": "物体抖动",
+    "Occlusion Culling Buffer": "遮挡剔除缓冲",
+    "Octahedron": "八面体",
+    "Octile": "八向距离",
+    "Off": "关闭",
+    "Offline": "离线",
+    "Oklab": "Oklab",
+    "OmniLight3D Cluster": "OmniLight3D 集群",
+    "On": "开启",
+    "On Hover": "悬停时",
+    "On Item": "项目上",
+    "Once": "仅一次",
+    "Once (Fast)": "仅一次（快）",
+    "One": "常数 1",
+    "One Half of a Pixel": "半像素",
+    "One Quarter of a Pixel": "四分之一像素",
+    "OneMinus": "一减去输入值",
+    "Online": "在线",
+    "Only If No Obstacles": "仅当无障碍物时",
+    "Opaque": "不透明",
+    "Opaque Only": "仅不透明物体",
+    "Opaque Pre-Pass": "不透明预通道",
+    "Open Any": "打开文件或文件夹",
+    "Open Debugger": "打开调试器",
+    "Open File": "打开文件",
+    "Open Files": "打开多个文件",
+    "Open Folder": "打开文件夹",
+    "Open Output": "打开输出面板",
+    "OpenXR": "OpenXR",
+    "Orientation": "朝向",
+    "Oriented": "按路径定向",
+    "Original": "原始尺寸",
+    "Orthogonal": "正交",
+    "Orthogonal (Fast)": "正交（快）",
+    "Out": "出",
+    "OutIn": "缓出缓入",
+    "Outline": "轮廓",
+    "Overdraw": "过度绘制",
+    "Overdrive": "过载失真",
+    "Overlay": "叠加",
+    "PCF13 (Slow)": "PCF13（慢）",
+    "PCF5 (Average)": "PCF5（中等）",
+    "PSSM 2 Splits (Average)": "PSSM 两级分割（中等）",
+    "PSSM 4 Splits (Slow)": "PSSM 四级分割（慢）",
+    "Panning": "平移",
+    "Parent Directory And Name": "父目录和名称",
+    "Partially Axis-Locked (id Tech)": "部分锁定轴向（id Tech）",
+    "Particle Billboard": "粒子公告板",
+    "Particles": "粒子",
+    "PascalCase": "大驼峰命名（PascalCase）",
+    "Pass (Propagate Up)": "传递（向上传播）",
+    "Password": "密码",
+    "Path": "路径",
+    "PathFollow": "跟随路径",
+    "Pausable": "可暂停",
+    "Per-Pixel": "逐像素",
+    "Per-Vertex": "逐顶点",
+    "Performance": "性能",
+    "Perlin": "佩林噪声",
+    "Perspective": "透视",
+    "Phone": "电话",
+    "Physics": "物理",
+    "Physics Process": "物理处理",
+    "PinJoint": "销钉关节",
+    "Ping-Pong": "往返",
+    "PixelAlpha": "像素透明度",
+    "PixelDither": "像素抖动",
+    "Play and Record": "播放与录制",
+    "Playback": "播放",
+    "Point": "点",
+    "Pointing Hand": "指向手形",
+    "Points": "点",
+    "Polite": "礼貌播报",
+    "Polygon": "多边形",
+    "Portrait": "竖屏",
+    "Position": "位置",
+    "Post Opaque": "不透明物体绘制后",
+    "Post Sky": "天空绘制后",
+    "Post Transparent": "透明物体绘制后",
+    "Power": "力度",
+    "Pre Opaque": "不透明物体绘制前",
+    "Pre Transparent": "透明物体绘制前",
+    "Prefer Slider": "优先使用滑块",
+    "Premultiplied Alpha": "预乘 Alpha",
+    "Previous Screen": "上一个屏幕",
+    "Primary Screen": "主屏幕",
+    "Process": "处理",
+    "Progressive": "渐进式",
+    "QR codes": "二维码",
+    "Quad": "四边形",
+    "Quart": "四次方",
+    "Quaternion": "四元数",
+    "Quint": "五次方",
+    "Quite OK Audio": "Quite OK Audio",
+    "RAW": "RAW",
+    "RGB": "RGB",
+    "RGB2HSV": "RGB 转 HSV",
+    "Radial": "径向",
+    "Radians": "弧度",
+    "Random": "随机",
+    "Random (Avoid Repeats)": "随机（避免重复）",
+    "Range": "范围",
+    "Range + Step": "范围和步长",
+    "Range+Step": "范围和步长",
+    "Raw (e.g. \"z_index\")": "原始属性名（如 \"z_index\"）",
+    "Read": "读取",
+    "Real-Time": "实时",
+    "Recessive": "隐性",
+    "Reciprocal": "求倒数",
+    "Record": "录制",
+    "Rect": "矩形",
+    "Rectangle": "矩形",
+    "Red": "红色",
+    "Reflect": "反射",
+    "ReflectionProbe Cluster": "反射探针集群",
+    "Reinhard": "Reinhard",
+    "Relative": "相对",
+    "Reliable": "可靠",
+    "Remainder": "求余",
+    "Remove": "移除",
+    "Repeat": "重复",
+    "Replace": "替换",
+    "Replace-Combine": "替换后合并",
+    "Reserve": "预留空间",
+    "Resources": "资源",
+    "ReturnToHold": "返回保持片段",
+    "Reverse Landscape": "反向横屏",
+    "Reverse Lifetime": "寿命倒序",
+    "Reverse Portrait": "倒置竖屏",
+    "Ridged": "脊状",
+    "Right": "右",
+    "Right Hand": "右手",
+    "Right Mouse": "鼠标右键",
+    "Right Side Bottom-Left": "右侧下方左栏",
+    "Right Side Bottom-Right": "右侧下方右栏",
+    "Right Side Upper-Left": "右侧上方左栏",
+    "Right Side Upper-Right": "右侧上方右栏",
+    "Right Wide": "右侧全幅",
+    "Right to Left": "从右到左",
+    "Right-to-Left": "从右至左",
+    "Right-to-left": "从右到左",
+    "Rigid": "刚性",
+    "Ring": "环形",
+    "Roomscale": "房间尺度",
+    "Root": "根",
+    "Root Node Children": "根节点的子节点",
+    "RotScale": "旋转与缩放",
+    "Rotation": "旋转",
+    "Rotation Only": "仅旋转",
+    "Roughness": "粗糙度",
+    "Round": "圆形",
+    "RoundEven": "取最近偶数舍入",
+    "Row": "整行",
+    "SDFGI Cascades": "SDFGI 层叠",
+    "SDFGI Probes": "SDFGI 探针",
+    "SMAA": "SMAA",
+    "SMAA (Average)": "SMAA（中等）",
+    "SRGBToLinear": "sRGB 转线性",
+    "SSAO": "SSAO（屏幕空间环境光遮蔽）",
+    "SSIL": "SSIL（屏幕空间间接光照）",
+    "Safe": "安全",
+    "Same as Editor": "与编辑器相同的屏幕",
+    "Sample": "采样",
+    "SamplerPort": "采样器端口",
+    "Saturate": "限制在 0 到 1",
+    "Save": "保存",
+    "Scalar": "标量",
+    "Scale": "缩放",
+    "Scaling": "缩放",
+    "Scene": "场景",
+    "Scene Luminance": "场景亮度",
+    "SchlickGGX": "SchlickGGX",
+    "Screen": "屏幕",
+    "Screen With Keyboard Focus": "键盘焦点所在屏幕",
+    "Screen With Mouse Pointer": "鼠标指针所在屏幕",
+    "Scroll Pans": "滚动平移",
+    "Scroll Zooms": "滚动缩放",
+    "Secondary Diagonal Resize": "副对角线缩放",
+    "Seconds": "秒",
+    "Segments": "分段",
+    "Selected Only": "仅选中项",
+    "Self": "自身",
+    "Sensor": "跟随方向传感器",
+    "Sensor Landscape": "横屏（跟随传感器）",
+    "Sensor Portrait": "竖屏（跟随传感器）",
+    "Separate": "独立线程",
+    "Sepia": "怀旧棕褐",
+    "Sequential": "按顺序",
+    "Setting Default": "遵循设置",
+    "Shadow Atlas": "阴影图集",
+    "Shadows Only": "仅投射阴影",
+    "Sharp": "尖角",
+    "Shift": "Shift",
+    "Short (Fast)": "短距离（快）",
+    "Show Active Only": "仅在选中时显示",
+    "Show Always": "始终显示",
+    "Show Never": "从不显示",
+    "Shrink Center": "居中收缩",
+    "Shrink End": "末端收缩",
+    "Side-by-side with Editor": "与编辑器并排",
+    "Sign": "符号",
+    "Simplex": "单纯形",
+    "Simplex Reduced": "简化单纯形",
+    "Simplex Smooth": "平滑单纯形",
+    "Sin": "正弦",
+    "SinH": "双曲正弦",
+    "Sine": "正弦",
+    "Single": "单选",
+    "Sitting": "坐姿",
+    "Skip Last Line": "跳过末行",
+    "Skip Last Line With Visible Characters": "跳过最后一个含可见字符的行",
+    "Sky": "天空",
+    "Sky Only": "仅天空",
+    "SliderJoint": "滑动关节",
+    "Slow (High Efficiency)": "慢（效率高）",
+    "Slowest (Highest Efficiency)": "最慢（效率最高）",
+    "Soft High (Slow)": "软阴影：高（慢）",
+    "Soft Light": "柔光",
+    "Soft Low (Fast)": "软阴影：低（快）",
+    "Soft Medium (Average)": "软阴影：中（中等）",
+    "Soft Ultra (Slowest)": "软阴影：极高（最慢）",
+    "Soft Very Low (Faster)": "软阴影：极低（较快）",
+    "Solids": "实心",
+    "Solo Ambient": "独占式环境音",
+    "Space": "空格",
+    "Spaces": "空格",
+    "SpecificBone": "指定骨骼",
+    "Sphere": "球体",
+    "Sphere Surface": "球面",
+    "Spin": "旋转成形",
+    "SpotLight3D Cluster": "SpotLight3D 集群",
+    "Spring": "弹簧",
+    "Sqrt": "平方根",
+    "Square": "正方形",
+    "Stacked": "堆叠",
+    "Stacked Offset": "错位堆叠",
+    "Stage": "场地",
+    "Stairs Down": "向下阶梯",
+    "Stairs Right": "向右阶梯",
+    "Static": "静态",
+    "Static Colliders": "静态碰撞体",
+    "Step": "步长",
+    "Stereo": "立体声",
+    "Stereo with Foveated Inset": "带注视区高分辨率视图的立体模式",
+    "Stop": "停止",
+    "Stream": "流",
+    "Stretch": "拉伸",
+    "Strict": "严格",
+    "Sub Thread": "子线程",
+    "Subdivide": "细分",
+    "Subtract": "减去",
+    "Subtraction": "差集",
+    "Sum": "求和",
+    "Surround": "环绕",
+    "Sync": "同步",
+    "System Input Rate": "系统输入采样率",
+    "System Output Rate": "系统输出采样率",
+    "Tablet/Trackpad": "数位板／触控板",
+    "Tabs": "选项卡",
+    "Tan": "正切",
+    "TanH": "双曲正切",
+    "Tangential": "切向",
+    "Tetrahedron": "四面体",
+    "Text Input Controls": "文本输入控件",
+    "Text Only": "仅文字",
+    "Text and Icon": "文字和图标",
+    "Texture": "纹理",
+    "Texture2D": "二维纹理",
+    "Thumbnails": "缩略图",
+    "Tile": "平铺",
+    "Tile Fit": "整格平铺",
+    "Time": "时间",
+    "Title Case": "首字母大写",
+    "Toggle": "切换选中状态",
+    "Toon": "卡通",
+    "Top": "顶",
+    "Top Left": "左上",
+    "Top Right": "右上",
+    "Top Wide": "顶部全幅",
+    "Top and Bottom": "顶部和底部",
+    "Top and Left": "顶部和左侧",
+    "Top to Bottom": "从上到下",
+    "TouchScreen Only": "仅限触摸屏",
+    "Trails": "尾迹",
+    "Transform": "变换",
+    "Transparent": "透明",
+    "Transpose": "转置",
+    "Triangulate": "三角剖分",
+    "Trim Characters": "按字符截断",
+    "Trim Edge Spaces After Justification": "两端对齐后去除行首和行尾空格",
+    "Trim Nothing": "不截断",
+    "Trim Spaces": "去除空格",
+    "Trim Spaces After Break": "去除换行后空格",
+    "Trim Spaces Before Break": "去除换行前空格",
+    "Trim Words": "按单词截断",
+    "Trunc": "向零截断",
+    "UInt": "无符号整数",
+    "URI": "URI",
+    "URL": "URL",
+    "UV1": "UV1",
+    "UV2": "UV2",
+    "Ultra": "极高",
+    "Ultra (Custom)": "极高（自定义）",
+    "Uncontrolled": "不受布局控制",
+    "Underscore": "下划线",
+    "Uniform": "等宽",
+    "Union": "并集",
+    "Unknown": "未知",
+    "Unobstructed": "无遮挡",
+    "Unreliable": "不可靠",
+    "Unreliable Ordered": "不可靠但有序",
+    "Unsafe (deprecated)": "不安全（已弃用）",
+    "Unshaded": "不着色",
+    "Unspecified": "未指定",
+    "Upper Body": "上半身",
+    "Use Custom OpenType Feature Set": "使用自定义 OpenType 特性集",
+    "Use Per-Project Configuration": "使用项目单独的配置",
+    "User Data": "用户数据",
+    "VCenter Wide": "垂直居中全幅",
+    "VHS Circle": "色相／明度／饱和度色轮（VHS）",
+    "Validation": "验证",
+    "Value": "值",
+    "Value Cubic": "值噪声（三次插值）",
+    "Vector2": "二维向量",
+    "Vector2Scalar": "二维向量与标量",
+    "Vector3": "三维向量",
+    "Vector3Scalar": "三维向量与标量",
+    "Vector4": "四维向量",
+    "Vector4Scalar": "四维向量与标量",
+    "Velocity": "速度",
+    "Verbose": "详细",
+    "Vertical": "垂直",
+    "Vertical BGR": "纵向 BGR",
+    "Vertical Offset": "垂直偏移",
+    "Vertical RGB": "纵向 RGB",
+    "Vertical Resize": "垂直缩放",
+    "Vertical Split": "垂直分隔",
+    "Very Low (Fast)": "极低（快）",
+    "Very Low (Fastest)": "极低（最快）",
+    "View Depth": "视图深度",
+    "Viewport": "视口",
+    "Visible": "可见",
+    "Voxel": "体素",
+    "VoxelGI Albedo": "VoxelGI 反照率",
+    "VoxelGI Emission": "VoxelGI 自发光",
+    "VoxelGI Lighting": "VoxelGI 光照",
+    "VoxelGI/SDFGI Buffer": "VoxelGI/SDFGI 缓冲区",
+    "W": "W",
+    "Wait": "等待",
+    "Warn": "发出警告",
+    "Warning": "警告",
+    "Watershed": "分水岭",
+    "Wave Shape": "波形整形",
+    "When Moved (Fast)": "移动时更新（快）",
+    "When Parent Visible": "父级可见时",
+    "When Paused": "仅暂停时",
+    "When Touched": "触摸时",
+    "When Visible": "可见时",
+    "White": "白点",
+    "Width Controls Height": "高度随宽度变化",
+    "Window Menu": "窗口菜单",
+    "Windowed": "窗口化",
+    "Wire": "线框",
+    "Wireframe": "线框",
+    "Word": "按单词换行",
+    "Word (Smart)": "按单词换行（智能）",
+    "Word Bound": "单词边界",
+    "Word Ellipsis": "按单词截断并加省略号",
+    "Word Ellipsis (6+ Characters)": "按单词截断并加省略号（至少 6 个字符）",
+    "Word Ellipsis (Always)": "按单词截断并加省略号（始终）",
+    "Word Justification": "按单词两端对齐",
+    "World (Global)": "世界（全局）",
+    "Write": "写入",
+    "Write Depth Fail": "写入深度失败",
+    "X": "X",
+    "X-Axis": "X 轴",
+    "X-Ray": "透视",
+    "XR": "XR",
+    "XY": "XY",
+    "XYZ": "XYZ",
+    "XZY": "XZY",
+    "Y": "Y",
+    "Y-Axis": "Y 轴",
+    "Y-Billboard": "绕 Y 轴的公告板",
+    "YXZ": "YXZ",
+    "YZX": "YZX",
+    "Yes (Higher Quality)": "是（提高质量）",
+    "Z": "Z",
+    "Z-Axis": "Z 轴",
+    "ZXY": "ZXY",
+    "ZYX": "ZYX",
+    "Zero": "零",
+    "a != b": "a != b",
+    "a < b": "a < b",
+    "a <= b": "a <= b",
+    "a == b": "a == b",
+    "a > b": "a > b",
+    "a >= b": "a >= b",
+    "auto_fps_auto_pipeline": "自动帧率，自动流水线",
+    "auto_fps_pipeline_forced_on": "自动帧率，强制启用流水线",
+    "bool": "布尔值",
+    "camelCase": "小驼峰命名（camelCase）",
+    "float": "浮点数",
+    "kebab-case": "连字符命名（kebab-case）",
+    "physics_process": "物理处理帧",
+    "pipeline_forced_on": "强制启用流水线",
+    "pose": "姿态",
+    "process": "处理帧",
+    "sRGB": "sRGB",
+    "snake_case": "蛇形命名（snake_case）",
+    "vector2": "二维向量"
+  }
+}

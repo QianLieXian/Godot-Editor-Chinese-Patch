@@ -1,5 +1,6 @@
 {
   "inputSha256": "8c7728414c31641c0ce9411dc0e00f2f06915890d7fbf94e63b6592379ee491c",
   "inputSize": 159709848,
-  "patchDigest": "2405aad4da6458d3f17a9751b75e1fe47e3277fd04d7a0bfba5fa3ea581055fd"
+  "patchDigest": "2405aad4da6458d3f17a9751b75e1fe47e3277fd04d7a0bfba5fa3ea581055fd",
+  "inspectorDigest": "bfb1da085aa0bb4d4b5e9d665e8aa8fa196a5436b5afdb8081d8282976e4a505"
 }

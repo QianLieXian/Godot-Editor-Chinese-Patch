@@ -1,0 +1,10 @@
+{
+"Alt":"Alt","Ctrl":"Ctrl","Meta":"Meta","Shift":"Shift","C#":"C#","GDScript":"GDScript","Godot":"Godot","Maya":"Maya","Modo":"Modo","RAW":"RAW","FPS":"FPS","125%":"125%","175%":"175%","75%":"75%",
+"Auto (100%)":"自动（100%）","Auto (Cancel First)":"自动（取消在前）","Auto (Disabled)":"自动（默认禁用）","Auto (Light)":"自动（轻度）","Auto (Remembers last position)":"自动（记住上次位置）","Auto (Stable)":"自动（正式版）","Auto (based on screen size)":"自动（根据屏幕尺寸）",
+"Capitalized (e.g. \"Z Index\")":"英文标题式（如 \"Z Index\"）","Raw (e.g. \"z_index\")":"原始属性名（如 \"z_index\"）",
+"Check Newest Patch":"检查最新补丁版","Check Newest Preview":"检查最新预览版","Check Newest Stable":"检查最新正式版","Disable Update Checks":"不检查更新","Close Bottom Panel":"关闭底部面板","Containers & Resources":"容器和资源","External Resources":"外部资源","Custom Position":"自定义位置",
+"Dark":"深色","Disable Contextual Alternates (Coding Ligatures)":"禁用上下文替代（代码连字）","Embed Game":"嵌入游戏","Embedded Panel":"嵌入式面板","Floating Panel":"浮动面板","Force Fullscreen":"强制全屏","Force Maximized":"强制最大化","Full Path":"完整路径",
+"Fully Axis-Locked (Minecraft)":"完全锁定轴向（Minecraft）","Partially Axis-Locked (id Tech)":"部分锁定轴向（id Tech）","GDScript and C#":"GDScript 和 C#","Icon Only":"仅图标","If Tab Active":"仅活动标签页","Last Used":"上次使用的方式","Left Mouse":"鼠标左键","Middle Mouse":"鼠标中键","Right Mouse":"鼠标右键","Mouse Button 4":"鼠标键 4","Mouse Button 5":"鼠标键 5",
+"Make Game Workspace Floating":"让游戏工作区浮动","Next Screen":"下一个屏幕","No Convention":"无命名约定","Octahedron":"八面体","Offline":"离线","Online":"在线","Open Debugger":"打开调试器","Open Output":"打开输出面板","Parent Directory And Name":"父目录和名称",
+"Previous Screen":"上一个屏幕","Primary Screen":"主屏幕","Same as Editor":"与编辑器相同的屏幕","Screen With Keyboard Focus":"键盘焦点所在屏幕","Screen With Mouse Pointer":"鼠标指针所在屏幕","Selected Only":"仅选中项","Side-by-side with Editor":"与编辑器并排","Tablet/Trackpad":"数位板／触控板","Text Only":"仅文字","Text and Icon":"文字和图标","Title Case":"首字母大写","Use Custom OpenType Feature Set":"使用自定义 OpenType 特性集","Use Per-Project Configuration":"使用项目单独的配置","Wire":"线框"
+}

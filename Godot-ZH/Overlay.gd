@@ -2,6 +2,9 @@
 # This script only runs as a SceneTree for explicitly launched editor/manager sessions.
 extends SceneTree
 
+const InspectorZh = preload("InspectorZh.gd")
+var inspector_localizer: RefCounted
+
 const LOCALE := "zh_Hans"
 const GROUPS := {
 	"editor": "godot.editor",
@@ -16,7 +19,10 @@ func _initialize() -> void:
 	if not Engine.is_editor_hint():
 		_fail("This overlay must be launched in editor or project manager mode.", ci)
 		return
-	var file_path: String = get_script().resource_path.get_base_dir().path_join("data/overlay.json")
+	var loader: Script = get_script()
+	while loader.get_base_script() != null:
+		loader = loader.get_base_script()
+	var file_path: String = loader.resource_path.get_base_dir().path_join("data/overlay.json")
 	var file := FileAccess.open(file_path, FileAccess.READ)
 	if file == null:
 		_fail("Could not open the overlay data.", ci)
@@ -57,6 +63,10 @@ func _initialize() -> void:
 			updated += 1
 			checked += 1
 	get_root().propagate_notification(Node.NOTIFICATION_TRANSLATION_CHANGED)
+	inspector_localizer = InspectorZh.new()
+	if not inspector_localizer.install(self, file_path.get_base_dir().path_join("inspector.json")):
+		_fail("Inspector supplement could not be loaded.", ci)
+		return
 	if ci:
 		var configuration := EditorInterface.get_editor_settings()
 		var inspector_style = configuration.get_setting("interface/inspector/default_property_name_style")

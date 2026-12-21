@@ -42,6 +42,7 @@ try {
     foreach ($f in $files) { if ((Get-Sha $f.FullName) -eq $manifest.inputSha256) { $source=$f; break } }
     if ($null -eq $source) { throw '未找到官方 Godot 4.8-stable Windows x64 标准版。请把 BAT 和 Godot-ZH 文件夹放在原版 EXE 旁；其他版本、.NET、ARM64 不适用。' }
     if ((Get-Sha (Join-Path $data 'overlay.json')) -ne $manifest.patchDigest) { throw '翻译文件不完整。请重新解压。' }
+    if ((Get-Sha (Join-Path $data 'inspector.json')) -ne $manifest.inspectorDigest) { throw '检视器补译词表校验失败。请完整解压新版补丁，不要混用旧文件。' }
     if ($PickProject -and !$Project) {
         Add-Type -AssemblyName System.Windows.Forms
         $dialog=[Windows.Forms.OpenFileDialog]::new()

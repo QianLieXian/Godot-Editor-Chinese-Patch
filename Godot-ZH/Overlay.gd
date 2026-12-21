@@ -62,7 +62,7 @@ func _initialize() -> void:
 				return
 			updated += 1
 			checked += 1
-	get_root().propagate_notification(Node.NOTIFICATION_TRANSLATION_CHANGED)
+	_refresh_after_startup.call_deferred()
 	inspector_localizer = InspectorZh.new()
 	if not inspector_localizer.install(self, file_path.get_base_dir().path_join("inspector.json")):
 		_fail("Inspector supplement could not be loaded.", ci)
@@ -93,3 +93,17 @@ func _fail(message: String, exit_on_failure: bool) -> void:
 	push_error("Godot-ZH: " + message)
 	if exit_on_failure:
 		quit(2)
+
+func _refresh_after_startup() -> void:
+	# Graphical builds can still have native popup controls outside the tree in
+	# MainLoop._initialize(). Deliver translation notifications only after the
+	# first frame, and never to a control that has not joined the scene tree.
+	await process_frame
+	var ids: Array[int] = [root.get_instance_id()]
+	while not ids.is_empty():
+		var n := instance_from_id(ids.pop_back()) as Node
+		if n == null or not n.is_inside_tree():
+			continue
+		for child in n.get_children(true):
+			ids.append(child.get_instance_id())
+		n.notification(Node.NOTIFICATION_TRANSLATION_CHANGED)

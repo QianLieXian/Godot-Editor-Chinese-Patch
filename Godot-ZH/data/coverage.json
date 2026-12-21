@@ -1,0 +1,35 @@
+{
+  "editor": {
+    "source": 6583,
+    "official": 6583,
+    "patched": 6583,
+    "revised": 5,
+    "new": 0,
+    "remaining": 0
+  },
+  "properties": {
+    "source": 4461,
+    "official": 4461,
+    "patched": 4461,
+    "revised": 6,
+    "new": 0,
+    "remaining": 0
+  },
+  "extractable": {
+    "source": 160,
+    "official": 73,
+    "patched": 160,
+    "revised": 0,
+    "new": 87,
+    "remaining": 0
+  },
+  "doc": {
+    "source": 24695,
+    "official": 23626,
+    "patched": 24695,
+    "revised": 0,
+    "new": 1069,
+    "remaining": 0
+  },
+  "editor_domain_missing_real_before": 62
+}

@@ -1,0 +1,3819 @@
+@@1
+3D 体素演示
+@@2
+[CameraAttributesPhysical] 用于按照物理相机参数配置渲染，负责曝光、自动曝光和景深。
+在 [WorldEnvironment] 中使用时，它为没有单独设置 [CameraAttributes] 的所有相机提供默认的曝光、自动曝光和景深参数，编辑器相机也不例外。在 [Camera3D] 中使用时，它会覆盖 [WorldEnvironment] 中设置的 [CameraAttributes]，也会覆盖该 [Camera3D] 的 [member Camera3D.far]、[member Camera3D.near]、[member Camera3D.fov] 和 [member Camera3D.keep_aspect] 属性。在 [VoxelGI] 或 [LightmapGI] 中使用时，仅应用曝光设置。
+默认值适合户外环境。有关室内环境的取值建议，请参阅各项设置的说明。
+[b]注意：[/b] 景深模糊仅支持 Forward+ 和移动端渲染方式，不支持兼容模式。
+[b]注意：[/b] 自动曝光仅支持 Forward+ 渲染方式，不支持移动端或兼容模式。
+@@3
+绘制圆形，[param position] 在局部坐标系中指定。另见 [method draw_ellipse]、[method draw_arc]、[method draw_polyline] 和 [method draw_polygon]。
+如果 [param filled] 为 [code]true[/code]，圆形会以指定的 [param color] 填充。如果 [param filled] 为 [code]false[/code]，则以指定的 [param color] 和 [param width] 绘制描边。
+如果 [param width] 为负值，会使用两点图元，而不是四点图元。因此缩放 CanvasItem 时，线条仍会保持细线。若不希望如此，请给 [param width] 传入正值，例如 [code]1.0[/code]。
+如果 [param antialiased] 为 [code]true[/code]，会在边界加上半透明羽化带，使轮廓更平滑。
+[b]注意：[/b] 只有 [param filled] 为 [code]false[/code] 时，[param width] 才有效。
+@@4
+以指定颜色和宽度绘制连接两个二维点的虚线。[param from] 和 [param to] 均使用局部坐标。另见 [method draw_line]、[method draw_multiline] 和 [method draw_polyline]。
+如果 [param width] 为负值，会使用两点图元，而不是四点图元。因此缩放 CanvasItem 时，虚线各段仍会保持细线。若不希望如此，请给 [param width] 传入正值，例如 [code]1.0[/code]。
+[param dash] 是每段实线的像素长度，间隔与它等长。如果 [param aligned] 为 [code]true[/code]，首尾两段可能变长或变短，使虚线恰好从 [param from] 开始、在 [param to] 结束。[param aligned] 为 [code]true[/code] 时，两端始终对称。如果 [param aligned] 为 [code]false[/code]，各段实线等长，但如果整条线无法容纳整数段，末尾可能看起来没有画完整。[param aligned] 为 [code]false[/code] 时，只会绘制完整的实线段。
+如果 [param antialiased] 为 [code]true[/code]，会在边界加上半透明羽化带，使轮廓更平滑。
+[b]注意：[/b] 只有 [param width] 大于 [code]0.0[/code] 时，[param antialiased] 才有效。
+@@5
+绘制多段互不相连的直线，统一使用 [param width] 和 [param color]。每段直线由局部坐标系下的 [param points] 数组中两个连续点确定，即第 i 段以 [code]points[2 * i][/code] 和 [code]points[2 * i + 1][/code] 为端点。绘制大量线段时，这比逐次调用 [method draw_line] 更快。要绘制相连的线段，请改用 [method draw_polyline]。
+如果 [param width] 为负值，会使用两点图元，而不是四点图元。因此缩放 CanvasItem 时，线条仍会保持细线。若不希望如此，请给 [param width] 传入正值，例如 [code]1.0[/code]。
+[b]注意：[/b] 只有 [param width] 大于 [code]0.0[/code] 时，[param antialiased] 才有效。
+@@6
+绘制多段互不相连的直线，宽度统一使用 [param width]，颜色则逐段指定。每段直线由局部坐标系下的 [param points] 数组中两个连续点和 [param colors] 数组中的对应颜色确定。也就是第 i 段的端点为 [code]points[2 * i][/code] 和 [code]points[2 * i + 1][/code]，颜色为 [code]colors[i][/code]。绘制大量线段时，这比逐次调用 [method draw_line] 更快。要绘制相连的线段，请改用 [method draw_polyline_colors]。
+如果 [param width] 为负值，会使用两点图元，而不是四点图元。因此缩放 CanvasItem 时，线条仍会保持细线。若不希望如此，请给 [param width] 传入正值，例如 [code]1.0[/code]。
+[b]注意：[/b] 只有 [param width] 大于 [code]0.0[/code] 时，[param antialiased] 才有效。
+@@7
+将 [param text] 折为多行，用指定的 [param font] 在局部坐标 [param pos] 处绘制。[code]pos.x[/code] 表示文本列的左边缘（即使文字更窄，也包含完整的 [param width]，且不受 [param alignment] 影响）；[code]pos.y[/code] 表示第一行基线的垂直位置。文字的颜色会乘以 [param modulate]。如果 [param width] 大于或等于 0，超出该宽度的文字会被裁剪。如果 [param oversampling] 大于零，就用它作为字体过采样系数；否则使用视口中的过采样设置。
+@@8
+绘制矩形。如果 [param filled] 为 [code]true[/code]，矩形会以指定的 [param color] 填充。如果 [param filled] 为 [code]false[/code]，则用指定的 [param color] 和 [param width] 绘制描边。[param rect] 使用局部坐标。另见 [method draw_texture_rect]。
+如果 [param width] 为负值，会使用两点图元，而不是四点图元。因此缩放 CanvasItem 时，线条仍会保持细线。若不希望如此，请给 [param width] 传入正值，例如 [code]1.0[/code]。
+如果 [param antialiased] 为 [code]true[/code]，会在边界加上半透明羽化带，使轮廓更平滑。
+[b]注意：[/b] 只有 [param filled] 为 [code]false[/code] 时，[param width] 才有效。
+[b]注意：[/b] 使用负值 [param width] 绘制不填充的矩形时，显示效果可能不理想。例如，角可能缺失；若 [param color] 为半透明，线条重叠处也可能更亮。
+@@9
+返回从此 [CanvasItem] 的局部坐标系到 [Viewport] 坐标系的变换。
+@@10
+设置或清除渲染可见性层中的某一位（[param layer] 的范围为 [code]0[/code] 至 [code]31[/code]）。与直接赋值给 [member visibility_layer] 属性相比，此方法更方便修改该 [CanvasItem] 的可见性层。
+@@11
+此 [CanvasItem] 由 [Viewport] 节点渲染时使用的渲染层。只有当该 [CanvasItem] 及其所有父节点各自至少有一个层与 [Viewport] 的画布剔除遮罩重合时，[Viewport] 才会渲染它。若要在脚本中更方便地更改此值，请参阅 [method set_visibility_layer_bit]。
+[b]注意：[/b] [CanvasItem] 不继承其父节点的可见性层。因此，如果父 [CanvasItem] 未包含子节点所在的全部层，即使两者的 [member visible] 都设为 [code]true[/code]，子节点也可能不可见。例如，父节点在第 1 层、子节点在第 2 层时，画布剔除遮罩只启用第 1 层或只启用第 2 层的 [Viewport] 都不会显示子节点（见 [member Viewport.canvas_cull_mask]）。要使父、子节点都可见，父节点必须同时位于第 1 层和第 2 层，或者将子节点的 [member top_level] 设为 [code]true[/code]。
+@@12
+若为 [code]true[/code]，此节点及其子 [CanvasItem] 节点按 Y 坐标排序：Y 坐标较大的节点绘制在较小者前面。若为 [code]false[/code]，此节点及其子 [CanvasItem] 节点按场景树顺序正常绘制。
+若父节点 A 启用了 Y 排序，子节点 B 未启用，则 B 本身参与排序，但它的子节点（C1、C2 等）会作为一组，与 B 使用相同的 Y 坐标绘制。这样无需调整场景树，就能改变场景的绘制顺序。
+只有 [member z_index] 相同的节点才会相互进行 Y 排序。
+[b]注意：[/b] Y 排序[b]不会[/b]改变 [CanvasItem] 节点的处理顺序或输入事件的处理方式。对于 [Control] 节点尤其要留意这一点。
+@@13
+此节点的绘制顺序。Z 索引越大，节点越靠前显示。取值必须在 [constant RenderingServer.CANVAS_ITEM_Z_MIN] 和 [constant RenderingServer.CANVAS_ITEM_Z_MAX] 之间（含两端）。
+[b]注意：[/b] Z 索引[b]不会[/b]改变 [CanvasItem] 节点的处理顺序或输入事件的处理方式。对于 [Control] 节点尤其要留意这一点。
+@@14
+返回从 [CanvasLayer] 的坐标系到 [Viewport] 坐标系的变换。
+@@15
+CodeEdit 是专门编辑纯文本代码文件的 [TextEdit]。它提供代码编辑器常见的功能，例如行号、代码折叠、代码补全、缩进管理，以及字符串和注释处理。
+[b]注意：[/b] 为正确显示源代码，无论语言区域如何设置，[CodeEdit] 默认都使用从左到右的文字方向。
+[note]作为 [TextEdit] 的子类，行号和列号与数组下标一样，均[i]从零开始[/i]。例如，[code]get_line(0)[/code] 取第一行，[code]get_line(1)[/code] 取第二行，以此类推。[/note]
+@@16
+鼠标或触点位于对象上时，通过 [param event] 检测尚未处理的鼠标、触摸 [InputEvent]，但不检测手势。[param viewport] 是事件来源的 [Viewport]（如果不是主视口，则必须将 [member Viewport.physics_object_picking] 设为 [code]true[/code] 才能检测到事件）。[param shape_idx] 是 [PhysicsServer2D] 检测到的形状索引。
+另见 [method Node._unhandled_input]、[method shape_find_owner] 和 [method shape_owner_get_owner]。
+[b]注意：[/b] 如果拖动从对象上开始，或者拖动路径经过对象，就会触发 [InputEventScreenDrag] 事件。
+[b]注意：[/b] [method _input_event] 要求 [member input_pickable] 为 [code]true[/code]，且 [member collision_layer] 至少启用一位。
+@@17
+返回 [member collision_layer] 中指定的层是否启用。[param layer_number] 的取值为 1 至 32。用此方法可以直接查询 [CollisionObject2D] 的某个碰撞层，而不用自行解析 [member collision_layer] 的位掩码。
+@@18
+返回 [member collision_mask] 中指定的层是否启用。[param layer_number] 的取值为 1 至 32。用此方法可以直接查询 [CollisionObject2D] 的某个碰撞遮罩位，而不用自行解析 [member collision_mask] 的位掩码。
+@@19
+此 CollisionObject2D 所在的物理层。碰撞对象可以位于 32 个层中的一层或多层。另见 [member collision_mask]。若想在脚本中更方便地修改此值，请参阅 [method set_collision_layer_value]。
+[b]注意：[/b] 对象 A 只有在对象 B 位于它扫描的任意一层时，才能检测到与对象 B 的接触。详见文档中的 [url=$DOCS_URL/tutorials/physics/physics_introduction.html#collision-layers-and-masks]碰撞层与遮罩[/url]。
+@@20
+此 CollisionObject2D 扫描的物理层。碰撞对象可以扫描 32 个层中的一层或多层。另见 [member collision_layer]。若想在脚本中更方便地修改此值，请参阅 [method set_collision_mask_value]。
+[b]注意：[/b] 对象 A 只有在对象 B 位于它扫描的任意一层时，才能检测到与对象 B 的接触。详见文档中的 [url=$DOCS_URL/tutorials/physics/physics_introduction.html#collision-layers-and-masks]碰撞层与遮罩[/url]。
+@@21
+有未处理的输入事件时发出。要求 [member input_pickable] 为 [code]true[/code]，且 [member collision_layer] 至少启用一位。详见 [method _input_event]。
+@@22
+鼠标或触点位于对象上时，通过 [param event] 检测尚未处理的鼠标、触摸 [InputEvent]，但不检测手势。[param camera] 是事件来源的 [Camera3D]（如果相机位于主视口以外的视口，则必须将父级的 [member Viewport.physics_object_picking] 设为 [code]true[/code]）。[param event_position] 是从相机向鼠标发射射线所得的命中位置，使用全局坐标。[param normal] 是命中点处的世界空间表面法线。[param shape_idx] 是 [PhysicsServer3D] 检测到的形状索引。
+另见 [method Node._unhandled_input]、[method shape_find_owner] 和 [method shape_owner_get_owner]。
+[b]注意：[/b] 如果拖动从对象上开始，或者拖动路径经过对象，就会触发 [InputEventScreenDrag] 事件。
+[b]注意：[/b] [method _input_event] 要求 [member input_ray_pickable] 为 [code]true[/code]，且 [member collision_layer] 至少启用一位。
+@@23
+根据 [param value] 启用或禁用 [member collision_layer] 的指定层，[param layer_number] 的取值为 1 至 32。与直接赋值给 [member collision_layer] 相比，此方法更方便修改 [CollisionObject3D] 的单个碰撞层。
+@@24
+根据 [param value] 启用或禁用 [member collision_mask] 的指定层，[param layer_number] 的取值为 1 至 32。与直接赋值给 [member collision_mask] 相比，此方法更方便修改 [CollisionObject3D] 的单个碰撞遮罩位。
+@@25
+此 CollisionObject3D [b]所在的[/b]物理层。碰撞对象可以位于 32 个层中的一层或多层。另见 [member collision_mask]。若想在脚本中更方便地修改此值，请参阅 [method set_collision_layer_value]。
+[b]注意：[/b] 对象 A 只有在对象 B 位于它扫描的任意一层时，才能检测到与对象 B 的接触。详见文档中的 [url=$DOCS_URL/tutorials/physics/physics_introduction.html#collision-layers-and-masks]碰撞层与遮罩[/url]。
+@@26
+此 CollisionObject3D [b]扫描的[/b]物理层。碰撞对象可以扫描 32 个层中的一层或多层。另见 [member collision_layer]。若想在脚本中更方便地修改此值，请参阅 [method set_collision_mask_value]。
+[b]注意：[/b] 对象 A 只有在对象 B 位于它扫描的任意一层时，才能检测到与对象 B 的接触。详见文档中的 [url=$DOCS_URL/tutorials/physics/physics_introduction.html#collision-layers-and-masks]碰撞层与遮罩[/url]。
+@@27
+有未处理的输入事件时发出。要求 [member input_ray_pickable] 为 [code]true[/code]，且 [member collision_layer] 至少启用一位。详见 [method _input_event]。
+@@28
+以 RGBA 格式表示的颜色，由红色（[member r]）、绿色（[member g]）、蓝色（[member b]）和透明度（[member a]）分量组成。每个分量都是 32 位浮点数，通常取 [code]0.0[/code] 至 [code]1.0[/code]。某些属性（如 [member CanvasItem.modulate]）支持大于 [code]1.0[/code] 的值，用于超亮色彩或 HDR（高动态范围）色彩。
+可以用多种方式创建颜色：使用 [Color] 的各个构造函数、[method from_hsv] 等静态方法，或使用 [url=https://en.wikipedia.org/wiki/X11_color_names]X11 颜色名称[/url]中定义的标准名称，此外还可以使用 [constant TRANSPARENT]。
+[url=https://raw.githubusercontent.com/godotengine/godot-docs/master/img/color_constants.png]颜色常量速查表[/url]
+虽然 [Color] 可以存放任何编码的值，但除非另有说明，Godot 期望 [Color] 的红色（[member r]）、绿色（[member g]）和蓝色（[member b]）分量使用 [url=https://en.wikipedia.org/wiki/SRGB#Transfer_function_(%22gamma%22)]非线性 sRGB 转换函数[/url]编码。这种颜色编码被许多传统绘图工具和网页工具采用，便于在各工具间匹配颜色。Godot 使用 sRGB 标准采用的 [url=https://en.wikipedia.org/wiki/Rec._709]Rec. ITU-R BT.709[/url] 色彩原色。
+光照等物理模拟，以及 [method get_luminance] 等色度学变换，都必须在线性编码的值上进行，才能得到正确的结果。进行这些计算时，请使用 [method srgb_to_linear] 和 [method linear_to_srgb] 在 sRGB 编码和线性编码之间转换颜色。
+[b]注意：[/b] 在布尔上下文中，[Color] 等于 [code]Color(0, 0, 0, 1)[/code]（不透明黑色）时求值为 [code]false[/code]，否则总是求值为 [code]true[/code]。
+[b]注意：[/b] C# 中的颜色常量定义在 [code]Colors[/code] 静态类，而不是 [code skip-lint]Color[/code]。命名颜色也使用 [code]PascalCase[/code]，而不是 [code]UPPER_SNAKE_CASE[/code]。例如，GDScript 中的 [code skip-lint]Color.ALICE_BLUE[/code] 在 C# 中写作 [code skip-lint]Colors.AliceBlue[/code]。
+@@29
+用于确认操作的对话框。此窗口与 [AcceptDialog] 类似，但按下取消按钮和确定按钮可能产生不同结果。两个按钮的顺序取决于宿主操作系统。
+[b]注意：[/b] 按钮尺寸由对话框控制，手动设置的尺寸会被覆盖。请改用 [theme_item AcceptDialog.buttons_min_width] 和 [theme_item AcceptDialog.buttons_min_height] 主题常量。
+若要接收取消操作，可以这样写：
+[codeblocks]
+[gdscript]
+get_cancel_button().pressed.connect(_on_canceled)
+[/gdscript]
+[csharp]
+GetCancelButton().Pressed += OnCanceled;
+[/csharp]
+[/codeblocks]
+[b]注意：[/b] [AcceptDialog] 默认不可见。要显示它，请调用该节点从 [Window] 继承的 [code]popup_*[/code] 方法之一，例如 [method Window.popup_centered_clamped]。
+@@30
+由用户实现的虚方法。重写此方法即可在界面元素上处理并接受输入。另见 [method accept_event]。
+[b]示例：[/b] 点击控件时输出一条消息：
+[codeblocks]
+[gdscript]
+func _gui_input(event):
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			print("I've been clicked D:")
+[/gdscript]
+[csharp]
+public override void _GuiInput(InputEvent @event)
+{
+	if (@event is InputEventMouseButton mb)
+	{
+		if (mb.ButtonIndex == MouseButton.Left && mb.Pressed)
+		{
+			GD.Print("I've been clicked D:");
+		}
+	}
+}
+[/csharp]
+[/codeblocks]
+如果 [param event] 继承自 [InputEventMouse]，以下情况[b]不会[/b]调用此方法：
+- 控件的 [member mouse_filter] 设为 [constant MOUSE_FILTER_IGNORE]；
+- 控件被上方另一个 [member mouse_filter] 未设为 [constant MOUSE_FILTER_IGNORE] 的控件挡住；
+- 控件的子节点收到了事件，且其 [member mouse_filter] 设为 [constant MOUSE_FILTER_STOP]，或者该子节点已经接受了事件；
+- 控件的父节点启用了 [member clip_contents]，且 [param event] 的位置超出父节点矩形；
+- [param event] 的位置不在控件内（参见 [method _has_point]）。
+[b]注意：[/b] [param event] 的位置相对此控件的原点。
+@@31
+为名为 [param name] 的主题音效创建局部覆盖项。查找主题项目时总是优先使用局部覆盖。可调用 [method remove_theme_sound_override] 移除覆盖项。
+另见 [method get_theme_sound]。
+@@32
+在树中查找第一个匹配的 [Theme]。如果该 [Theme] 含有名为 [param name]、主题类型为 [param theme_type] 的音效，就返回该音效。
+详见 [method get_theme_color]。
+@@33
+如果树中存在匹配的 [Theme]，且其中有名为 [param name]、主题类型为 [param theme_type] 的音效，则返回 [code]true[/code]。
+详见 [method get_theme_color]。
+@@34
+如果此 [Control] 节点含有名为 [param name] 的局部音效覆盖项，则返回 [code]true[/code]。
+另见 [method add_theme_sound_override]。
+@@35
+在 [member ProjectSettings.audio/buses/gui_theme_bus] 项目设置指定的总线上，以非空间化方式播放 [param stream] 资源中的音效。通常使用 [method get_theme_sound] 取得 [param stream] 对应的音效资源。
+[b]注意：[/b] 此方法不适合播放普通游戏音效，因为控制能力十分有限。请根据用途使用 [AudioStreamPlayer]、[AudioStreamPlayer2D] 或 [AudioStreamPlayer3D]。
+@@36
+移除名为 [param name] 的局部主题音效覆盖项。此覆盖项此前由 [method add_theme_sound_override] 或检视器添加。
+@@37
+节点包围矩形的最大尺寸。如果设为大于或等于 [code](0, 0)[/code] 的值，节点的包围矩形不会超过该尺寸。低于 [code](0, 0)[/code] 的分量表示该轴没有最大限制。如果与 [member custom_minimum_size] 冲突，以此值优先。
+[b]注意：[/b] 最终生效的最大尺寸可能受父节点的最大尺寸限制（见 [member propagate_maximum_size]），因此建议用 [method get_combined_maximum_size] 取得最大尺寸，而不是只用 [method get_maximum_size]。同理，计算最小尺寸时请用 [method get_bound_minimum_size]，而非 [method get_combined_minimum_size]。
+[b]注意：[/b] 并非所有 [Control] 子类都能恰当地处理此限制，内容仍可能超出包围矩形。可将 [member clip_contents] 设为 [code]true[/code]，防止子控件画到该范围之外；节点为 [Container] 时尤其有用。
+@@38
+控件的横向尺寸改变时，决定它沿水平方向往哪侧扩展或收缩。
+@@39
+控件的纵向尺寸改变时，决定它沿垂直方向往哪侧扩展或收缩。
+@@40
+告诉父 [Container] 在计算最小尺寸时使用此节点的 [member custom_maximum_size]。与 [member size_flags_horizontal] 和 [member size_flags_vertical] 搭配使用。
+[b]注意：[/b] 设置此标志[b]并不[/b]保证节点会调整到最大尺寸。如果父容器启用了 [member size_flags_stretch_ratio] 来布局子项，设置此标志的节点会优先参与拉伸。多个节点同时设置时，仍按它们各自的拉伸比例分配空间。
+@@41
+如果控件在某一轴上变大或变小，它会朝左侧或上侧扩展或收缩。
+@@42
+如果控件在某一轴上变大或变小，它会朝右侧或下侧扩展或收缩。
+@@43
+如果控件在某一轴上变大或变小，它会在两侧等量扩展或收缩。
+@@44
+按指定轴重映射 [method BoneConstraint3D.set_reference_bone] 所设参考骨骼的变换，再将结果应用到 [method BoneConstraint3D.set_apply_bone] 所设的目标骨骼。可用选项控制重映射方式。
+根据 [method set_relative] 和 [method set_additive] 的组合，共有四种应用方式。
+[b]相对 + 叠加：[/b]
+- 提取参考姿势相对静止姿势的变换，叠加到目标骨骼的当前姿势。
+[b]相对 + 不叠加：[/b]
+- 提取参考姿势相对静止姿势的变换，应用到目标骨骼的静止姿势。
+[b]非相对 + 叠加：[/b]
+- 提取参考骨骼的绝对姿势，叠加到目标骨骼的当前姿势。
+[b]非相对 + 不叠加：[/b]
+- 提取参考骨骼的绝对姿势，用它替换目标骨骼的姿势。
+[b]注意：[/b] 只有 [method BoneConstraint3D.get_reference_type] 为 [constant BoneConstraint3D.REFERENCE_TYPE_BONE] 时，才能使用相对和全局选项。另见 [enum BoneConstraint3D.ReferenceType]。
+[b]注意：[/b] 限制旋转轴后，旋转超过 [code]180[/code] 度可能导致翻转。
+@@45
+如果 [param index] 处的设置启用了全局选项，则返回 [code]true[/code]。
+@@46
+将 [param index] 处设置的叠加选项设为 [param enabled]。这个选项主要影响如何将变换应用到 [method BoneConstraint3D.set_apply_bone] 所设的目标骨骼。
+如果 [param enabled] 为 [code]true[/code]，将处理后的变换叠加到当前目标骨骼的姿势。
+如果 [param enabled] 为 [code]false[/code]，用处理后的变换替换当前目标骨骼的姿势。但若将 [method set_relative] 设为 [code]true[/code]，则该变换相对于静止姿势。
+@@47
+将 [param index] 处设置的全局选项设为 [param enabled]。
+如果 [param enabled] 为 [code]true[/code]，用参考骨骼的全局姿势作为重映射来源。
+如果 [param enabled] 为 [code]false[/code]，用参考骨骼的局部姿势作为重映射来源。
+[b]注意：[/b] 如果参考骨骼的父骨骼存在非均匀缩放，从全局空间看参考骨骼会发生偏斜。局部姿势不包含该偏斜，因此缩放结果可能与预期不符。
+@@48
+将 [param index] 处设置的相对选项设为 [param enabled]。
+如果 [param enabled] 为 [code]true[/code]，提取和应用的变换都相对于静止姿势。
+如果 [param enabled] 为 [code]false[/code]，提取绝对变换。
+@@49
+复制 [method BoneConstraint3D.set_reference_bone] 所设参考骨骼的变换，按遮罩和选项处理后，再应用到 [method BoneConstraint3D.set_apply_bone] 所设的目标骨骼。
+根据 [method set_relative] 和 [method set_additive] 的组合，共有四种应用方式。
+[b]相对 + 叠加：[/b]
+- 提取参考姿势相对静止姿势的变换，叠加到目标骨骼的当前姿势。
+[b]相对 + 不叠加：[/b]
+- 提取参考姿势相对静止姿势的变换，应用到目标骨骼的静止姿势。
+[b]非相对 + 叠加：[/b]
+- 提取参考骨骼的绝对姿势，叠加到目标骨骼的当前姿势。
+[b]非相对 + 不叠加：[/b]
+- 提取参考骨骼的绝对姿势，用它替换目标骨骼的姿势。
+[b]注意：[/b] 只有 [method BoneConstraint3D.get_reference_type] 为 [constant BoneConstraint3D.REFERENCE_TYPE_BONE] 时，才能使用相对和全局选项。另见 [enum BoneConstraint3D.ReferenceType]。
+@@50
+如果 [param enabled] 为 [code]true[/code]，则复制 X 轴分量。
+@@51
+如果 [param enabled] 为 [code]true[/code]，则反转 X 轴分量。
+@@52
+如果 [param enabled] 为 [code]true[/code]，则复制 Y 轴分量。
+@@53
+如果 [param enabled] 为 [code]true[/code]，则反转 Y 轴分量。
+@@54
+如果 [param enabled] 为 [code]true[/code]，则复制 Z 轴分量。
+@@55
+如果 [param enabled] 为 [code]true[/code]，则反转 Z 轴分量。
+@@56
+如果 [param enabled] 为 [code]true[/code]，则复制位置。
+@@57
+如果 [param enabled] 为 [code]true[/code]，则复制旋转。
+@@58
+如果 [param enabled] 为 [code]true[/code]，则复制缩放。
+@@59
+将 [param index] 处设置的全局选项设为 [param enabled]。
+如果 [param enabled] 为 [code]true[/code]，则提取并应用参考骨骼的全局姿势，使目标骨骼的全局姿势与之重合。
+如果 [param enabled] 为 [code]false[/code]，则提取参考骨骼的局部姿势，并应用到目标骨骼的局部姿势。
+[b]注意：[/b] 如果参考骨骼的父骨骼存在非均匀缩放，从全局空间看参考骨骼会发生偏斜。局部姿势不包含该偏斜，因此缩放结果可能与预期不符。
+@@60
+若屏幕阅读器、盲文显示器或其他辅助应用处于活动状态，则返回 [code]1[/code]；否则返回 [code]0[/code]。状态未知时返回 [code]-1[/code]。
+[b]注意：[/b] 此方法在 Android、Linux、macOS 和 Windows 上实现。
+[b]注意：[/b] 无障碍调试工具，例如 Windows 上的 Accessibility Insights、macOS 上的 Accessibility Inspector 或 Linux/BSD 上的 AT-SPI Browser，不算辅助应用，因此不会影响此值。若要用这些工具测试项目，请将 [member ProjectSettings.accessibility/general/accessibility_support] 设为 [code]1[/code]。
+@@61
+应使用高对比度界面主题时返回 [code]1[/code]，否则返回 [code]0[/code]。状态未知时返回 [code]-1[/code]。
+[b]注意：[/b] 此方法在 Android、Linux（X11/Wayland，GNOME）、macOS 和 Windows 上实现。
+@@62
+应禁用可能诱发光敏性癫痫发作的闪光、闪烁及其他动态内容时，返回 [code]1[/code]；否则返回 [code]0[/code]。状态未知时返回 [code]-1[/code]。
+[b]注意：[/b] 此方法在 Android、macOS 和 Windows 上实现。
+@@63
+返回由 [Rect2] 构成的 [Array]，每个矩形都是屏幕开孔或刘海缺口的包围矩形。这些区域不具备显示功能，常见于全面屏，供相机和传感器使用。设备没有开孔时返回空数组。另见 [method get_display_safe_area]。
+[b]注意：[/b] 所返回的矩形相对于物理屏幕，而不是虚拟桌面。
+[b]注意：[/b] [param screen] 可以使用以下任一常量：[constant SCREEN_OF_MAIN_WINDOW]、[constant SCREEN_PRIMARY]、[constant SCREEN_WITH_MOUSE_FOCUS] 或 [constant SCREEN_WITH_KEYBOARD_FOCUS]。
+[b]注意：[/b] 目前仅在 Android 和 macOS 上实现。其他平台即使有屏幕开孔或缺口，也会返回空数组。
+@@64
+返回显示器上未被遮挡的区域。可交互控件应在这个区域内绘制。另见 [method get_display_cutouts]。
+[b]注意：[/b] 所返回的矩形相对于物理屏幕，而不是虚拟桌面。
+[b]注意：[/b] [param screen] 可以使用以下任一常量：[constant SCREEN_OF_MAIN_WINDOW]、[constant SCREEN_PRIMARY]、[constant SCREEN_WITH_MOUSE_FOCUS] 或 [constant SCREEN_WITH_KEYBOARD_FOCUS]。
+[b]注意：[/b] 目前仅在 Android、iOS 和 macOS 上实现。在其他平台上以 [code]screen_get_usable_rect(SCREEN_OF_MAIN_WINDOW)[/code] 的结果作为替代。另见 [method screen_get_usable_rect]。
+@@65
+返回位于屏幕指定位置 [param position]（单位：像素）的窗口 ID。多显示器环境中的屏幕位置相对于虚拟桌面区域。若各显示器的分辨率或方向不同，原点可能不在任何一块显示器内，如下所示：
+[codeblock lang=text]
+* (0, 0)        ┌───────┐
+                │       │
+┌─────────────┐ │       │
+│             │ │       │
+│             │ │       │
+└─────────────┘ └───────┘
+[/codeblock]
+@@66
+将物理键码 [param keycode]（按照美式 QWERTY 布局）转换为当前键盘布局中的键码。
+[b]注意：[/b] 此方法在 Linux（X11/Wayland）、macOS 和 Windows 上实现。
+@@67
+将物理键码 [param keycode]（按照美式 QWERTY 布局）转换为当前键盘布局中印在该键上的本地化标签。
+[b]注意：[/b] 此方法在 Linux（X11/Wayland）、macOS 和 Windows 上实现。
+@@68
+返回键盘布局的数量。
+[b]注意：[/b] 此方法在 Linux（X11/Wayland）、macOS 和 Windows 上实现。
+@@69
+返回索引 [param index] 处键盘布局的 ISO-639/BCP-47 语言代码。
+[b]注意：[/b] 此方法在 Linux（X11/Wayland）、macOS 和 Windows 上实现。
+@@70
+返回索引 [param index] 处键盘布局的本地化名称。
+[b]注意：[/b] 此方法在 Linux（X11/Wayland）、macOS 和 Windows 上实现。
+@@71
+设置当前使用的键盘布局。
+[b]注意：[/b] 此方法在 Linux（X11/Wayland）、macOS 和 Windows 上实现。
+@@72
+返回屏幕左上角的位置，单位为像素。若 [param screen] 无效，则返回 [constant Vector2i.ZERO]。多显示器环境中的屏幕位置相对于虚拟桌面区域。如果各显示器的分辨率或方向不同，原点可能不在任何一块显示器内，如下所示：
+[codeblock lang=text]
+* (0, 0)        ┌───────┐
+                │       │
+┌─────────────┐ │       │
+│             │ │       │
+│             │ │       │
+└─────────────┘ └───────┘
+[/codeblock]
+另见 [method screen_get_size]。
+[b]注意：[/b] [param screen] 可以使用以下任一常量：[constant SCREEN_OF_MAIN_WINDOW]、[constant SCREEN_PRIMARY]、[constant SCREEN_WITH_MOUSE_FOCUS] 或 [constant SCREEN_WITH_KEYBOARD_FOCUS]。
+@@73
+按索引返回指定屏幕的缩放系数。若 [param screen] 无效，则返回 [code]1.0[/code]。另见 [method screen_get_max_scale]。
+[b]注意：[/b] [param screen] 可以使用以下任一常量：[constant SCREEN_OF_MAIN_WINDOW]、[constant SCREEN_PRIMARY]、[constant SCREEN_WITH_MOUSE_FOCUS] 或 [constant SCREEN_WITH_KEYBOARD_FOCUS]。
+[b]注意：[/b] 在 macOS 上，高像素密度（Retina）屏幕返回 [code]2.0[/code]，其他情况返回 [code]1.0[/code]。
+[b]注意：[/b] 在 Linux（Wayland）上，只有 [param screen] 为 [constant SCREEN_OF_MAIN_WINDOW] 时结果才准确。受 API 限制，直接传入索引时，如果屏幕使用分数缩放，则返回向上取整的整数（例如 [code]1.25[/code] 会被取整为 [code]2.0[/code]）。
+[b]注意：[/b] 此方法在 Android、iOS、Web、macOS、Linux 和 Windows 上实现。其他平台始终返回 [code]1.0[/code]。
+@@74
+显示一条系统浮出通知，附带 [param title]、[param text]，以及可选的 [param image]。图像 [param image] 应为正方形，边长不超过 512 像素，编码成 PNG 后不应超过 4 MB。[param callback] 应接收两个参数：[int]（通知 ID）和 [enum NotificationStatus]。返回通知 ID；失败时返回 [constant INVALID_NOTIFICATION_ID]。
+[b]注意：[/b] 此方法仅在 Windows 上实现。
+@@75
+当从操作系统的文件管理器向 [param window_id] 指定的窗口拖入文件时，调用这里设置的 [param callback]。[param callback] 应接收一个 [PackedStringArray] 参数，即拖入的文件列表。
+[b]警告：[/b] 仅供高级用户使用！为 [Window] 节点添加此类回调会覆盖其默认实现，可能引入故障。
+[b]注意：[/b] 此方法在 Windows、macOS、Linux（X11/Wayland）和 Web 上实现。
+[b]注意：[/b] Web 平台会将拖入的文件放在临时目录，回调结束后自动删除。
+@@76
+为 [param window_id] 指定一个不应被 [url=https://en.wikipedia.org/wiki/Input_method]输入法编辑器[/url]弹窗遮挡的矩形。只有通过 [method window_set_ime_active] 将 [param window_id] 对应窗口的输入法激活状态设为 [code]true[/code] 才有效。
+[b]注意：[/b] 此方法仅在 Windows 上实现。
+@@77
+在窗口中设置一个接收鼠标事件的多边形区域。此区域外的鼠标事件会穿透窗口。
+传入空数组会禁用穿透（所有鼠标事件均由窗口拦截，这是默认行为）。
+[codeblocks]
+[gdscript]
+# Set region, using Path2D node.
+DisplayServer.window_set_mouse_passthrough($Path2D.curve.get_baked_points())
+
+# Set region, using Polygon2D node.
+DisplayServer.window_set_mouse_passthrough($Polygon2D.polygon)
+
+# Reset region to default.
+DisplayServer.window_set_mouse_passthrough([])
+[/gdscript]
+[csharp]
+// Set region, using Path2D node.
+DisplayServer.WindowSetMousePassthrough(GetNode<Path2D>("Path2D").Curve.GetBakedPoints());
+
+// Set region, using Polygon2D node.
+DisplayServer.WindowSetMousePassthrough(GetNode<Polygon2D>("Polygon2D").Polygon);
+
+// Reset region to default.
+DisplayServer.WindowSetMousePassthrough([]);
+[/csharp]
+[/codeblocks]
+[b]注意：[/b] 在 Windows 上，窗口位于该区域之外的部分不会绘制；Linux（X11）和 macOS 则仍会绘制这些部分。
+[b]注意：[/b] 此方法在 Linux（X11/Wayland）、macOS 和 Windows 上实现。
+@@78
+将指定窗口的位置设为 [param position]。多显示器环境中的屏幕位置相对于虚拟桌面区域。如果各显示器的分辨率或方向不同，原点可能不在任何一块显示器内，如下所示：
+[codeblock lang=text]
+* (0, 0)        ┌───────┐
+                │       │
+┌─────────────┐ │       │
+│             │ │       │
+│             │ │       │
+└─────────────┘ └───────┘
+[/codeblock]
+另见 [method window_get_position] 和 [method window_set_size]。
+[b]注意：[/b] 建议改用 [member Window.position] 修改此值。
+[b]注意：[/b] 在 Linux（Wayland）上调用此方法不会产生任何效果。
+@@79
+屏幕方向发生变化时发出。新方向由 [param orientation] 给出。
+[b]注意：[/b] 此方法在 Android 和 iOS 上实现。
+@@80
+显示服务器正在将窗口嵌入另一个进程。[b]仅 macOS[/b]
+@@81
+捕获鼠标。指针会被隐藏并锁定在窗口管理器窗口的中心。
+[b]注意：[/b] 若要在此模式下处理鼠标移动，请使用 [member InputEventMouseMotion.relative] 或 [member InputEventMouseMotion.screen_relative]。
+[b]注意：[/b] 即使鼠标已捕获，位于窗口中心的按钮仍可能被鼠标点按。
+@@82
+表示不存在的系统浮出通知的 ID。
+@@83
+未指定屏幕传感器方向。
+@@84
+竖屏方向（正常竖屏或倒置竖屏）。
+@@85
+横屏方向（正常横屏或反向横屏）。
+@@86
+所有鼠标事件均传给同一应用位于下方的窗口。
+[b]注意：[/b] 此标志在 Linux（X11/Wayland）、macOS 和 Windows 上实现。
+@@87
+用户通过点击或触摸激活了系统浮出通知。
+@@88
+系统浮出通知已过期，或已被用户主动关闭。
+@@89
+尝试显示系统浮出通知失败。
+@@90
+禁用垂直同步，引擎会尽可能快地显示帧（可能出现画面撕裂）。不限制帧率（不考虑 [member Engine.max_fps]）。
+[note]帧率可能非常高，某些硬件会产生可听见的线圈啸叫。可通过 [member Engine.max_fps] 限制帧率来避免，设得越低通常啸叫越轻。[/note]
+@@91
+在垂直消隐间隔显示队列里最新的图像，同时继续渲染其余缓冲图像（不会出现画面撕裂）。不限制帧率（不考虑 [member Engine.max_fps]）。
+通常允许尽可能快地渲染，有助于降低输入延迟，但并不保证（也称“快速”垂直同步）。当渲染帧率至少为显示器刷新率的两倍时，[constant VSYNC_MAILBOX] 效果最好。使用兼容渲染方式时，行为与 [constant VSYNC_ENABLED] 一致。
+[note]帧率可能非常高，某些硬件会产生可听见的线圈啸叫。可通过 [member Engine.max_fps] 限制帧率来避免，设得越低通常啸叫越轻。[/note]
+@@92
+OpenGL 的 RGBA 纹理格式，含四个分量，每个分量的位深为 8。
+绘制到该纹理时，会将色彩编码从线性转换为 sRGB。
+@@93
+[EditorContextMenuPlugin] 可向编辑器的右键菜单加入自定义选项。使用 [method EditorPlugin.add_context_menu_plugin] 注册。
+支持添加插件的区域列表见 [enum ContextMenuSlot]。
+@@94
+创建右键菜单时调用。可通过 [method add_context_menu_item] 或 [method add_context_menu_item_from_shortcut] 添加自定义选项。[param data] 包含上下文数据，内容因右键菜单的挂载位置而异。详见 [enum ContextMenuSlot] 的说明。
+@@95
+请改用 [method _get_menu_options]。
+@@96
+[b]注意：[/b] 出于兼容性考虑，实现此方法后，快捷键回调会收到旧格式的数据。
+@@97
+为插件指定位置的右键菜单添加自定义选项。[param callback] 应是只接收一个 [Dictionary] 参数的方法。选中该选项时会调用它，回调收到的数据与 [method _get_menu_options] 中的数据相同。
+[codeblock]
+func _get_menu_options(data):
+	add_context_menu_item("File Custom options", handle, ICON)
+[/codeblock]
+若要给菜单项分配快捷键，请改用 [method add_context_menu_item_from_shortcut]。
+@@98
+为插件指定位置的右键菜单添加自定义选项。该选项绑定 [param shortcut]，并复用快捷键的回调。快捷键须先用 [method add_menu_shortcut] 注册。
+[codeblock]
+func _init():
+	add_menu_shortcut(SHORTCUT, handle)
+
+func _get_menu_options(paths):
+	add_context_menu_item_from_shortcut("File Custom options", SHORTCUT, ICON)
+[/codeblock]
+@@99
+为插件指定位置的右键菜单添加子菜单。子菜单不会自动处理，需要自行连接它的信号。每次弹出菜单后，子菜单都会被释放，因此每次都要提供新的 [PopupMenu]。
+[codeblock]
+func _get_menu_options(data):
+	var popup_menu = PopupMenu.new()
+	popup_menu.add_item("Blue")
+	popup_menu.add_item("White")
+	popup_menu.id_pressed.connect(_on_color_submenu_option)
+
+	add_context_submenu_item("Set Node Color", popup_menu)
+[/codeblock]
+@@100
+注册与插件右键菜单关联的快捷键。此方法只应调用一次，例如在插件的 [method Object._init] 中。当菜单对应的上下文生效时（如文件系统面板获得焦点），用户按下指定的 [param shortcut] 会调用 [param callback]。与 [method add_context_menu_item] 一样，回调应只接收一个数据 [Dictionary]。
+[codeblock]
+func _init():
+	add_menu_shortcut(SHORTCUT, handle)
+[/codeblock]
+@@101
+场景面板的右键菜单。数据 [Dictionary] 包含：
+[code]&"selected_nodes": Array[Node][/code]：当前选中节点的列表（与 [method EditorSelection.get_top_selected_nodes] 相同）。
+@@102
+文件系统面板的右键菜单。数据 [Dictionary] 包含：
+[code]&"selected_files": PackedStringArray[/code]：已选文件列表。
+@@103
+脚本编辑器的脚本标签页和着色器编辑器的着色器标签页的右键菜单。数据 [Dictionary] 包含：
+[code]&"selected_resource": Resource[/code]：当前选中的资源，可为 [Script]、[Shader] 或文本文件；帮助页面则为 [code]null[/code]。
+[code]&"path": String[/code]：所选文件的路径。选中帮助页面时，路径为打开的类名，前缀是 [code]help:[/code]。
+@@104
+文件系统面板右键菜单的「创建…」子菜单，或右键点击空白处时主菜单中的「新建」部分。数据 [Dictionary] 包含：
+[code]&"base_directory": String[/code]：要创建文件的目标目录。
+[code]&"needs_prefix": bool[/code]：选项名称是否需要加上「新建」前缀（与原生选项保持一致）。
+[codeblock]
+func _get_menu_options(data):
+	if data["needs_prefix"]:
+		add_context_menu_item("New Image File...", create_image)
+	else:
+		add_context_menu_item("Image File...", create_image)
+[/codeblock]
+@@105
+脚本编辑器中代码编辑区的右键菜单。数据 [Dictionary] 包含：
+[code]&"code_edit": CodeEdit[/code]：代码编辑器实例。
+[code]&"file_path": String[/code]：当前编辑文件的路径。
+@@106
+场景标签页的右键菜单。数据 [Dictionary] 包含：
+[code]&"selected_scene": String[/code]：所选或点击的场景标签页对应的场景路径。点击空白处时为空。
+@@107
+二维编辑器视口的右键菜单。数据 [Dictionary] 包含：
+[code]&"hovered_nodes": Array[CanvasItem][/code]：光标下的 [CanvasItem] 节点。
+[code]&"mouse_position": Vector2[/code]：鼠标在二维场景中的局部位置。
+@@108
+检视器中编辑器属性的右键菜单。数据 [Dictionary] 包含：
+[code]&"property": EditorProperty[/code]：点击的 [EditorProperty] 对象。
+[code]&"object": Object[/code]：正在检视器中编辑的对象。
+[code]&"property_name": StringName[/code]：在对象上点击的属性名。
+@@109
+请改用 [method _update_layout_and_slot]。
+@@110
+实现此方法可处理该面板的布局和停靠位置切换。[param layout] 是 [enum DockLayout] 的常量之一，[param slot] 是 [enum DockSlot] 的常量之一。
+[codeblock]
+func _update_layout_and_slot(layout, slot):
+	box_container.vertical = (layout == DOCK_LAYOUT_VERTICAL)
+[/codeblock]
+@@111
+如果为 [code]true[/code]，且此面板停靠在主屏幕中，在场景树中选择节点时可以切离此面板。只有其他主屏幕面板（二维或三维）能够处理所选节点时，才会切换。
+@@112
+面板关闭时发出，在从父节点移除面板之前触发。可以使用面板弹出菜单中的「关闭」按钮或 [method close] 来关闭面板；布局变化也可能导致面板关闭。
+@@113
+允许将此面板用作主屏幕。
+@@114
+允许将此面板放在主屏幕以外的任意可用停靠位置。
+@@115
+编辑器的主屏幕。
+@@116
+按指定预设导出项目文件。除了 PCK 和 ZIP，也可用此方法实现自定义导出格式。每导出一个文件，都会调用其中一个回调。
+[param save_cb] 对所有导出文件调用，参数为 [code]info: Dictionary[/code] 和 [code]file_data: PackedByteArray[/code]。[code]info[/code] 字典包含 [code]path: String[/code]、[code]source_path: String[/code]、[code]file_index: int[/code] 和 [code]file_count: int[/code]。
+[param shared_cb] 在导出原生共享库或静态库时调用，参数为 [code]file_path: String[/code]、[code]tags: PackedStringArray[/code] 和 [code]target_folder: String[/code]。
+[b]注意：[/b] [code]file_index[/code] 和 [code]file_count[/code] 只用于跟踪进度，不一定唯一或精确。
+[b]注意：[/b] Godot 4.8 更改了 [param save_cb] 的签名。如果传入的 Callable 接收 7 个参数，兼容代码会自动使用[url=https://docs.godotengine.org/en/4.7/classes/class_editorexportplatform.html#class-editorexportplatform-method-export-project-files]以前的签名[/url]。
+@@117
+应用导出格式（[code]*.apk[/code]、[code]*.aab[/code] 或 [code]*.aar[/code]）。
+@@118
+如果为 [code]true[/code]，则为 Gradle 正式构建启用 R8 代码缩减和混淆。
+这样可减小应用体积、移除未用到的字节码，并符合 Google Play 管理中心的优化指南。
+[b]注意：[/b] 仅适用于正式构建（未勾选[b]导出调试版[/b]），并且要求启用 [member gradle_build/use_gradle_build]。
+@@119
+返回用于远程部署的设备架构。
+@@120
+返回远程部署菜单中 [param device] 对应选项的图标。图标应为 16×16 像素，并按当前编辑器缩放比例调整（见 [method EditorInterface.get_editor_scale]）。
+@@121
+返回远程部署菜单中 [param device] 对应选项的标签。
+@@122
+返回远程部署菜单中 [param device] 对应选项的提示文本。
+@@123
+返回远程部署菜单中可用设备或其他选项的数量。
+@@124
+返回远程部署菜单按钮的提示文本。
+@@125
+返回远程部署菜单按钮的图标。图标应为 16×16 像素，并按当前编辑器缩放比例调整（见 [method EditorInterface.get_editor_scale]）。
+@@126
+如果远程部署选项发生变化且需要更新编辑器界面，则返回 [code]true[/code]。
+@@127
+选中远程部署菜单中的 [param device] 选项时调用。
+实现应将项目导出到临时位置，上传到指定的 [param device] 并运行，或执行该菜单项对应的其他操作。
+@@128
+Apple 团队 ID，是一个唯一的 10 字符字符串。可在 Apple 开发者账户面板的「会员资格详情」中查看，也可查阅代码签名证书的「组织单位」字段。参阅[url=https://developer.apple.com/help/account/manage-your-team/locate-your-team-id]查找团队 ID[/url]。
+@@129
+描述文件名称。设置 Xcode 调试构建的 [code]PROVISIONING_PROFILE_SPECIFIER[/code]。[url=https://developer.apple.com/documentation/xcode/build-settings-reference#Provisioning-Profile]用于手动设置描述文件[/url]。
+可通过环境变量 [code]GODOT_APPLE_PLATFORM_PROFILE_SPECIFIER_DEBUG[/code] 覆盖。
+@@130
+描述文件名称。设置 Xcode 正式构建的 [code]PROVISIONING_PROFILE_SPECIFIER[/code]。[url=https://developer.apple.com/documentation/xcode/build-settings-reference#Provisioning-Profile]用于手动设置描述文件[/url]。
+可通过环境变量 [code]GODOT_APPLE_PLATFORM_PROFILE_SPECIFIER_RELEASE[/code] 覆盖。
+@@131
+如果为 [code]true[/code]，导出的项目将包含 [code]arm64[/code] 二进制文件。
+@@132
+App Store 用的应用图标文件。留空时使用 [member ProjectSettings.application/config/icon]。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@133
+用于生成其他图标的基础应用图标。留空时使用 [member ProjectSettings.application/config/icon]。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@134
+iOS 应用的 64×64 图标文件（2 倍 DPI）。留空时使用 [member ProjectSettings.application/config/icon]。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@135
+iOS 应用的 64×64 图标文件（2 倍 DPI，深色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@136
+iOS 应用的 64×64 图标文件（2 倍 DPI，着色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@137
+iOS 应用的 68×68 图标文件（2 倍 DPI）。留空时使用 [member ProjectSettings.application/config/icon]。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@138
+iOS 应用的 68×68 图标文件（2 倍 DPI，深色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@139
+iOS 应用的 68×68 图标文件（2 倍 DPI，着色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@140
+iOS 应用的 64×64 图标文件（3 倍 DPI）。留空时使用 [member ProjectSettings.application/config/icon]。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@141
+iOS 应用的 64×64 图标文件（3 倍 DPI，深色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@142
+iOS 应用的 64×64 图标文件（3 倍 DPI，着色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@143
+iPad 主屏幕的应用图标文件（2 倍 DPI）。留空时使用 [member ProjectSettings.application/config/icon]。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@144
+iPad 主屏幕的应用图标文件（2 倍 DPI，深色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@145
+iPad 主屏幕的应用图标文件（2 倍 DPI，着色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@146
+iPad 主屏幕的应用图标文件（3 倍 DPI）。留空时使用 [member ProjectSettings.application/config/icon]。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@147
+iPad 主屏幕的应用图标文件（3 倍 DPI，深色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@148
+iPad 主屏幕的应用图标文件（3 倍 DPI，着色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@149
+iPhone 主屏幕的应用图标文件（2 倍 DPI）。留空时使用 [member ProjectSettings.application/config/icon]。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@150
+iPhone 主屏幕的应用图标文件（2 倍 DPI，深色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@151
+iPhone 主屏幕的应用图标文件（2 倍 DPI，着色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@152
+iPhone 主屏幕的应用图标文件（3 倍 DPI）。留空时使用 [member ProjectSettings.application/config/icon]。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@153
+iPhone 主屏幕的应用图标文件（3 倍 DPI，深色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@154
+iPhone 主屏幕的应用图标文件（3 倍 DPI，着色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@155
+iPad 和 iPhone 的通知图标文件（2 倍 DPI）。留空时使用 [member ProjectSettings.application/config/icon]。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@156
+iPad 和 iPhone 的通知图标文件（2 倍 DPI，深色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@157
+iPad 和 iPhone 的通知图标文件（2 倍 DPI，着色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@158
+iPhone 的通知图标文件（3 倍 DPI）。留空时使用 [member ProjectSettings.application/config/icon]。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@159
+iPhone 的通知图标文件（3 倍 DPI，深色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@160
+iPhone 的通知图标文件（3 倍 DPI，着色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@161
+iPad 和 iPhone 的通知图标文件（3 倍 DPI）。留空时使用 [member ProjectSettings.application/config/icon]。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@162
+iPad 和 iPhone 的通知图标文件（3 倍 DPI，深色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@163
+iPad 和 iPhone 的通知图标文件（3 倍 DPI，着色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@164
+iPad 和 iPhone 的应用设置图标文件（2 倍 DPI）。留空时使用 [member ProjectSettings.application/config/icon]。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@165
+iPad 和 iPhone 的应用设置图标文件（2 倍 DPI，深色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@166
+iPad 和 iPhone 的应用设置图标文件（2 倍 DPI，着色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@167
+iPhone 的应用设置图标文件（3 倍 DPI）。留空时使用 [member ProjectSettings.application/config/icon]。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@168
+iPhone 的应用设置图标文件（3 倍 DPI，深色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@169
+iPhone 的应用设置图标文件（3 倍 DPI，着色版）。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@170
+iPad 和 iPhone 的 Spotlight 图标文件（2 倍 DPI）。留空时使用 [member ProjectSettings.application/config/icon]。参阅[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@171
+iPad 和 iPhone 的 Spotlight 图标文件（2 倍 DPI，深色版）。参见[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@172
+iPad 和 iPhone 的 Spotlight 图标文件（2 倍 DPI，着色版）。参见[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@173
+iPad 和 iPhone 的 Spotlight 图标文件（3 倍 DPI）。如果留空，则使用 [member ProjectSettings.application/config/icon]。参见[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@174
+iPad 和 iPhone 的 Spotlight 图标文件（3 倍 DPI，深色版）。参见[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@175
+iPad 和 iPhone 的 Spotlight 图标文件（3 倍 DPI，着色版）。参见[url=https://developer.apple.com/design/human-interface-guidelines/foundations/app-icons]应用图标[/url]。
+@@176
+应用使用活动键盘 API 的原因。参见[url=https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api]说明必填理由 API 的用途[/url]。
+@@177
+指示应用是否收集电子邮件地址。
+@@178
+应用收集电子邮件地址的原因。参见[url=https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests]在隐私清单中说明数据用途[/url]。
+@@179
+指示应用是否将电子邮件地址与用户身份关联。
+@@180
+指示应用是否使用电子邮件地址进行跟踪。
+@@181
+指示应用是否收集电话号码。
+@@182
+应用收集电话号码的原因。参见[url=https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests]在隐私清单中说明数据用途[/url]。
+@@183
+指示应用是否将电话号码与用户身份关联。
+@@184
+指示应用是否使用电话号码进行跟踪。
+@@185
+指示应用是否收集实际地址。
+@@186
+应用收集实际地址的原因。参见[url=https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_data_use_in_privacy_manifests]在隐私清单中说明数据用途[/url]。
+@@187
+指示应用是否将实际地址与用户身份关联。
+@@188
+指示应用是否使用实际地址进行跟踪。
+@@189
+应用使用磁盘剩余空间 API 的原因。参见[url=https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api]说明必填理由 API 的用途[/url]。
+@@190
+应用使用文件时间戳或元数据 API 的原因。参见[url=https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api]说明必填理由 API 的用途[/url]。
+@@191
+应用使用系统启动时间或绝对时间 API 的原因。参见[url=https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api]说明必填理由 API 的用途[/url]。
+@@192
+应用使用用户默认设置 API 的原因。参见[url=https://developer.apple.com/documentation/bundleresources/privacy_manifest_files/describing_use_of_required_reason_api]说明必填理由 API 的用途[/url]。
+@@193
+应用启动画面的图像文件（2 倍 DPI）。如果留空，则使用 [member ProjectSettings.application/boot_splash/image]。
+@@194
+应用启动画面的图像文件（3 倍 DPI）。如果留空，则使用 [member ProjectSettings.application/boot_splash/image]。
+@@195
+如果为 [code]true[/code]，启动画面的背景色使用 [member storyboard/custom_bg_color]；否则使用项目设置 [code]application/boot_splash/bg_color[/code]。
+@@196
+如果为 [code]true[/code]，则会在主可执行文件旁一同导出调试符号文件（[code].debugsymbols[/code]）。
+[b]注意：[/b] 这要求提供独立的调试符号文件。该文件必须以导出模板二进制文件的名称为基础，追加 [code].debugsymbols[/code] 扩展名，并放在导出模板二进制文件所在的目录中，或者置于扩展名为 [code].debugsymbols.zip[/code] 的 ZIP 压缩包中。
+[b]注意：[/b] 若调试符号已嵌入导出模板二进制文件，那么无论此选项如何设置，它们都会保留在导出的项目二进制文件中。这种情况下应禁用此选项。
+@@197
+应用图标文件。如果留空，则依次尝试使用 [member ProjectSettings.application/config/macos_native_icon] 和 [member ProjectSettings.application/config/icon]。
+@@198
+启用后允许访问用户通讯录中的联系人。启用时还应在 [member privacy/address_book_usage_description] 选项中填写用途说明。参见[url=https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_personal-information_addressbook]com.apple.security.personal-information.addressbook[/url]。
+@@199
+要嵌入应用程序包的辅助可执行文件列表。采用沙盒的应用只能执行此处列出的可执行文件。参见[url=https://developer.apple.com/documentation/xcode/embedding-a-helper-tool-in-a-sandboxed-app]在沙盒应用中嵌入命令行工具[/url]。
+@@200
+需要使用麦克风或其他音频输入源时启用。启用时还应在 [member privacy/microphone_usage_description] 选项中填写用途说明。参见[url=https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_device_audio-input]com.apple.security.device.audio-input[/url]。
+@@201
+需要访问用户日历时启用。启用时还应在 [member privacy/calendar_usage_description] 选项中填写用途说明。参见[url=https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_personal-information_calendars]com.apple.security.personal-information.calendars[/url]。
+@@202
+需要使用摄像头时启用。启用时还应在 [member privacy/camera_usage_description] 选项中填写用途说明。参见[url=https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_device_camera]com.apple.security.device.camera[/url]。
+@@203
+自定义权限声明 [code].plist[/code] 文件。指定此文件后，导出配置中的其余权限声明会被忽略。
+@@204
+需要使用定位服务提供的位置信息时启用。启用时还应在 [member privacy/location_usage_description] 选项中填写用途说明。参见[url=https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_personal-information_location]com.apple.security.personal-information.location[/url]。
+@@205
+需要访问用户的照片图库时启用。启用时还应在 [member privacy/photos_library_usage_description] 选项中填写用途说明。参见[url=https://developer.apple.com/documentation/bundleresources/entitlements/com_apple_security_personal-information_photos-library]com.apple.security.personal-information.photos-library[/url]。
+@@206
+签署 [code].app[/code] 应用程序包时使用的签名身份：可填写其“全名”“通用名称”或 SHA-1 哈希。
+@@207
+为通过 App Store 分发的 [code].pkg[/code] 安装包签名时使用的签名身份：可填写其“全名”“通用名称”或 SHA-1 哈希。请使用 [code]3rd Party Mac Developer Installer: Name.[/code] 类型的身份。
+@@208
+如果为 [code]true[/code]，则会在主可执行文件旁一同导出调试符号包（[code].dSYM[/code]）。
+[b]注意：[/b] 这要求提供独立的调试符号包。该符号包必须与导出模板压缩包同名并追加 [code].dSYM[/code] 扩展名，且必须与导出模板二进制文件处于同一目录，或置于扩展名为 [code].dSYM.zip[/code] 的 ZIP 压缩包中。
+[b]注意：[/b] 若调试符号已嵌入导出模板二进制文件，那么无论此选项如何设置，它们都会保留在导出的项目二进制文件中。这种情况下应禁用此选项。
+@@209
+应用在 visionOS 平台上的角色。可选 [code skip-lint]Window[/code]，在二维窗口中运行三维游戏；也可选 [code skip-lint]Immersive[/code]，提供 XR 体验。
+@@210
+初始沉浸样式，仅在应用角色选为 [code]Immersive[/code] 时适用。可选 [code]Full[/code]，提供虚拟现实体验；[code]Mixed[/code]，将渲染内容和真实环境同时呈现；或 [code]Progressive[/code]，提供可由用户控制沉浸程度的传送门式体验。运行时可通过 [member VisionOSXRInterface.immersion_style] 更改。
+@@211
+visionOS 应用图标的后层。visionOS 应用图标由前、中、后三层叠加而成，以视差效果渲染。应使用 1024×1024 像素的图像。参见[url=https://developer.apple.com/design/human-interface-guidelines/app-icons]应用图标[/url]。
+@@212
+visionOS 应用图标的前层。应使用 1024×1024 像素的图像。留空时依次尝试使用 [member icons/icon_1024x1024] 和 [member ProjectSettings.application/config/icon]。参见[url=https://developer.apple.com/design/human-interface-guidelines/app-icons]应用图标[/url]。
+@@213
+visionOS 应用图标的中层。应使用 1024×1024 像素的图像。参见[url=https://developer.apple.com/design/human-interface-guidelines/app-icons]应用图标[/url]。
+@@214
+在 visionOS 上请求手柄追踪权限时显示的提示（英文）。
+@@215
+在 visionOS 上请求手柄追踪权限时显示的提示（本地化版本）。
+@@216
+在 visionOS 上请求手部追踪权限时显示的提示（英文）。
+@@217
+在 visionOS 上请求手部追踪权限时显示的提示（本地化版本）。
+@@218
+向 Apple 嵌入式平台的 Xcode 项目添加 Swift Package Manager 软件包。[param url] 是软件包的 URL，[param version] 是版本要求（例如“1.0.0”），[param products] 是要从软件包引入的产品名称数组。
+[b]注意：[/b] 仅支持 iOS 和 visionOS。
+@@219
+返回 PCK 加密密钥。只返回导出预设中设定的值，不返回环境变量 [code]GODOT_SCRIPT_ENCRYPTION_KEY[/code] 的值。另见 [method resolve_encryption_key]。
+@@220
+以 [PackedByteArray] 的形式返回 PCK 加密密钥。如果设置了环境变量 [code]GODOT_SCRIPT_ENCRYPTION_KEY[/code]，则返回该变量中的密钥，而非导出预设中的密钥。另见 [method get_encryption_key]。
+@@221
+按指定的导入选项 [param options] 导入 [param source_file]。导入成功时应返回 [constant @GlobalScope.OK]。
+导入的资源应保存到 [code]save_path + "." + _get_save_extension()[/code]。若某个[url=$DOCS_URL/tutorials/export/feature_tags.html]功能标签[/url]需要使用不同的变体，请将变体保存到 [code]save_path + "." + tag + "." + _get_save_extension()[/code]，并将该功能标签添加到 [param platform_variants]。
+若资源文件系统（[code]res://[/code]）中生成了其他资源文件，请将其完整路径添加到 [param gen_files]，让编辑器知道这些资源依赖于 [param source_file]。
+必须重写此方法来实际执行导入。重写示例见此类的说明。
+@@222
+获取当前属性剪贴板中的值。
+@@223
+将属性剪贴板的内容设为给定值。
+@@224
+返回指定 [param name] 的 [EditorDock]。[param name] 必须与对应选项卡未翻译的原始标题完全一致（例如 [code]2D[/code]、[code]Scene[/code]、[code]Audio[/code]）。找不到该面板时返回 [code]null[/code]。
+@@225
+此方法已不再返回主屏幕，只供旧式主屏幕插件使用。
+@@226
+返回负责旧式主屏幕插件和工具的编辑器控件。
+@@227
+返回编辑器的 [ScenePaint2DEditor] 实例。
+[b]警告：[/b] 移除并释放此节点会让编辑器的部分功能失效，也可能导致崩溃。
+@@228
+编辑器正在退出时返回 [code]true[/code]。
+@@229
+请改用 [method get_dock_by_name] 配合 [method EditorDock.make_visible]。
+@@230
+此辅助控件当前处于选中状态时返回 [code]true[/code]。可用于在 [method _redraw] 中编写自定义可视化逻辑。
+@@231
+请使用主屏幕面板的 [member EditorDock.dock_icon]。
+@@232
+在插件中重写此方法，指定插件在 Godot 编辑器中显示时使用的名称。
+对于主屏幕插件，名称显示在屏幕顶部“2D”“3D”“脚本”“游戏”和“资产商店”按钮的右侧。
+[b]注意：[/b] 主屏幕插件应改用主屏幕面板的 [member EditorDock.title]。
+@@233
+请改用 [method add_dock]，并将 [member EditorDock.default_slot] 设为 [constant EditorDock.DOCK_SLOT_MAIN_SCREEN]。
+@@234
+若这是主屏幕编辑器插件，则返回 [code]true[/code]（会与 [b]2D[/b]、[b]3D[/b]、[b]脚本[/b]、[b]游戏[/b]和 [b]资产商店[/b] 一起显示在工作区选择栏）。
+可使用 [EditorDock] 添加主屏幕面板，并将 [constant EditorDock.DOCK_LAYOUT_MAIN_SCREEN] 设为可用布局。
+@@235
+请改用 [method add_dock]，并将 [member EditorDock.default_slot] 设为 [constant EditorDock.DOCK_SLOT_BOTTOM]。
+@@236
+在底部面板添加控件（与输出、调试、动画等面板并列）。返回一个不在场景树中的按钮引用。需要时应自行控制按钮的显示和隐藏。停用插件时，务必用 [method remove_control_from_bottom_panel] 移除自定义控件，再通过 [method Node.queue_free] 将其释放。
+[param shortcut] 是用于切换底部面板可见性的快捷键。只有在向底部面板添加此控件时，才会设置该快捷键对象。
+[b]注意：[/b] 可参考编辑器设置中底部面板的默认快捷键。按惯例，它们均使用 [kbd]Alt[/kbd] 修饰键。
+@@237
+如果为 [code]true[/code]，资产商店会显示与当前引擎版本不兼容的资产发行版。
+[b]警告：[/b] 使用这类资产可能导致错误和崩溃。
+@@238
+子项可见时，允许固定在顶部的树状列表项的最大数量。设为 [code]0[/code] 可禁用固定。
+@@239
+位于编辑器主屏幕上的编辑器面板的选项卡样式。
+@@240
+编辑器界面所使用的语言。设为 [b]自动[/b] 时，会根据系统区域设置选择语言。另见 [method EditorInterface.get_editor_language]。
+译文由社区提供。如果发现错误，可以[url=https://contributing.godotengine.org/en/latest/development/translations.html]在 Weblate 上协助改进编辑器翻译[/url]。
+@@241
+如果为 [code]true[/code]，将鼠标悬停在代码上时，警告和错误信息会显示在工具提示中。
+@@242
+编辑器的“在文件中查找”所包含的文本文件扩展名。若希望同时查找场景文件，可以添加 [code]tscn[/code] 等扩展名。内置脚本序列化在场景文件中时，这样做尤其有用。
+@@243
+如果为 [code]true[/code]，单词导航和操作会将 [code]!"#$%&'()*+,-./:;<=>?@[\]^`{|}~[/code] 中的字符、Unicode 常用标点符号表和 Unicode 中日韩标点符号表中的字符用作分词符。如果为 [code]false[/code]，只使用其中一部分，不包括 [code]<>$~^=+|[/code]。若同时启用 [member text_editor/behavior/navigation/use_custom_word_separators]，还会使用自定义分词符。分词符用于判断单词边界。单词导航和操作包括双击单词，以及按住 [kbd]Ctrl[/kbd]（macOS 上为 [kbd]Cmd[/kbd]）再按 [kbd]left[/kbd]、[kbd]right[/kbd]、[kbd]backspace[/kbd] 或 [kbd]delete[/kbd]。
+@@244
+如果为 [code]true[/code]，则使用外部编辑器替代内置脚本编辑器。另见 [member text_editor/external/exec_path] 和 [member text_editor/external/exec_flags]。
+[note]即使禁用了此选项，也可在文件系统面板中右键单击某个文件，再选择 [b]在外部程序中打开[/b]，用上述设置中配置的外部编辑器打开它。[/note]
+@@245
+如果为 [code]true[/code]，编辑器帮助会显示属性的 setter 和 getter。
+@@246
+脚本编辑器用来标记出错代码的波浪下划线颜色。
+@@247
+脚本编辑器用来标记产生警告的代码的波浪下划线颜色。
+@@248
+左侧标签的字体颜色（见 [member label]）。
+@@249
+启用 [member read_only] 时左侧标签的字体颜色。
+@@250
+内部 [LineEdit] 的左边距，用于对齐文本。
+@@251
+[member label] 为空时，内部 [LineEdit] 的左边距。
+@@252
+启用 [member flat] 时显示的左侧标签背景样式盒。
+@@253
+PacketPeer 的一种实现，表示 [ENetConnection] 中的一个对等端。
+不能直接实例化此类，但可以在调用 [method ENetConnection.service] 的过程中取得，也可通过 [method ENetConnection.get_peers] 获取。
+[b]注意：[/b] 向 Android 导出时，请务必在导出项目或使用远程部署之前，在 Android 导出预设中启用 [code]INTERNET[/code] 权限。否则 Android 会阻止所有网络通信。
+@@254
+[FileDialog] 是预设对话框，用于在文件系统中选择文件和目录，支持筛选掩码。如果 [member Window.title] 为空，[FileDialog] 会根据 [member file_mode] 自动设置窗口标题。
+[b]注意：[/b] [FileDialog] 默认不可见。要显示它，请在该节点上调用 [Window] 的任意一个 [code]popup_*[/code] 方法，例如 [method Window.popup_centered_clamped]。
+@@255
+如果为 [code]true[/code]，则在当前路径旁显示用于选择驱动器的下拉菜单。
+@@256
+如果为 [code]true[/code]，则在文件名旁显示用于筛选文件扩展名的下拉菜单。
+@@257
+当 [member Window.title] 为空时，会自动设置标题。
+@@258
+没有效果，始终为 [code]true[/code]。
+@@259
+如果为 [code]true[/code]，则在工具栏中显示后退和前进按钮。
+@@260
+如果为 [code]true[/code]，且当前 [DisplayServer] 支持原生对话框，则使用操作系统的原生对话框，而不是自定义对话框。
+[b]注意：[/b] 原生对话框可以发出以下信号：[signal dir_selected]、[signal file_selected]、[signal files_selected] 和 [signal AcceptDialog.canceled]。
+[b]注意：[/b] 在 Android 上仅支持 [constant ACCESS_FILESYSTEM] 访问模式。使用 [constant ACCESS_RESOURCES] 或 [constant ACCESS_USERDATA] 时会退回自定义的 FileDialog。
+[b]注意：[/b] 在 Linux 和 macOS 上，沙盒应用始终使用原生对话框访问宿主文件系统。
+[b]注意：[/b] 在 macOS 上，沙盒应用会保存安全范围书签，以便在后续会话中继续访问已经打开过的文件夹。用 [method OS.get_granted_permissions] 可获取已保存书签的列表。
+[b]注意：[/b] 原生对话框与主进程隔离，对话框显示后无法修改文件对话框的属性。
+[b]注意：[/b] [EditorFileDialog] 会忽略此属性。
+@@261
+启用时显示切换隐藏文件是否可见的按钮。
+等同于 [member hidden_files_toggle_enabled]。
+@@262
+启用时在工具栏中显示后退和前进按钮。
+等同于 [member navigation_buttons_enabled]。
+@@263
+启用时在当前路径旁显示用于选择驱动器的下拉菜单。
+等同于 [member drive_selector_enabled]。
+@@264
+启用时在文件名旁显示用于筛选文件扩展名的下拉菜单。
+等同于 [member filters_enabled]。
+@@265
+返回给定 [param index] 处的标题栏 [Control]，索引越界时返回 [code]null[/code]。
+使用 [method get_title_bar_control_count] 获取标题栏控件总数。
+@@266
+返回通过 [method add_title_bar_control] 添加到标题栏的控件数量。
+@@267
+[FoldableContainer] 图标允许的最大宽度。高度会按图标的宽高比调整。
+@@268
+通过任意输入方式展开容器时播放。
+@@269
+当此 [FoldableContainer] 通过键盘或手柄获得焦点时播放。通过鼠标或触摸获得焦点时不播放提示音。
+@@270
+通过任意输入方式折叠容器时播放。
+[b]注意：[/b] 如果是因为此容器所属 [FoldableGroup] 中的另一个容器被展开，导致此容器自动折叠，则不会播放。
+@@271
+可用选项以及结果处理方式将来可能改变。
+@@272
+提供字符串模糊搜索和匹配功能。
+@@273
+模糊搜索算法用于寻找与查询字符串大致匹配的目标字符串，允许字符间隔、拼写错误及匹配顺序不同。
+[codeblocks]
+[gdscript]
+var items := ["Potion of Healing", "Greater Health Potion", "Poison Vial"]
+var fuzzy := FuzzySearch.new()
+
+for result in fuzzy.search_all("health potion", items):
+	# Prints "Greater Health Potion", "Potion of Healing"
+	print(result.target)
+[/gdscript]
+[csharp]
+string[] items = ["Potion of Healing", "Greater Health Potion", "Poison Vial"];
+FuzzySearch fuzzy = new();
+
+foreach (var result in fuzzy.SearchAll("health potion", items))
+{
+	// Prints "Greater Health Potion", "Potion of Healing"
+	GD.Print(result.Target);
+}
+[/csharp]
+[/codeblocks]
+@@274
+在 [param target] 中搜索 [param query]；成功时返回 [FuzzySearchMatch] 实例，否则返回 [code]null[/code]。
+@@275
+在 [param targets] 的所有元素中搜索 [param query]，返回得分最高的若干结果，不超过 [member max_results]。结果按得分从高到低排序。[member filter_low_scores] 为 [code]true[/code] 时会去除质量较低的结果。
+@@276
+查询字符的大小写是否必须完全一致。
+@@277
+用于筛选 [method search_all] 返回结果的最低得分。
+@@278
+用于调整筛选阈值在平均得分和最高得分之间的位置。取值应介于 [code]0[/code] 和 [code]1[/code] 之间。
+@@279
+如果为 [code]true[/code]，[method search_all] 不会返回质量较低的匹配。默认筛选策略倾向于保留精确匹配，排除匹配片段过于零散的结果。候选项很少时，设为 [code]false[/code] 有时能改善搜索效果。
+@@280
+查询字符串中允许不匹配的最大字符数。超过该值时，将目标视为不匹配并跳过。[member use_exact_tokens] 为 [code]true[/code] 时忽略此选项。
+@@281
+[method search_all] 可返回的最大结果数。
+@@282
+开始匹配时要跳过的前导字符数。例如，可用它跳过 [code]res://[/code] 这样的公共前缀。
+@@283
+如果为 [code]true[/code]，只返回每个词元都能作为互不重叠的子串找到的目标。不允许跳过字符或匹配不连续的片段，但仍会遵循 [member case_sensitive]。
+@@284
+由 [FuzzySearch] 返回的匹配结果，包含匹配详情。
+@@285
+返回 [member target] 中每个匹配子串的区间。[member Vector2i.x] 分量表示起始位置，[member Vector2i.y] 分量表示长度，对应 [method String.substr] 的参数。
+@@286
+使用 [method FuzzySearch.search_all] 时，[member target] 在给定目标数组中的原始索引；否则为 [code]-1[/code]。
+@@287
+由 [FuzzySearch] 算出的匹配得分。得分未归一化，通常不应直接比较不同查询的得分。
+@@288
+用作匹配对象的目标字符串。
+@@289
+清除四元数角度目标。清除后，关节会根据各轴配置的 [constant PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT] 进行驱动。
+@@290
+以物理体局部空间中的四元数返回关节的当前角度目标。若未通过 [method set_angular_target_rotation] 显式设置目标，支持该特性的后端会根据 [constant PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT] 推导此值；其他后端返回单位四元数。
+@@291
+若已通过 [method set_angular_target_rotation] 显式设置四元数角度目标，且尚未清除，则返回 [code]true[/code]。若关节仅由 [constant PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT] 驱动，则返回 [code]false[/code]。
+@@292
+设置目标朝向。目标是物理体局部空间中的四元数，描述物理体 B 相对于物理体 A 的预期朝向。此目标会替换此前设置的目标，并取代 [constant PARAM_ANGULAR_SPRING_EQUILIBRIUM_POINT]，直到调用 [method clear_angular_target_rotation] 为止。
+[b]注意：[/b] 仅适用于 Jolt 物理后端。其他三维物理后端可能忽略此值。
+@@293
+关节绕 X 旋转轴能施加的最大扭矩。弹簧驱动和旋转马达均使用此值；显式设置时会取代 [member angular_motor_x/force_limit]。
+[b]注意：[/b] 仅适用于 Jolt 物理后端。其他三维物理后端可能忽略此值。
+@@294
+关节绕 Y 旋转轴能施加的最大扭矩。弹簧驱动和旋转马达均使用此值；显式设置时会取代 [member angular_motor_y/force_limit]。
+[b]注意：[/b] 仅适用于 Jolt 物理后端。其他三维物理后端可能忽略此值。
+@@295
+关节绕 Z 旋转轴能施加的最大扭矩。弹簧驱动和旋转马达均使用此值；显式设置时会取代 [member angular_motor_z/force_limit]。
+[b]注意：[/b] 仅适用于 Jolt 物理后端。其他三维物理后端可能忽略此值。
+@@296
+请改用 [member angular_drive_x/torque_limit]，因为它对弹簧和马达两种模式均适用。
+@@297
+请改用 [member angular_drive_y/torque_limit]，因为它对弹簧和马达两种模式均适用。
+@@298
+请改用 [member angular_drive_z/torque_limit]，因为它对弹簧和马达两种模式均适用。
+@@299
+关节沿 X 平移轴能施加的最大力。弹簧驱动和直线马达均使用此值；显式设置时会取代 [member linear_motor_x/force_limit]。
+[b]注意：[/b] 仅适用于 Jolt 物理后端。其他三维物理后端可能忽略此值。
+@@300
+关节沿 Y 平移轴能施加的最大力。弹簧驱动和直线马达均使用此值；显式设置时会取代 [member linear_motor_y/force_limit]。
+[b]注意：[/b] 仅适用于 Jolt 物理后端。其他三维物理后端可能忽略此值。
+@@301
+关节沿 Z 平移轴能施加的最大力。弹簧驱动和直线马达均使用此值；显式设置时会取代 [member linear_motor_z/force_limit]。
+[b]注意：[/b] 仅适用于 Jolt 物理后端。其他三维物理后端可能忽略此值。
+@@302
+请改用 [member linear_drive_x/force_limit]，因为它对弹簧和马达两种模式均适用。
+@@303
+请改用 [member linear_drive_y/force_limit]，因为它对弹簧和马达两种模式均适用。
+@@304
+请改用 [member linear_drive_z/force_limit]，因为它对弹簧和马达两种模式均适用。
+@@305
+请改用 [constant PARAM_LINEAR_DRIVE_FORCE_LIMIT]，因为它对弹簧和马达两种模式均适用。
+@@306
+请改用 [constant PARAM_ANGULAR_DRIVE_TORQUE_LIMIT]，因为它对弹簧和马达两种模式均适用。
+@@307
+关节沿此平移轴能施加的最大力。
+弹簧驱动和直线马达均使用此值；设置后会取代 [constant PARAM_LINEAR_MOTOR_FORCE_LIMIT]。
+[b]注意：[/b] 仅适用于 Jolt 物理后端。其他三维物理后端可能忽略此值。
+@@308
+关节绕此旋转轴能施加的最大扭矩。
+弹簧驱动和旋转马达均使用此值；设置后会取代 [constant PARAM_ANGULAR_MOTOR_FORCE_LIMIT]。
+[b]注意：[/b] 仅适用于 Jolt 物理后端。其他三维物理后端可能忽略此值。
+@@309
+启用时，这些轴上具有旋转马达。
+@@310
+请改用 [constant FLAG_ENABLE_ANGULAR_MOTOR]。
+@@311
+形状使用的 [ImporterMesh] 资源。只有形状类型为 [code]"convex"[/code]（凸包）或 [code]"trimesh"[/code]（凹三角网格）时才使用此资源。
+@@312
+形状的网格在 glTF 文件中的索引。只有形状类型为 [code]"convex"[/code]（凸包）或 [code]"trimesh"[/code]（凹三角网格）时才使用此索引。
+@@313
+此形状所代表的类型。有效值为 [code]"box"[/code]、[code]"capsule"[/code]、[code]"cylinder"[/code]、[code]"sphere"[/code]、[code]"convex"[/code] 和 [code]"trimesh"[/code]。
+@@314
+导入内嵌二进制图像的 glTF 文件时，提取这些图像并保存为独立文件。这样就能由 Godot 的图像导入器导入图像，用户也可以自定义导入选项，例如选择压缩成显存纹理格式。
+保存时保留原始图像字节，不会重新压缩。对于通过 glTF 扩展支持的图像格式，文件名的扩展名由扩展类的 [method GLTFDocumentExtension._get_image_file_extension] 提供。
+[b]注意：[/b] 此选项仅在编辑器中有效。运行时，其行为与 [constant HANDLE_BINARY_IMAGE_MODE_EMBED_AS_UNCOMPRESSED] 相同。
+@@315
+发射单个粒子。是否应用 [param xform]、[param velocity]、[param color] 和 [param custom] 取决于 [param flags] 的值。参见 [enum EmitFlags]。
+默认的 ParticleProcessMaterial 要将 [member ParticleProcessMaterial.particle_flag_preserve_color] 设为 [code]true[/code]，才能正确使用此函数传入的颜色。
+另外，[param custom] 的内容会按 [code](rotation, lifetime, animation, lifetime randomness)[/code] 使用，即旋转、寿命、动画和寿命随机度。
+[b]注意：[/b] [method emit_particle] 只支持 Forward+ 和移动渲染方式，不支持兼容渲染方式。
+@@316
+定义 [member trail_enabled] 启用后粒子拖尾使用的蒙皮。此蒙皮会应用到用作绘制通道的蒙皮网格。使用 [RibbonTrailMesh] 或 [TubeTrailMesh] 时应留空。
+[b]注意：[/b] 无论骨骼在骨架中的位置如何，拖尾中的骨骼都按其 ID 顺序放置：先是骨骼 [code]0[/code]，然后是骨骼 [code]1[/code]、骨骼 [code]2[/code]，以此类推。为此用途制作蒙皮网格时，应使骨骼间距均匀，并让各骨骼朝向背离下一根骨骼的方向；否则显示会不正确。如果父骨骼都朝向子骨骼，朝向就倒了 180 度，拖尾可能显得像是内外翻转。
+@@317
+如果为 [code]true[/code]，则使用网格蒙皮系统启用粒子拖尾。可与 [RibbonTrailMesh] 和 [TubeTrailMesh] 配合使用；设置 [member draw_skin] 时，也可与自定义蒙皮网格配合使用。
+[b]注意：[/b] 粒子网格材质上的 [member BaseMaterial3D.use_particle_trails] 也必须启用。否则将 [member trail_enabled] 设为 [code]true[/code] 不会生效。
+[b]注意：[/b] 与 [GPUParticles2D] 不同，拖尾分段和细分的数量通过 [RibbonTrailMesh] 或 [TubeTrailMesh] 的属性设置。设置了 [member draw_skin] 时，拖尾分段数量取决于蒙皮中的骨骼数量。
+@@318
+此 [GraphEdit] 捕获 [code]ui_graph_delete[/code] 操作时发出（默认快捷键为 [kbd]Delete[/kbd]；在 macOS 上为 [kbd]Backspace[/kbd] 或 [kbd]Delete[/kbd]）。
+[param nodes] 是应删除的节点名称数组，通常包含所有选中的节点。
+@@319
+返回网格单元在 GridMap 局部坐标系中的位置。返回的位置会根据 [member cell_center_x]、[member cell_center_y] 和 [member cell_center_z] 的值进行居中调整。要将其转换为全局坐标，请使用 [method Node3D.to_global]。另见 [method local_to_map]。
+@@320
+启用 [member debug_show_octants] 时，用于渲染八分区调试图形的 [Color]。
+@@321
+如果为 [code]true[/code]，则显示八分区的调试图形。
+@@322
+三维高度图形状，用于在物理系统中为 [CollisionShape3D] 提供形状。这种形状最常用于地形，其顶点位于固定间距的网格上。
+高度图以二维高度值网格表示，每个值是对应网格点在 Y 轴上的位置。X 轴和 Z 轴上的网格点相隔 1 个单位，网格中心位于 [CollisionShape3D] 节点的原点。内部实现会将每个网格方格分成两个三角形。
+高度图在每个水平位置只能表示一个顶点，因此不能用来构造需要竖直重叠顶点的悬垂地形或洞穴。可将所需顶点的高度设为 [constant @GDScript.NAN]，在碰撞形状上开孔；之后可放入带独立碰撞形状的网格，构成悬垂地形、洞穴等。
+[b]性能：[/b] [HeightMapShape3D] 的碰撞检测比 [ConcavePolygonShape3D] 快，但明显慢于 [BoxShape3D] 等基本形状。
+也可以根据 [Image] 引用构造高度图碰撞形状：
+[codeblocks]
+[gdscript]
+var heightmap_texture = ResourceLoader.load("res://heightmap_image.exr")
+var heightmap_image = heightmap_texture.get_image()
+heightmap_image.convert(Image.FORMAT_RF)
+
+var height_min = 0.0
+var height_max = 10.0
+
+update_map_data_from_image(heightmap_image, height_min, height_max)
+[/gdscript]
+[/codeblocks]
+[b]注意：[/b] 如果需要使用不同于 1 单位的网格间距，可调整该形状的 [member Node3D.scale]。但 GodotPhysics3D 不支持非均匀缩放，Y 轴必须使用与 X、Z 轴相同的缩放倍数，因此需要先将 [member map_data] 中的值乘以该倍数的倒数。另外，GodotPhysics3D 完全不支持对动态物体（未冻结的 [RigidBody3D] 节点）进行缩放；如果要在这些物体上使用缩放后的 [HeightMapShape3D]，请使用 Jolt Physics。
+@@323
+超文本传输协议客户端，有时也称为“用户代理”。可用于发送 HTTP 请求，下载网页内容、上传文件或其他数据，也能与各类服务通信。
+若需要更高层的接口，请参阅 [HTTPRequest] 节点。
+[b]注意：[/b] 客户端只需连接主机一次（见 [method connect_to_host]），便可发送多个请求。因此，接收 URL 的方法通常只需要主机名之后的部分，而不是完整 URL。入门及完整示例请参阅 [method request]。
+建议在多个请求之间复用同一个 [HTTPClient]，连接不同主机时也可复用，无需每次请求都创建客户端。支持传输层安全协议（TLS），包括服务器证书验证。HTTP 状态码中，2xx 表示成功，3xx 表示重定向（即“到另一处重试”），4xx 表示请求有误，5xx 表示服务器出错。
+如需了解 HTTP，请参阅 [url=https://developer.mozilla.org/en-US/docs/Web/HTTP]MDN 的 HTTP 文档[/url]，也可直接阅读 [url=https://tools.ietf.org/html/rfc2616]RFC 2616[/url]。
+[b]注意：[/b] 导出到 Android 时，请在导出项目或远程部署前，在 Android 导出预设中启用 [code]INTERNET[/code] 权限，否则 Android 会阻止所有网络通信。
+[b]注意：[/b] 建议使用 TLS 加密传输，并避免在 HTTP GET 的 URL 参数里传递登录凭据等敏感信息。可改用 HTTP POST 请求或 HTTP 请求头。
+[b]注意：[/b] Web 导出的项目发送 HTTP 请求时，远端服务器可能因 [url=https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS]CORS[/url] 而拒绝其他来源的请求。如果服务器由你管理，可在后端添加 [code]Access-Control-Allow-Origin: *[/code] HTTP 响应头以允许跨来源请求。
+[b]注意：[/b] 目前仅支持 TLSv1.2 和 TLSv1.3。连接仅支持较旧（不安全）TLS 版本的服务器时会返回错误。
+[b]警告：[/b] 目前不支持检查 TLS 证书是否已吊销，也不支持证书固定。已吊销的证书只要其他条件有效，仍会被接受。如需降低此风险，可使用自动管理、有效期较短的证书。
+@@324
+能够发送 HTTP 请求的节点，内部使用 [HTTPClient]。
+可以通过 HTTP 下载或上传文件及网页内容。
+[b]警告：[/b] 有关限制（尤其是 TLS 安全性），请参阅 [HTTPClient] 上的注意事项和警告。
+[b]注意：[/b] 导出到 Android 时，请在导出项目或远程部署前，在 Android 导出预设中启用 [code]INTERNET[/code] 权限，否则 Android 会阻止所有网络通信。
+[b]示例：[/b] 请求 REST API 并输出其返回的一个字段：
+[codeblocks]
+[gdscript]
+func _ready():
+	# Create an HTTP request node and connect its completion signal.
+	var http_request = HTTPRequest.new()
+	add_child(http_request)
+	http_request.request_completed.connect(self._http_request_completed)
+
+	# Perform a GET request. The URL below returns JSON as of writing.
+	var error = http_request.request("https://httpbin.org/get")
+	if error != OK:
+		push_error("An error occurred in the HTTP request.")
+
+	# Perform a POST request. The URL below returns JSON as of writing.
+	# Note: Don't make simultaneous requests using a single HTTPRequest node.
+	# The snippet below is provided for reference only.
+	var body = JSON.stringify({"name": "Godette"})
+	error = http_request.request("https://httpbin.org/post", [], HTTPClient.METHOD_POST, body)
+	if error != OK:
+		push_error("An error occurred in the HTTP request.")
+
+# Called when the HTTP request is completed.
+func _http_request_completed(result, response_code, headers, body):
+	var json = JSON.new()
+	json.parse(body.get_string_from_utf8())
+	var response = json.get_data()
+
+	# Will print the user agent string used by the HTTPRequest node (as recognized by httpbin.org).
+	print(response.headers["User-Agent"])
+[/gdscript]
+[csharp]
+public override void _Ready()
+{
+	// Create an HTTP request node and connect its completion signal.
+	var httpRequest = new HttpRequest();
+	AddChild(httpRequest);
+	httpRequest.RequestCompleted += HttpRequestCompleted;
+
+	// Perform a GET request. The URL below returns JSON as of writing.
+	Error error = httpRequest.Request("https://httpbin.org/get");
+	if (error != Error.Ok)
+	{
+		GD.PushError("An error occurred in the HTTP request.");
+	}
+
+	// Perform a POST request. The URL below returns JSON as of writing.
+	// Note: Don't make simultaneous requests using a single HTTPRequest node.
+	// The snippet below is provided for reference only.
+	string body = Json.Stringify(new Godot.Collections.Dictionary
+	{
+		{ "name", "Godette" }
+	});
+	error = httpRequest.Request("https://httpbin.org/post", null, HttpClient.Method.Post, body);
+	if (error != Error.Ok)
+	{
+		GD.PushError("An error occurred in the HTTP request.");
+	}
+}
+
+// Called when the HTTP request is completed.
+private void HttpRequestCompleted(long result, long responseCode, string[] headers, byte[] body)
+{
+	var json = new Json();
+	json.Parse(body.GetStringFromUtf8());
+	var response = json.GetData().AsGodotDictionary();
+
+	// Will print the user agent string used by the HTTPRequest node (as recognized by httpbin.org).
+	GD.Print((response["headers"].AsGodotDictionary())["User-Agent"]);
+}
+[/csharp]
+[/codeblocks]
+[b]示例：[/b] 使用 [HTTPRequest] 加载并显示图像：
+[codeblocks]
+[gdscript]
+func _ready():
+	# Create an HTTP request node and connect its completion signal.
+	var http_request = HTTPRequest.new()
+	add_child(http_request)
+	http_request.request_completed.connect(self._http_request_completed)
+
+	# Perform the HTTP request. The URL below returns a PNG image as of writing.
+	var error = http_request.request("https://placehold.co/512.png")
+	if error != OK:
+		push_error("An error occurred in the HTTP request.")
+
+# Called when the HTTP request is completed.
+func _http_request_completed(result, response_code, headers, body):
+	if result != HTTPRequest.RESULT_SUCCESS:
+		push_error("Image couldn't be downloaded. Try a different image.")
+
+	var image = Image.new()
+	var error = image.load_png_from_buffer(body)
+	if error != OK:
+		push_error("Couldn't load the image.")
+
+	var texture = ImageTexture.create_from_image(image)
+
+	# Display the image in a TextureRect node.
+	var texture_rect = TextureRect.new()
+	add_child(texture_rect)
+	texture_rect.texture = texture
+[/gdscript]
+[csharp]
+public override void _Ready()
+{
+	// Create an HTTP request node and connect its completion signal.
+	var httpRequest = new HttpRequest();
+	AddChild(httpRequest);
+	httpRequest.RequestCompleted += HttpRequestCompleted;
+
+	// Perform the HTTP request. The URL below returns a PNG image as of writing.
+	Error error = httpRequest.Request("https://placehold.co/512.png");
+	if (error != Error.Ok)
+	{
+		GD.PushError("An error occurred in the HTTP request.");
+	}
+}
+
+// Called when the HTTP request is completed.
+private void HttpRequestCompleted(long result, long responseCode, string[] headers, byte[] body)
+{
+	if (result != (long)HttpRequest.Result.Success)
+	{
+		GD.PushError("Image couldn't be downloaded. Try a different image.");
+	}
+	var image = new Image();
+	Error error = image.LoadPngFromBuffer(body);
+	if (error != Error.Ok)
+	{
+		GD.PushError("Couldn't load the image.");
+	}
+
+	var texture = ImageTexture.CreateFromImage(image);
+
+	// Display the image in a TextureRect node.
+	var textureRect = new TextureRect();
+	AddChild(textureRect);
+	textureRect.Texture = texture;
+}
+[/csharp]
+[/codeblocks]
+[b]注意：[/b] [HTTPRequest] 节点会自动解压响应正文。若请求未指定 [code]Accept-Encoding[/code] 请求头，节点会自动添加。响应头若包含 [code]Content-Encoding: gzip[/code]，响应正文会自动解压，以未压缩的字节交付给你。
+@@325
+如果为 [code]true[/code]，且服务器以 HTTP 状态码 [code]206 Partial Content[/code] 响应，则将响应正文追加到现有的 [member download_file]，而不是覆盖文件。如果服务器返回 [code]200 OK[/code]（例如服务器不支持范围请求时），则照常覆盖文件。
+在请求中结合使用 HTTP [code skip-lint]Range[/code] 请求头，即可续传中断的下载。另见 [member keep_partial_download]。
+@@326
+如果为 [code]true[/code]，请求失败或取消时不会删除由 [member download_file] 指定的未完成文件。之后可在请求中加入 HTTP [code skip-lint]Range[/code] 请求头，并将 [member append_to_download_file] 设为 [code]true[/code] 来续传。
+如果为 [code]false[/code]（默认值），请求失败或取消时会自动删除未完成的下载文件。
+@@327
+如果为 [code]true[/code]，求解器每帧都从骨骼姿势读取骨骼轴。
+如果为 [code]false[/code]，求解器从骨骼静置姿势读取骨骼轴并缓存。这会略微提升性能，但处理此 [IKModifier3D] 之前对骨骼姿势做出的位置修改会被忽略。
+[b]注意：[/b] 只有在此修改器激活时，绘制的辅助控件的前向向量（父子关节之间的连线）才会遵循骨骼姿势。
+@@328
+将图像 [param src] 中 [param src_rect] 范围的内容按 Alpha 通道混合到本图像的 [param dst] 坐标处，并按两张图像的边界裁剪。本图像与图像 [param src] [b]必须[/b]使用相同格式。尺寸非正的 [param src_rect] 视为空矩形。
+[b]注意：[/b] 同时读写同一个图像引用可能产生意外结果。
+@@329
+以显存压缩格式压缩图像，降低内存占用。图像处于压缩状态时，无法直接访问像素数据。若所选压缩模式不可用，则返回错误。
+[param source] 参数有助于为 DXT 和 ETC2 选择最合适的压缩方式。ASTC 压缩忽略该参数。
+[param profile] 用于选择优先保证质量还是优先缩小体积，目前仅 ASTC 压缩使用此参数。
+[b]注意：[/b] [method compress] 仅在编辑器构建中受支持。在已导出的项目中运行时，此方法始终返回 [constant ERR_UNAVAILABLE]。
+@@330
+以显存压缩格式压缩图像，降低内存占用。图像处于压缩状态时，无法直接访问像素数据。若所选压缩模式不可用，则返回错误。
+这是 [method compress] 的另一种用法：可指定实际使用的通道，让压缩器为 DXT、ETC2 或 ASTC 选择最合适的格式。其他格式会忽略这个参数。
+[param profile] 用于选择优先保证质量还是优先缩小体积，目前仅 ASTC 压缩使用此参数。
+[b]注意：[/b] [method compress_from_channels] 仅在编辑器构建中受支持。在已导出的项目中运行时，此方法始终返回 [constant ERR_UNAVAILABLE]。
+@@331
+为图像生成 mipmap，即预先计算好的低分辨率图像副本。渲染时如果需要缩小图像，会自动使用它们，以提升图像质量和渲染性能。如果图像已压缩、采用自定义格式，或宽度或高度为 [code]0[/code]，则本方法返回错误。为法线贴图生成 mipmap 时，可启用 [param renormalize] 将所得的所有向量归一化。
+可调用 [method has_mipmaps] 或 [method get_mipmap_count] 检查图像是否有 mipmap。对已有 mipmap 的图像调用 [method generate_mipmaps]，会替换已有 mipmap。
+如果 [param preserve_alpha_test_coverage] 为 [code]true[/code]，则自动调整 Alpha 值，使 Alpha 测试的覆盖率保持一致。此功能很适合毛发、植被及其他使用 Alpha 测试的材质，可以避免切换 mipmap 级别（LOD）时出现淡出或突变。此选项用于颜色纹理，会将 Alpha 通道限制在 0.0–1.0 范围内。
+[param alpha_test_threshold] 是跨 mipmap 级别保留 Alpha 测试覆盖率时所用的阈值。引擎使用这个值测量第 0 级的覆盖率，然后调整较低分辨率的 mipmap 以匹配该覆盖率。值越高保留的细节越多；值越低边缘越柔和。此阈值独立于材质上的 [code]Alpha Scissor Threshold[/code]；为取得最佳效果，可能需要同时调整二者。
+@@332
+将整张图像从线性编码转换为非线性 sRGB 编码。仅支持 [constant FORMAT_RGB8]、[constant FORMAT_RGBA8]、[constant FORMAT_RGBH]、[constant FORMAT_RGBAH] 格式的图像。
+@@333
+将原始数据从非线性 sRGB 编码转换为线性编码。仅支持 [constant FORMAT_RGB8]、[constant FORMAT_RGBA8]、[constant FORMAT_RGBH]、[constant FORMAT_RGBAH] 格式的图像。
+[b]注意：[/b] 8 位格式不适合存储线性编码值，因为暗部会丢失大量色彩信息。请对使用浮点格式的图像调用此函数。
+@@334
+[url=https://en.wikipedia.org/wiki/Adaptive_scalable_texture_compression]自适应可伸缩纹理压缩[/url]。实现 6×6（中等质量）模式。
+@@335
+格式与 [constant FORMAT_ASTC_6x6] 相同，但会通过标记向 GPU 指明它用于 HDR。
+@@336
+分别在最合适的两个 mipmap 级别上进行双线性插值，再对两者的结果进行线性插值。
+比 [constant INTERPOLATE_BILINEAR] 慢，但质量更高，锯齿和混叠明显更少。
+若原图没有 mipmap，会在内部临时生成并使用，但不会为结果图像生成 mipmap。
+[b]注意：[/b] 要缩放同一张图像的多个副本时，建议先调用 [method generate_mipmaps]，避免反复生成而浪费处理资源。
+如果原图已经有 mipmap，则会直接使用，并为结果图像生成一组新的 mipmap。
+@@337
+根据图像中的不同颜色通道数自动调整质量。对于 ASTC，检测到一个通道（R、L）时选用 8×8，两个通道（RG、LA）时选用 6×6，其余情况选用 4×4。
+@@338
+优先保证最高质量，而非压缩率。对于 ASTC，使用 4×4 的块大小。
+@@339
+适当优先考虑压缩率，而非质量。对于 ASTC，使用 6×6 的块大小。
+@@340
+优先保证最高压缩率，而非质量。对于 ASTC，使用 8×8 的块大小。
+@@341
+表示 [enum CompressProfile] 枚举的大小。
+@@342
+模拟按下指定的输入动作。
+对于非布尔输入动作，可用 [param strength] 表示动作强度，范围为 [code]0.0[/code] 到 [code]1.0[/code]。
+[b]注意：[/b] 此方法不会触发 [method Node._input]。它适合与 [method is_action_pressed] 和 [method is_action_just_pressed] 配合使用。如需模拟 [code]_input[/code]，请改用 [method parse_input_event]。
+@@343
+如果指定的输入动作当前已按下，则释放它。
+@@344
+向映射数据库添加一条 SDL 格式的手柄映射，并可选择更新已连接的设备。
+[b]注意：[/b] SDL 手柄映射格式的详情见 [url=https://wiki.libsdl.org/SDL3/SDL_AddGamepadMapping#remarks]SDL 文档[/url]。
+@@345
+将所有已缓冲的输入事件发送到游戏循环。输入累积（[member use_accumulated_input]）或快速刷新输入（[member ProjectSettings.input_devices/buffering/agile_event_flushing]）均可能使事件进入缓冲区。
+引擎会自行在关键执行点进行这一操作（每帧至少一次）。在需要精确控制事件处理时机的高级场景下，可手动调用它。
+@@346
+返回 [code]0.0[/code] 到 [code]1.0[/code] 之间的值，表示给定动作的原始强度，不考虑该动作的死区。多数情况下应改用 [method get_action_strength]。
+如果 [param exact_match] 为 [code]false[/code]，则忽略 [InputEventKey] 和 [InputEventMouseButton] 事件的额外修饰键，以及 [InputEventJoypadMotion] 事件的方向。
+@@347
+返回 [code]0.0[/code] 到 [code]1.0[/code] 之间的值，表示给定动作的强度。例如手柄的输入轴（模拟摇杆或 L2、R2 扳机）离死区越远，返回值越接近 [code]1.0[/code]。若动作映射到键盘等没有输入轴的控制装置，返回值为 [code]0.0[/code] 或 [code]1.0[/code]。
+如果 [param exact_match] 为 [code]false[/code]，则忽略 [InputEventKey] 和 [InputEventMouseButton] 事件的额外修饰键，以及 [InputEventJoypadMotion] 事件的方向。
+@@348
+指定负向和正向两个动作，返回该轴的输入值。
+这是 [code]Input.get_action_strength("positive_action") - Input.get_action_strength("negative_action")[/code] 的简写。
+@@349
+返回表示设备朝向的 [Quaternion]。通过硬件级传感器融合得到稳定且无漂移的结果。若设备不支持朝向感测，则返回 [constant Quaternion.IDENTITY]。
+返回的四元数表示从设备坐标系到世界坐标系的旋转。竖屏时，设备坐标系的 X 轴向右、Y 轴向上、Z 轴朝向观察者。
+[b]注意：[/b] 此方法仅适用于 Android 和 iOS，在其他平台始终返回 [constant Quaternion.IDENTITY]。
+[b]注意：[/b] 在 Android 上必须启用 [member ProjectSettings.input_devices/sensors/enable_device_orientation]。
+[codeblock]
+var orientation := Input.get_device_orientation()
+var euler := orientation.get_euler()
+var roll := euler.z  # Device roll angle in radians.
+[/codeblock]
+@@350
+若手柄带有加速度传感器且已启用，则返回测得的加速度（含重力），单位为 m/s²。否则返回 [constant Vector3.ZERO]。另见 [method get_joy_gravity] 和 [method set_joy_motion_sensors_enabled]。
+手柄握在身前时，返回值的各轴如下：
++X ... -X：从左到右；
++Y ... -Y：从下到上；
++Z ... -Z：从远到近。
+重力分量为长度为 [code]9.8[/code] 的向量，方向背离地心，其 Y 分量为负。
+[b]注意：[/b] 仅在 Windows、Linux、macOS 和 iOS 上支持此功能。
+@@351
+若手柄带有加速度传感器且已启用，则返回测得的重力加速度，单位为 m/s²。否则返回 [constant Vector3.ZERO]。另见 [method get_joy_accelerometer] 和 [method set_joy_motion_sensors_enabled]。
+手柄握在身前时，返回值的各轴如下：
++X ... -X：从左到右；
++Y ... -Y：从下到上；
++Z ... -Z：从远到近。
+重力分量为长度为 [code]9.8[/code] 的向量，方向背离地心，其 Y 分量为负。
+[b]注意：[/b] 仅在 Windows、Linux、macOS 和 iOS 上支持此功能。
+@@352
+在使用手柄重映射的平台上，返回与 SDL 兼容的设备 GUID，例如 [code]030000004c050000c405000000010000[/code]。找不到时返回空字符串。Godot 根据该 GUID，使用 SDL 的内置映射以及社区补充的映射来确定手柄名称和映射。
+@@353
+返回指定设备索引处的手柄名称，例如 [code]PS4 Controller[/code]。Godot 根据 [url=https://github.com/gabomdq/SDL_GameControllerDB]SDL 游戏手柄数据库[/url] 确定手柄名称。
+@@354
+返回指定手柄上的触摸板数量。若没有触摸板，则返回 [code]0[/code]。
+[b]注意：[/b] 仅在 Windows、Linux、macOS 和 iOS 上支持此功能。
+@@355
+返回指定手指在手柄指定触摸板上的位置。如果该手指正在触摸该触摸板，X 和 Y 值的范围为 [code]0.0[/code] 到 [code]1.0[/code]；其中 [code](0.0, 0.0)[/code] 表示触摸板左上角，[code](1.0, 1.0)[/code] 表示右下角。
+若手柄没有指定触摸板，或者指定手指当前没有接触该触摸板，则返回 [code]Vector2(-1.0, -1.0)[/code]。
+[b]注意：[/b] 仅在 Windows、Linux、macOS 和 iOS 上支持此功能。
+@@356
+返回指定手指在手柄指定触摸板上的触摸压力。若该手指正在触摸该触摸板，返回值的范围为 [code]0.0[/code] 到 [code]1.0[/code]。
+若手柄没有指定触摸板，或者指定手指当前没有接触该触摸板，则返回 [code]-1.0[/code]。
+[b]注意：[/b] 仅在 Windows、Linux、macOS 和 iOS 上支持此功能。
+@@357
+返回当前正在触摸手柄指定触摸板的手指 ID 数组。若手柄没有指定触摸板，或者当前没有手指接触该触摸板，则返回空数组。
+[b]注意：[/b] 要获取手指在触摸板上的位置，请使用 [method get_joy_touchpad_finger_position]。
+[b]注意：[/b] 仅在 Windows、Linux、macOS 和 iOS 上支持此功能。
+@@358
+指定 X 轴和 Y 轴各自的正、负方向动作，返回输入向量。
+适合读取摇杆、十字键、方向键或 WASD 等向量输入。向量长度不超过 [code]1.0[/code]，并使用圆形死区，便于将向量输入用于移动。
+默认以各输入动作死区的平均值作为死区，也可在 [code]0.0[/code] 到 [code]1.0[/code] 的范围内手动指定。
+@@359
+如果手柄带有运动传感器（陀螺仪、加速度传感器或两者皆有），则返回 [code]true[/code]。
+[b]注意：[/b] 仅在 Windows、Linux、macOS 和 iOS 上支持此功能。
+@@360
+如果手柄的运动传感器已启用自动校准，则返回 [code]true[/code]。默认启用自动校准。另见 [method set_joy_motion_sensors_auto_calibration_enabled]。
+[b]注意：[/b] 仅在 Windows、Linux、macOS 和 iOS 上支持此功能。
+@@361
+如果正在手动校准手柄的运动传感器，则返回 [code]true[/code]。
+有关在游戏中使用手柄运动传感器和校准的示例，请参阅 [method start_joy_motion_sensors_calibration]。
+[b]注意：[/b] 仅在 Windows、Linux、macOS 和 iOS 上支持此功能。
+@@362
+如果指定手柄带有运动传感器（陀螺仪、加速度传感器或两者皆有），且传感器当前已启用，则返回 [code]true[/code]。另见 [method set_joy_motion_sensors_enabled] 和 [method has_joy_motion_sensors]。
+有关在游戏中使用手柄运动传感器和校准的示例，请参阅 [method start_joy_motion_sensors_calibration]。
+[b]注意：[/b] 仅在 Windows、Linux、macOS 和 iOS 上支持此功能。
+@@363
+设置表示设备朝向的四元数。可用于在没有硬件传感器的设备上调试，例如在 PC 的编辑器中调试。
+[b]注意：[/b] 在 Android 和 iOS 上，该值可能立即被硬件传感器的值覆盖。
+@@364
+启用或禁用手柄陀螺仪的自动校准。默认启用，因此多数游戏无须调用此方法，也无须自行校准。
+启用后，每次检测到手柄保持静止时，都会继续校准陀螺仪，逐步应用修正。这样，多数游戏无须安排专门的校准步骤，也能补偿游玩中手柄升温等原因造成的校准漂移。
+禁用自动校准后，最后一组校准值仍然有效。
+[b]注意：[/b] 仅在 Windows、Linux、macOS 和 iOS 上支持此功能。
+@@365
+启用或禁用指定手柄上的运动传感器（陀螺仪、加速度传感器或两者皆有），前提是手柄配备这些传感器。
+传感器启用时，默认自动校准陀螺仪；见 [method set_joy_motion_sensors_auto_calibration_enabled]。
+有关在游戏中使用手柄运动传感器和校准的示例，请参阅 [method start_joy_motion_sensors_calibration]。
+停止使用运动传感器后建议将其禁用，以免手柄电池更快耗尽。
+[b]注意：[/b] 仅在 Windows、Linux、macOS 和 iOS 上支持此功能。
+@@366
+查询是否应忽略某个输入设备。可通过设置环境变量 [code]SDL_GAMECONTROLLER_IGNORE_DEVICES[/code] 忽略设备。详情见 [url=https://wiki.libsdl.org/SDL3/SDL_HINT_GAMECONTROLLER_IGNORE_DEVICES]SDL 文档[/url]。
+[b]注意：[/b] 某些第三方工具会向忽略列表中添加设备。例如 [i]SteamInput[/i] 会基于物理设备生成虚拟设备，以便重映射输入。为避免同一输入设备被处理两次，原设备会加入忽略列表。
+@@367
+如果指定手柄带有陀螺仪，则开始手动校准。
+正确校准后（例如校准时让手柄平放在桌面上、不发生转动），手柄不转动时 [method get_joy_gyroscope] 返回的值会接近或等于 [constant Vector3.ZERO]。
+陀螺仪默认自动校准（见 [method set_joy_motion_sensors_auto_calibration_enabled]），因此多数游戏不需要手动校准。如果启用了自动校准，手动校准期间会暂停自动校准，在调用 [method stop_joy_motion_sensors_calibration] 后恢复。
+下面是游戏中使用并校准手柄陀螺仪的示例：
+[codeblocks]
+[gdscript]
+const GYRO_SENSITIVITY = 10.0
+
+func _ready():
+	# In this example we only use the first connected joypad (id 0).
+	if 0 not in Input.get_connected_joypads():
+		return
+
+	if not Input.has_joy_motion_sensors(0):
+		return
+
+	# We must enable the motion sensors before using them.
+	Input.set_joy_motion_sensors_enabled(0, true)
+
+	# (Tell the users here that they need to put their joypads on a flat surface and wait for confirmation.)
+
+	# Start the calibration process.
+	calibrate_motion()
+
+func _process(delta):
+	# Only move the object if the joypad motion sensors are calibrated.
+	if Input.is_joy_motion_sensors_calibrated(0):
+		move_object(delta)
+
+func calibrate_motion():
+	Input.start_joy_motion_sensors_calibration(0)
+
+	# Wait for some time.
+	await get_tree().create_timer(1.0).timeout
+
+	Input.stop_joy_motion_sensors_calibration(0)
+	# The joypad is now calibrated.
+
+func move_object(delta):
+	var node: Node3D = ... # Put your node here.
+
+	var gyro := Input.get_joy_gyroscope(0)
+	node.rotation.x -= -gyro.y * GYRO_SENSITIVITY * delta # Use rotation around the Y axis (yaw) here.
+	node.rotation.y += -gyro.x * GYRO_SENSITIVITY * delta # Use rotation around the X axis (pitch) here.
+[/gdscript]
+[csharp]
+private const float GyroSensitivity = 10.0;
+
+public override void _Ready()
+{
+	// In this example we only use the first connected joypad (id 0).
+	if (!Input.GetConnectedJoypads().Contains(0))
+	{
+		return;
+	}
+
+	if (!Input.HasJoyMotionSensors(0))
+	{
+		return;
+	}
+
+	// We must enable the accelerometer and the gyroscope before using them.
+	Input.SetJoyMotionSensorsEnabled(0, true);
+
+	// (Tell the users here that they need to put their joypads on a flat surface and wait for confirmation.)
+
+	// Start the calibration process.
+	CalibrateMotion();
+}
+
+public override void _Process(double delta)
+{
+	// Only move the object if the joypad motion sensors are calibrated.
+	if (Input.IsJoyMotionSensorsCalibrated(0))
+	{
+		MoveObject(delta);
+	}
+}
+
+private async Task CalibrateMotion()
+{
+	Input.StartJoyMotionSensorsCalibration(0);
+
+	// Wait for some time.
+	await ToSignal(GetTree().CreateTimer(1.0), SceneTreeTimer.SignalName.Timeout);
+
+	Input.StopJoyMotionSensorsCalibration(0);
+	// The joypad is now calibrated.
+}
+
+private void MoveObject(double delta)
+{
+	Node3D node = ... ; // Put your object here.
+	Vector3 gyro = Input.GetJoyGyroscope(0);
+	Vector3 rotation = node.Rotation;
+	rotation.X -= -gyro.Y * GyroSensitivity * (float)delta; // Use rotation around the Y axis (yaw) here.
+	rotation.Y += -gyro.X * GyroSensitivity * (float)delta; // Use rotation around the X axis (pitch) here.
+	node.Rotation = rotation;
+}
+[/csharp]
+[/codeblocks]
+[b]注意：[/b] 加速度传感器通常无须校准。
+[b]注意：[/b] 仅在 Windows、Linux、macOS 和 iOS 上支持此功能。
+@@368
+开始让手柄振动。另见 [method has_joy_vibration] 和 [method is_joy_vibrating]。
+手柄通常有两个振动马达，一个较强，一个较弱。
+[param weak_magnitude] 是弱马达的振动强度（[code]0.0[/code] 到 [code]1.0[/code]）。
+[param strong_magnitude] 是强马达的振动强度（[code]0.0[/code] 到 [code]1.0[/code]）。
+[param duration] 是振动效果的持续秒数；设为 [code]0.0[/code] 时会尽可能长地振动，约为 65 秒。
+可调用 [method stop_joy_vibration] 提前停止振动。
+另见 [method get_joy_vibration_strength] 和 [method get_joy_vibration_duration]。
+[b]注意：[/b] 仅 macOS 11 及更新版本支持振动。受 macOS 限制，通过 USB 连接时仅部分主流品牌手柄支持振动，且不包含 Xbox One 和 Xbox Series X/S 手柄。
+@@369
+停止对指定手柄的运动传感器进行手动校准。
+有关在游戏中使用手柄运动传感器和校准的示例，请参阅 [method start_joy_motion_sensors_calibration]。
+[b]注意：[/b] 仅在 Windows、Linux、macOS 和 iOS 上支持此功能。
+@@370
+让手持设备振动指定时长，单位为毫秒。
+[param amplitude] 是振动强度，范围为 [code]0.0[/code] 到 [code]1.0[/code]。若设为 [code]-1.0[/code]，则使用设备的默认振动强度。
+[b]注意：[/b] 此方法适用于 Android、iOS 和 Web；在其他平台上无效。
+[b]注意：[/b] 在 Android 上使用 [method vibrate_handheld]，需要在导出预设中启用 [code]VIBRATE[/code] 权限，否则 [method vibrate_handheld] 不会产生效果。
+[b]注意：[/b] 在 iOS 上，仅 iOS 13 及更新版本支持指定时长。
+[b]注意：[/b] 在 Web 平台上无法修改振动强度。
+[b]注意：[/b] Safari 和 Firefox for Android 等部分浏览器不支持 [method vibrate_handheld]。
+[b]注意：[/b] 设备设置可能使 [method vibrate_handheld] 无法产生效果，例如关闭振动、启用勿扰模式，或者关闭某项触觉反馈。
+@@371
+根据指定动作的状态，返回 [code]0.0[/code] 到 [code]1.0[/code] 之间的值。可用于读取 [InputEventJoypadMotion] 类型的事件值。
+如果 [param exact_match] 为 [code]false[/code]，则忽略 [InputEventKey] 和 [InputEventMouseButton] 事件的额外修饰键，以及 [InputEventJoypadMotion] 事件的方向。
+@@372
+表示当前键盘布局下印在按键上的本地化字样，对应 [enum Key] 常量之一或任意有效的 Unicode 字符。按键字样主要用于按键提示。
+在按键上只有一个字样的键盘布局中，其值与 [member keycode] 相同。
+要获取易读的 [InputEventKey] 字符串，请使用 [code]OS.get_keycode_string(event.key_label)[/code]，其中 [code]event[/code] 为该 [InputEventKey]。
+[codeblock lang=text]
+┌─────┐ ┌─────┐
+│ Q   │ │ Q   │ - "Q" - keycode
+│   Й │ │  ض │ - "Й" and "ض" - key_label
+└─────┘ └─────┘
+[/codeblock]
+@@373
+当前键盘布局下印在按键上的拉丁字样，对应 [enum Key] 常量之一。键码主要用于以标准拉丁键盘表示的快捷键，例如“保存”快捷键 [kbd]Ctrl + S[/kbd]。
+要获取易读的 [InputEventKey] 字符串，请使用 [code]OS.get_keycode_string(event.keycode)[/code]，其中 [code]event[/code] 为该 [InputEventKey]。
+[codeblock lang=text]
+┌─────┐ ┌─────┐
+│ Q   │ │ Q   │ - "Q" - keycode
+│   Й │ │  ض │ - "Й" and "ض" - key_label
+└─────┘ └─────┘
+[/codeblock]
+@@374
+如果为 [code]true[/code]，表示触摸处于长按状态。
+[b]注意：[/b] 仅在 Android 和 iOS 上支持此功能。
+@@375
+项目被禁用时的文本 [Color]。
+@@376
+项目被禁用且被指针悬停时的文本 [Color]。
+@@377
+项目与垂直滚动条之间的水平间距。
+@@378
+水平滚动条的下边距。为负值时，使用 [theme_item panel] 的下边距。
+@@379
+水平滚动条的左边距。为负值时，使用 [theme_item panel] 的左边距。
+@@380
+水平滚动条的右边距。为负值时，使用 [theme_item panel] 的右边距。
+@@381
+水平滚动条的上边距。为负值时，使用 [theme_item panel] 的上边距。
+@@382
+当此 [ItemList] 因键盘或手柄操作而获得焦点时播放。通过鼠标或触摸获得焦点时，不播放焦点提示音。
+@@383
+当指针悬停在项目上时播放。禁用的项目不播放悬停提示音。
+@@384
+尝试选中已禁用的项目时播放。
+@@385
+选中项目时播放。
+@@386
+禁用项目所用的 [StyleBox]。
+@@387
+禁用且被指针悬停、但未选中的项目所用的 [StyleBox]。
+@@388
+通过反复执行小幅旋转逼近目标的 [SkeletonModifier3D] 基类。
+每条骨骼链（配置项）有一个效应器，按配置列表的顺序处理。可以对每个关节单独设定限制。
+[b]注意：[/b] 本类的所有方法都接收 [code]index[/code] 参数。当 IK 含有多项配置时，该参数指定要操作的配置项，例如 [code]settings/<index>/target_node[/code]。
+[b]注意：[/b] 设置 [method set_joint_rotation_axis] 或 [method set_joint_limitation] 后，IK 链的末端可能无法到达目标。IK 通过迭代计算路径，某些情况下会在迭代过程中触及限制，导致无法求解。有时可将 IK 分成多个 [SkeletonModifier3D]，再手动指定处理顺序来解决。
+@@389
+返回骨骼链关节列表中 [param joint] 的关节限制旋转偏移。
+旋转在局部空间中进行：+Y 轴取骨骼方向（一般从父关节指向子关节），+X 轴取 [method get_joint_limitation_right_axis_vector]。
+如果 +X 轴与 +Y 轴不正交，会自动调整 +X 轴使其正交。
+如果 [method get_joint_limitation_right_axis_vector] 的长度为零，则以最短旋转将参考姿势的 +Y 轴对准骨骼方向，以此构造局部空间。
+此处的参考姿势是骨骼静置姿势，或执行 IK 前的骨骼姿势，具体由 [method is_joint_using_rest_for_limitation] 决定。
+@@390
+返回骨骼链关节列表中 [param joint] 的限制是否基于 [method Skeleton3D.get_bone_rest] 应用。
+@@391
+设置骨骼链关节列表中 [param joint] 的旋转轴。
+旋转轴基于参考姿势的空间。如果 [param axis] 为 [constant SkeletonModifier3D.ROTATION_AXIS_CUSTOM]，可指定任意旋转轴。
+此处的参考姿势是执行 IK 前的骨骼姿势。
+[b]注意：[/b] [ChainIK3D] 不计算扭转力，因此不要使旋转轴与前向向量共线，以免产生意外旋转。
+[b]注意：[/b] [IterateIK3D] 不修改扭转。因此，即使 [method is_joint_using_rest_for_limitation] 为 [code]true[/code]，[method set_joint_rotation_axis] 也不会固定扭转。
+@@392
+设置骨骼链关节列表中 [param joint] 的限制和旋转轴是否基于 [method Skeleton3D.get_bone_rest] 应用。另见 [method set_joint_rotation_axis]。
+[b]注意：[/b] 限制针对该修改器计算得到的旋转。若参考姿势绕同一轴旋转，效果相当于该限制也约束了参考姿势的旋转。此修改器不会更改的旋转（如扭转）不受限制。
+[b]注意：[/b] 只有在此选项为 [code]false[/code] 且修改器激活时，绘出的辅助控件限制形状才会遵循参考姿势。
+@@393
+优先级指定关节求解的精度。一般而言，值越大，精度越高。Godot Physics 和 Jolt Physics 的实现差异很大：
+[b]Godot Physics：[/b] [i]大于 1 的值会影响性能[/i]。关节的求解次数为 [code]max(1, solver_priority) * iterations[/code]。值为 [code]4[/code] 时，在[i]每个物理步内，同一关节的求解次数为原来的 4 倍[/i]。
+[b]Jolt Physics：[/b] 除了对关节排序，提高优先级不会影响性能。优先级[i]高[/i]的关节[i]后求解[/i]。值为 [code]4[/code] 的关节会在[i]优先级为 0、1、2、3 的关节之后[/i]求解。较晚求解的关节最终决定其相连两个物体之间的约束结果。
+不允许使用负值；设置时会自动使用 [code]max(0, solver_priority)[/code]，不提示错误。
+@@394
+将一个 [Variant] 值转换为 JSON 文本并返回。适合序列化需要存储或通过网络传送的数据。
+若 [param sort_keys] 为 [code]true[/code]，转换为 JSON 时会按字母顺序排列各个 [Dictionary] 的键。若 [param full_precision] 为 [code]true[/code]，将浮点数转换为字符串时，除可靠有效位外，也会写出后续不保证精度的数字，以确保能无损解码。
+[b]注意：[/b] JSON 规范不区分整数和浮点数，只定义了 [i]number[/i]（数字）类型。因此，将 Variant 转换为 JSON 文本会把所有数值转换为 [float] 类型。
+[param indent] 决定是否缩进以及如何缩进；输出中需缩进的位置会使用此参数的内容。即使使用 [code]"   "[/code] 这样的空格也可以。也可分别用 [code]\t[/code] 进行制表符缩进，或用 [code]\n[/code] 让每一级缩进另起一行。如果设为空字符串，JSON 会输出为不带空格的单行文本，从而减小文件体积。
+[b]警告：[/b] JSON 不支持非有限数值。[constant @GDScript.INF] 会被替换为 [code]1e99999[/code]，负的 [constant @GDScript.INF] 会被替换为 [code]-1e99999[/code]；大多数 JSON 解析器仍会正确将它们解释为无穷大。[constant @GDScript.NAN] 会被替换为 [code]null[/code]，JSON 解析器不会将其解释为 NaN。如果预期数据中有非有限数值，可考虑先用 [method from_native] 处理数据。
+[b]输出示例：[/b]
+[codeblock]
+## JSON.stringify(my_dictionary, "", false)
+{"name":"my_dictionary","version":"1.0.0","entities":[{"name":"entity_0","value":"value_0"},{"name":"entity_1","value":"value_1"}]}
+
+## JSON.stringify(my_dictionary, "\t", false)
+{
+	"name": "my_dictionary",
+	"version": "1.0.0",
+	"entities": [
+		{
+			"name": "entity_0",
+			"value": "value_0"
+		},
+		{
+			"name": "entity_1",
+			"value": "value_1"
+		}
+	]
+}
+
+## JSON.stringify(my_dictionary, "...", false)
+{
+..."name": "my_dictionary",
+..."version": "1.0.0",
+..."entities": [
+......{
+........."name": "entity_0",
+........."value": "value_0"
+......},
+......{
+........."name": "entity_1",
+........."value": "value_1"
+......}
+...]
+}
+[/codeblock]
+@@395
+返回当前用于渲染的字号。如果启用了 [member resize_font_to_fit]，则返回自动计算出的字号；否则返回主题字号。
+@@396
+启用 [member resize_font_to_fit] 时使用的最大字号。如果 [member minimum_font_size] 大于 [member maximum_font_size]，以最小字号为准。
+@@397
+启用 [member resize_font_to_fit] 时使用的最小字号。也决定此 [Label] 的最小垂直尺寸，父级 [Container] 可能会用到该尺寸。如果 [member minimum_font_size] 大于 [member maximum_font_size]，以最小字号为准。
+@@398
+如果为 [code]true[/code]，文字会自动缩小或放大以适应节点的矩形范围。在 [member minimum_font_size] 与 [member maximum_font_size] 之间，选择不会导致文本截断的最大字号。
+@@399
+[LabelSettings] 是用于自定义 [Label] 文本的常用设置资源，优先于 [member Control.theme] 中定义的属性。此资源可以在多个标签间共享，也可以在运行时修改，便于灵活设置文本样式。
+@@400
+为此灯光启用屏幕空间接触阴影。仅在启用 [member ProjectSettings.rendering/lights_and_shadows/contact_shadow/enabled] 时生效。
+@@401
+模糊接触阴影的边缘。[code]0.0[/code] 会产生锐利的阴影，值越高，噪声幅度越大。仅在启用 [member shadow_contact_shadows_allow] 时生效。
+@@402
+用于访问 [member shadow_contact_shadows_blur] 的常量。
+@@403
+此灯光会计入静态烘焙（[VoxelGI]、[LightmapGI]、SDFGI（[member Environment.sdfgi_enabled]））。灯光可以移动或修改，但其全局光照不会实时更新。
+[b]注意：[/b] 如果 [member editor_only] 为 [code]true[/code]，此灯光不会由 [LightmapGI] 烘焙。
+[b]注意：[/b] 使用 [LightmapGI] 时，直接光照和间接光照都会被烘焙。由于直接光照已经烘焙，此灯光不会在使用光照贴图的静态网格上产生镜面反射瓣。这类静态网格上的阴影也会缺少细节，但此灯光仍能投射可显示在动态物体上的阴影。由于静态光照贴图网格省去了实时灯光计算，与 [constant BAKE_DYNAMIC] 和 [constant BAKE_DISABLED] 相比，此烘焙模式能提升运行性能。
+@@404
+生成的纹理图集所允许的最大纹理尺寸。值越大，生成的切片越少；但受纹理尺寸上限所限，部分硬件可能不支持。如果不确定，请保留 [member max_texture_size] 的默认值 [code]16384[/code]。
+[b]注意：[/b] 启用 [member supersampling] 后，由于纹理图集会在保存前降采样，烘焙时使用的纹理图集尺寸可达到 [member max_texture_size] 的 [member supersampling_factor] 倍。
+@@405
+光照贴图估算的镜面反射瓣强度。让带有光照贴图的场景更接近实时光照，对使用 [constant Light3D.BAKE_STATIC] 烘焙模式的灯光尤其明显。仅当 [member directional] 为 [code]true[/code] 时有效。
+[b]注意：[/b] 光照贴图每个纹素只能表示一个光照方向，因此在某些情况下镜面反射方向可能看起来不正确。例如，移动相机时，镜面反射瓣看起来可能发生扭曲。
+@@406
+不生成用于照亮动态物体的额外光照贴图探针。仍会在 LightmapGI 边界的各个角点生成探针（共 8 个），以便添加 [LightmapProbe] 节点后仍能正确插值。
+@@407
+光照贴图烘焙失败，因为烘焙需要的纹理超过了渲染设备支持的最大纹理尺寸。启用 [member supersampling] 并使用较大的 [member supersampling_factor] 时，可能发生这种情况。
+@@408
+在空间中绘制三维线条的基类。
+@@409
+将线条的法线对准线条节点的局部 Y 轴。
+@@410
+让 LineBase3D 各个线段的法线朝向相机。
+另见 [member SpriteBase3D.billboard] 和 [enum BaseMaterial3D.BillboardMode]。
+@@411
+表示 [enum MeshAlignment] 枚举的大小。
+@@412
+沿线条长度将 UV 从 [code]0[/code] 映射到 [code]1[/code]。
+@@413
+沿线条长度将 UV 从 [code]0[/code] 映射到当前长度。
+@@414
+表示 [enum TilingMode] 枚举的大小。
+@@415
+为线条指定内置的普通混合材质。
+@@416
+为线条指定内置的加法混合材质。
+@@417
+为线条指定自定义材质。
+@@418
+表示 [enum MaterialMode] 枚举的大小。
+@@419
+[LineEdit] 提供用于编辑单行文本的输入框。
+- 通过键盘方向键将焦点移到 [LineEdit] 控件时，只会获得焦点，不进入编辑模式。
+- 若要进入编辑模式，请用鼠标单击控件；另见 [member keep_editing_on_text_submit]。
+- 若要退出编辑模式，请触发 [code]ui_text_submit[/code] 或 [code]ui_cancel[/code]（默认对应 [kbd]Escape[/kbd]）动作。
+- 更多详情见 [method edit]、[method unedit]、[method is_editing] 和 [signal editing_toggled]。
+输入文本时，可以通过 Unicode、OEM 或 Windows Alt 代码插入特殊字符：
+- 要输入 Unicode 码位，请按住 [kbd]Alt[/kbd] 并在数字小键盘上输入码位。例如，要输入字符 [code]á[/code]（U+00E1），请按住 [kbd]Alt[/kbd] 并在数字小键盘上输入 [kbd]+E1[/kbd]（可省略前导零）。
+- 要输入 OEM 码位，请按住 [kbd]Alt[/kbd] 并在数字小键盘上输入代码。例如，要输入字符 [code]á[/code]（OEM 160），请按住 [kbd]Alt[/kbd] 并在数字小键盘上输入 [code]160[/code]。
+- 要输入 Windows 码位，请按住 [kbd]Alt[/kbd] 并在数字小键盘上输入代码。例如，要输入字符 [code]á[/code]（Windows 0225），请按住 [kbd]Alt[/kbd] 并在数字小键盘上输入 [kbd]0[/kbd]、[kbd]2[/kbd]、[kbd]2[/kbd]、[kbd]5[/kbd]。此处的前导零[b]不能[/b]省略，因为它用于区分 Windows 码位和 OEM 码位。
+[b]重要：[/b]
+- 为保持兼容，通过 [code]ui_focus_next[/code]（默认 [kbd]Tab[/kbd]）、[code]ui_focus_prev[/code]（默认 [kbd]Shift + Tab[/kbd]）或 [method Control.grab_focus] 使 [LineEdit] 获得焦点，仍会进入编辑模式。
+[LineEdit] 提供许多始终可用的内置快捷键（在 macOS 中，此处的 [kbd]Ctrl[/kbd] 对应 [kbd]Cmd[/kbd]）：
+- [kbd]Ctrl + C[/kbd]：复制
+- [kbd]Ctrl + X[/kbd]：剪切
+- [kbd]Ctrl + V[/kbd] 或 [kbd]Ctrl + Y[/kbd]：粘贴
+- [kbd]Ctrl + Z[/kbd]：撤销
+- [kbd]Ctrl + ~[/kbd]：切换输入方向
+- [kbd]Ctrl + Shift + Z[/kbd]：重做
+- [kbd]Ctrl + U[/kbd]：删除从插入光标到行首的文本
+- [kbd]Ctrl + K[/kbd]：删除从插入光标到行尾的文本
+- [kbd]Ctrl + A[/kbd]：全选文本
+- [kbd]Up Arrow[/kbd]/[kbd]Down Arrow[/kbd]：将插入光标移到行首/行尾
+macOS 还支持额外的快捷键：
+- [kbd]Cmd + F[/kbd]：相当于 [kbd]Right Arrow[/kbd]，将插入光标右移一个字符
+- [kbd]Cmd + B[/kbd]：相当于 [kbd]Left Arrow[/kbd]，将插入光标左移一个字符
+- [kbd]Cmd + P[/kbd]：相当于 [kbd]Up Arrow[/kbd]，将插入光标移到上一行
+- [kbd]Cmd + N[/kbd]：相当于 [kbd]Down Arrow[/kbd]，将插入光标移到下一行
+- [kbd]Cmd + D[/kbd]：相当于 [kbd]Delete[/kbd]，删除插入光标右侧的字符
+- [kbd]Cmd + H[/kbd]：相当于 [kbd]Backspace[/kbd]，删除插入光标左侧的字符
+- [kbd]Cmd + A[/kbd]：相当于 [kbd]Home[/kbd]，将插入光标移到行首
+- [kbd]Cmd + E[/kbd]：相当于 [kbd]End[/kbd]，将插入光标移到行尾
+- [kbd]Cmd + Left Arrow[/kbd]：相当于 [kbd]Home[/kbd]，将插入光标移到行首
+- [kbd]Cmd + Right Arrow[/kbd]：相当于 [kbd]End[/kbd]，将插入光标移到行尾
+[b]注意：[/b] 上述移动插入光标的快捷键不受 [member shortcut_keys_enabled] 影响。
+[note]与数组元素索引相同，列号从 [i]零开始[/i]。例如，[member caret_column] 为 [code]0[/code] 时，表示插入光标位于第一列（即第一个字符之前）。[/note]
+@@420
+定义 [member right_icon] 和 [theme_item clear] 按钮的缩放方式。
+@@421
+供文本显示的最小水平空间，不计算清除按钮和内容边距。以字符“W”的数量为单位，即不滚动时能显示这么多个“W”。
+@@422
+用方向键、[kbd]Home[/kbd]、[kbd]End[/kbd]、[kbd]Page Up[/kbd] 或 [kbd]Page Down[/kbd] 尝试移动插入光标，但因为光标已位于文本开头或末尾而未能移动时播放。
+@@423
+用方向键、[kbd]Home[/kbd]、[kbd]End[/kbd]、[kbd]Page Up[/kbd]、[kbd]Page Down[/kbd] 或鼠标单击移动插入光标时播放。
+@@424
+当此 [LineEdit] 通过键盘或手柄操作获得焦点时播放。通过鼠标或触摸获得焦点时，不播放焦点提示音。
+@@425
+拒绝修改文本时播放。例如空文本时按退格键，或者输入超过 [member max_length] 时。
+@@426
+通过实体键盘或虚拟键盘成功修改文本时播放。
+@@427
+使用 [code]ui_text_submit[/code] 动作提交文本时播放。
+@@428
+如果基于时间的插值正在进行，则返回 [code]true[/code]。如果返回 [code]false[/code]，等同于 [method get_interpolation_remaining] 返回 [code]0.0[/code]。
+可用于判断能否安全移除某个 [LookAtModifier3D]。
+@@429
+第一次旋转的轴。此 [SkeletonModifier3D] 通过组合欧拉角旋转来避免绕 [member forward_axis] 转动。
+[b]注意：[/b] 当 [member use_secondary_rotation] 为 [code]false[/code] 且 [member relative] 为 [code]true[/code] 时，[LookAtModifier3D] 不会修改扭转，因此即使 [member use_rest_for_limitation] 为 [code]true[/code]，扭转也不会固定。
+@@430
+是否相对当前姿势旋转。如果为 [code]true[/code]，则相对于当前姿势应用旋转。如果为 [code]false[/code]，则相对于静置姿势应用旋转，即以 [LookAtModifier3D] 的计算结果替换当前姿势。
+@@431
+如果为 [code]true[/code]，限制会在骨骼两侧对称分布。
+如果为 [code]false[/code]，可以分别设置参考姿势每一侧的限制。此处的参考姿势是处理此修改器前的骨骼姿势。
+@@432
+如果为 [code]true[/code]，角度限制和旋转轴将以 [method Skeleton3D.get_bone_rest] 为依据。
+如果为 [code]false[/code]，角度限制将以参考姿势为依据。此处的参考姿势是处理此修改器前的骨骼姿势。
+[b]注意：[/b] 限制针对该修改器计算得到的旋转。若参考姿势绕同一轴旋转，效果相当于该限制也约束了参考姿势的旋转。此修改器不会更改的旋转（如扭转）不受限制。
+@@433
+用于编辑时标记二维位置。功能类似普通的 [Node2D]，但在二维编辑器中会显示为十字标记。
+@@434
+供编辑使用的通用三维位置标记。它与普通 [Node3D] 类似，但在三维编辑器中显示为十字。
+@@435
+如果为 [code]true[/code]，则索引 [code]index[/code] 处的项目已勾选。
+[b]注意：[/b] [code]index[/code] 的取值范围为 [code]0 .. item_count - 1[/code]。
+[b]注意：[/b] 项目不能同时处于勾选和不确定状态。因此，若 [code]checked[/code] 设为 [code]true[/code]，则 [member popup/item_{index}/indeterminate] 会设为 [code]false[/code]。
+@@436
+如果为 [code]true[/code]，则索引 [code]index[/code] 处的项目处于不确定状态。
+[b]注意：[/b] [code]index[/code] 的取值范围为 [code]0 .. item_count - 1[/code]。
+[b]注意：[/b] 项目不能同时处于勾选和不确定状态。因此，若 [code]indeterminate[/code] 设为 [code]true[/code]，则 [member popup/item_{index}/checked] 会设为 [code]false[/code]。
+@@437
+此标志表示创建表面的顶点、属性、蒙皮和索引缓冲区时，必须设置存储缓冲区用法位，以便将其作为存储缓冲区绑定到计算着色器。若要在计算流水线中通过 [method RenderingServer.mesh_surface_get_vertex_buffer_rd_rid] 及属性、蒙皮、索引缓冲区对应方法返回的 [RID] 写入这些缓冲区，就必须设置此标志。对不提供 [RenderingDevice] [RID] 的 OpenGL 后端无效。
+@@438
+返回指定项目 [param id] 的类别。另见 [method set_item_category]。
+@@439
+设置指定项目 [param id] 的 [param category]，用于在 [GridMap] 编辑器中组织项目。类别名可用 [code]/[/code] 作为分隔符来划分子类别。
+@@440
+项目的类别。用于在 [GridMap] 编辑器中组织网格。类别名可用 [code]/[/code] 作为分隔符来划分子类别。
+@@441
+项目的网格。可供引擎其他部分使用，例如 [GridMap] 会将其显示为三维图块。
+@@442
+项目网格的投影模式。见 [enum RenderingServer.ShadowCastingSetting]。
+@@443
+应用于项目网格的变换。
+@@444
+项目的名称，会显示在编辑器中。之后也可通过 [method MeshLibrary.find_item_by_name] 按名称查找该项目。
+@@445
+项目的导航层位掩码。
+@@446
+项目的导航网格。
+@@447
+应用于项目导航网格的变换。
+@@448
+用作编辑器中项目预览图标的纹理。
+@@449
+项目的碰撞形状。数组应由 [Shape3D] 对象组成，每个对象之后紧跟将应用于它的 [Transform3D]。不需要变换的形状请使用 [constant Transform3D.IDENTITY]。
+@@450
+管理与一个或多个远端对等体的连接。自身可作为服务器或客户端，并为各对等体分配唯一 ID。另见 [MultiplayerAPI]。
+[b]注意：[/b] [MultiplayerAPI] 协议属于实现细节，并非供非 Godot 服务器使用，可能在未通知的情况下变化。
+[b]注意：[/b] 导出到 Android 时，请在导出项目或远程部署前，在 Android 导出预设中启用 [code]INTERNET[/code] 权限，否则 Android 会阻止所有网络通信。
+@@451
+如果索引 [param idx] 处的项目处于不确定状态，则返回 [code]true[/code]。
+有关如何设置项目的详情见 [method set_item_indeterminate]。
+[b]注意：[/b] 此方法仅在 macOS 上实现。
+@@452
+设置索引 [param idx] 处项目的不确定状态。
+[b]注意：[/b] 此方法仅在 macOS 上实现。
+@@453
+以全局坐标返回此代理从起点到终点的当前路径。只有当目标位置改变或代理需要重新寻路时，路径才会更新。不应直接用此路径数组来控制路径移动，因为代理内部有自己的路径逻辑，手动修改数组会破坏它。请在每个物理帧调用一次专门用于此目的的 [method get_next_path_position]，获取代理移动的下一路径点；该方法还会更新内部路径逻辑。
+@@454
+路径简化量，以世界单位表示。
+@@455
+通过碰撞避让算法算出的代理速度相对于其他代理所能保证安全的最短时间。值越大，代理对其他代理的反应越早，但选择速度的自由度越低。值过大会显著减慢代理移动。必须为正值。
+@@456
+通过碰撞避让算法算出的代理速度相对于静态避让障碍物所能保证安全的最短时间。值越大，代理对静态避让障碍物的反应越早，但选择速度的自由度越低。值过大会显著减慢代理移动。必须为正值。
+@@457
+寻路从另一个区域的导航网格进入此链接时，会将 [member enter_cost] 加到路径距离中，用于确定最短路径。
+@@458
+障碍物的期望速度。如果障碍物每帧按一定速度正常移动、而不是瞬移到新位置，其他代理就能通过此速度更准确地预测障碍物的运动。
+[b]注意：[/b] 此属性只影响按障碍物 [member radius] 进行的避让，对障碍物的静态顶点无效。
+@@459
+障碍物轮廓的顶点。如果顶点按顺时针排序，障碍物会将代理推往轮廓内部，否则会将代理推往轮廓外部。轮廓不能相交或重叠。如果障碍物瞬移到新位置，代理无法预测这种移动，可能被困在障碍物内。
+@@460
+设置用于二维避让的障碍物高度。进行二维避让的代理会忽略位于自身上方或下方的障碍物。
+@@461
+如果为 [code]true[/code]，则障碍物通过其 [member radius] 影响代理的三维避让。
+如果为 [code]false[/code]，则障碍物通过其 [member vertices] 和 [member radius] 共同影响代理的二维避让。
+@@462
+将各个路径点放到所经过的导航网格多边形边的中点。对于将移动限制在格子中心的图块或网格布局，这样能生成更合适的路径。
+@@463
+寻路从另一个区域的导航网格进入本区域的导航网格时，会将此属性的值加到路径距离中，用于确定最短路径。
+@@464
+NavigationServer2D 是管理导航地图、区域和代理的服务器，不处理 [AStar2D] 或 [AStarGrid2D] 提供的 A* 导航。
+地图由多个区域组成，每个区域又由导航多边形组成。这些多边形共同定义了二维世界中可通行的区域。
+[b]注意：[/b] 对 [NavigationServer2D] 的大多数修改要到下一物理帧后才生效，而不是立即生效。无论通过场景树中的导航节点还是通过脚本修改地图、区域或代理，均是如此。
+要使两个区域相连，两者必须有一对足够接近的边。如果两条边各自两个端点之间的对应距离均小于 [code]edge_connection_margin[/code]，则认为这两条边相连。
+可通过 [method NavigationServer2D.region_set_navigation_layers] 为区域指定导航层；用 [method NavigationServer2D.map_get_path] 请求路径时可检查这些层，因而能允许或禁止某些对象进入某些区域。
+可使用代理进行碰撞避让。设置代理的目标速度后，服务器会通过回调返回调整后的速度。
+[b]注意：[/b] 碰撞避让系统会忽略区域。直接使用调整后的速度，代理可能移出可通行区域。这是碰撞避让系统的局限；情况较复杂时，可能需要用物理引擎处理。
+服务器会记录所有调用，并在同步阶段执行。因此，可以从任意线程请求修改地图，无须自行处理同步。
+@@465
+模拟系统算出的代理速度相对于其他代理所能保证安全的最短时间。值越大，代理越早响应周围的其他代理，但选择速度的自由度越低。值过大会显著减慢代理移动。必须为正值。
+@@466
+模拟系统算出的代理速度相对于静态避让障碍物所能保证安全的最短时间。值越大，代理越早响应周围的静态避让障碍物，但选择速度的自由度越低。值过大会显著减慢代理移动。必须为正值。
+@@467
+将 [param velocity] 设为指定 [param agent] 的新期望速度。避让模拟会尽量达到该速度，但为避免与其他代理及障碍物碰撞，可能会对它进行调整。代理瞬移到远处的新位置时，请改用 [method agent_set_velocity_forced] 来重置内部速度状态。
+@@468
+将给定 [param link] 的导航层设置为 [param navigation_layers]。这样在使用 [method NavigationServer2D.map_get_path] 请求路径时，就可以按导航层选择链接。
+@@469
+此函数会立即强制同步 [param map] [RID] 指定的导航地图。默认情况下，导航地图仅在每个物理帧结束时同步。通过此函数，可以立即计算或重新计算该地图的所有导航网格及区域连接。这样就可以在同一帧中立即为已更改的地图查询导航路径，必要时可以查询多次。
+受技术限制，调用此函数会刷新 NavigationServer 的当前命令队列。此物理帧中已经排队的更新命令都会执行，包括针对其他地图、区域和代理的命令。耗时的导航网格及区域连接计算只针对指定地图；其他地图仍会在物理帧结束时进行常规同步。如果指定地图在强制更新后又收到修改，它也会在其他地图更新时再更新一次。
+避让处理和 [code]safe_velocity[/code] 信号的分发不受此函数影响，仍会在物理帧结束时对所有地图及代理执行。
+[b]注意：[/b] 请仅在充分了解其行为且确有必要时使用此函数。强制立即更新导航地图需要锁定 NavigationServer 并刷新其整个命令队列。不仅可能严重影响游戏性能，如果未考虑后果就使用，还可能引入错误。
+@@470
+返回当前分配给所请求导航地图 [param map] 的所有导航代理 [RID]。
+@@471
+返回地图内部合并光栅化器的单元缩放比例。
+@@472
+返回当前分配给指定导航地图 [param map] 的所有导航区域 [RID]。
+@@473
+将指定障碍物 [param obstacle] 的避障层设为 [param layers]。
+@@474
+返回 [param path] 的简化版本，移除了较不重要的路径点。简化程度以世界单位计，由 [param epsilon] 控制。简化采用拉默–道格拉斯–普克算法的变体来减少曲线上的点。
+简化路径有助于缓解某些代理类型和脚本行为造成的路径跟随问题，例如采用转向行为的代理，或在开阔地带进行避障。
+@@475
+NavigationServer3D 是处理导航地图、区域和代理的服务器，不负责 [AStar3D] 的 A* 导航。
+地图划分为多个区域，每个区域由导航网格构成。这些区域共同定义 3D 世界中的可通行范围。
+[b]注意：[/b] 对 [NavigationServer3D] 的大部分修改不会立即生效，而是要等到下一物理帧之后。这也包括场景树中的导航节点或脚本对地图、区域和代理所做的一切修改。
+两个区域必须拥有相近的边才能互相连接。如果一条边的两个顶点到另一条边对应顶点的距离均小于 [code]edge_connection_margin[/code]，则认为两条边已连接。
+可以用 [method NavigationServer3D.region_set_navigation_layers] 为区域指定导航层，再在用 [method NavigationServer3D.map_get_path] 请求路径时检查这些层，从而允许或禁止某些对象进入特定区域。
+要使用碰撞规避系统，可以使用代理。为代理设置目标速度后，服务器会通过回调提供修正后的速度。
+[b]注意：[/b] 碰撞规避系统不会考虑导航区域。直接使用修正后的速度可能使代理离开可通行范围。这是碰撞规避系统的局限，更复杂的情况可能需要使用物理引擎。
+服务器会记录所有调用，并在同步阶段执行。因此，可以放心地从任意线程请求修改地图。
+@@476
+设置启用避障时代理使用 2D 还是 3D 避障。
+若为 [code]true[/code]，代理将沿 XYZ 三轴计算 3D 避障速度，适用于空中、水下或太空等场景。3D 代理只避让其他使用 3D 避障的代理，只响应基于半径的避障障碍物，忽略基于顶点的障碍物。3D 代理只避让其他 3D 代理。
+若为 [code]false[/code]，代理只在 XZ 平面上计算 2D 避障速度，忽略 Y 轴。2D 代理只避让其他使用 2D 避障的代理，同时响应基于半径和基于顶点的避障障碍物。2D 代理只避让其他 2D 代理。它会忽略位于自身当前位置下方或高于当前位置加上自身 2D 避障高度的其他 2D 代理或障碍物。
+@@477
+将指定链接 [param link] 的导航层设为 [param navigation_layers]。可据此在使用 [method NavigationServer3D.map_get_path] 请求路径时筛选链接。
+@@478
+初始化迭代器。[param iter] 保存迭代状态。由于 GDScript 不支持按引用传递参数，因此使用单元素数组包装状态。不要调整此数组的大小。只要迭代器尚未到达末尾，就返回 [code]true[/code]。
+[codeblock]
+class MyRange:
+	var _from
+	var _to
+
+	func _init(from, to):
+		assert(from <= to)
+		_from = from
+		_to = to
+
+	func _iter_init(iter):
+		iter[0] = _from
+		return iter[0] < _to
+
+	func _iter_next(iter):
+		iter[0] += 1
+		return iter[0] < _to
+
+	func _iter_get(iter):
+		return iter
+
+func _ready():
+	var my_range = MyRange.new(2, 5)
+	for x in my_range:
+		print(x) # Prints 2, 3, 4.
+[/codeblock]
+[b]注意：[/b] 不要在成员变量中保存迭代器状态，而应使用参数 [param iter]。否则将无法在嵌套循环中复用同一迭代器实例。
+另见[url=$DOCS_URL/tutorials/scripting/gdscript/gdscript_advanced.html#custom-iterators]在线文档[/url]。
+@@479
+将迭代器移至下一次迭代。[param iter] 保存迭代状态。由于 GDScript 不支持按引用传递参数，因此使用单元素数组包装状态。不要调整此数组的大小。只要迭代器尚未到达末尾，就返回 [code]true[/code]。
+@@480
+按名称将信号 [param signal] 连接到可调用对象 [param callable]。可选参数 [param flags] 用于配置连接行为（见 [enum ConnectFlags] 常量）。连接成功时返回 [constant OK]；如果 [Callable] 为空或无效，或者对象没有该信号，则返回 [constant ERR_INVALID_PARAMETER]。
+同一信号只能连接到同一个 [Callable] 一次。如果信号已连接，本方法返回 [constant ERR_INVALID_PARAMETER] 并输出错误，除非使用了 [constant CONNECT_REFERENCE_COUNTED] 连接。可以先用 [method is_connected] 检查是否已有连接。
+[b]注意：[/b] 如果 [param callable] 所属对象被释放，连接会断开。
+[b]注意：[/b] 在 GDScript 中，通常建议改用 [method Signal.connect] 连接信号。
+[b]注意：[/b] 本方法以及所有其他信号相关方法都是线程安全的。
+@@481
+按名称断开信号 [param signal] 与指定可调用对象 [param callable] 的连接。如果连接不存在，则输出错误。可用 [method is_connected] 确认连接是否存在。
+@@482
+返回对象中名为 [param name] 的元数据项的值。若该项不存在，则返回 [param default]。若 [param default] 为 [code]null[/code]，则还会产生错误。
+[b]注意：[/b] 元数据名称必须是符合 [method StringName.is_valid_unicode_identifier] 要求的有效标识符。
+[b]注意：[/b] 名称以下划线（[code]_[/code]）开头的元数据被视为仅供编辑器使用。这类元数据不会在检查器中显示，也不应编辑，但仍可通过本方法找到。
+@@483
+如果找到名为 [param name] 的元数据项，则返回 [code]true[/code]。另见 [method get_meta]、[method set_meta] 和 [method remove_meta]。
+[b]注意：[/b] 元数据名称必须是符合 [method StringName.is_valid_unicode_identifier] 要求的有效标识符。
+[b]注意：[/b] 名称以下划线（[code]_[/code]）开头的元数据被视为仅供编辑器使用。这类元数据不会在检查器中显示，也不应编辑，但仍可通过本方法找到。
+@@484
+从对象的元数据中移除指定项 [param name]。另见 [method has_meta]、[method get_meta] 和 [method set_meta]。
+[b]注意：[/b] 元数据名称必须是符合 [method StringName.is_valid_unicode_identifier] 要求的有效标识符。
+[b]注意：[/b] 名称以下划线（[code]_[/code]）开头的元数据被视为仅供编辑器使用。这类元数据不会在检查器中显示，也不应编辑，但仍可通过本方法找到。
+@@485
+添加或修改对象元数据中的 [param name]。元数据值 [param value] 可以是任意 [Variant]，但部分类型无法正确序列化。
+若 [param value] 为 [code]null[/code]，则移除该项，等效于调用 [method remove_meta]。另见 [method has_meta] 和 [method get_meta]。
+[b]注意：[/b] 元数据名称必须是符合 [method StringName.is_valid_unicode_identifier] 要求的有效标识符。
+[b]注意：[/b] 名称以下划线（[code]_[/code]）开头的元数据被视为仅供编辑器使用。这类元数据不会在检查器中显示，也不应编辑，但仍可通过本方法找到。
+@@486
+返回主视口的视图数量。
+@@487
+如果此扩展处理指定相机，则返回一个数组，其中包含该相机渲染的各个视图的偏移量。[param tracker_name] 指要查询的相机跟踪器。
+@@488
+如果此扩展处理指定相机，则返回一个数组，其中包含该相机渲染的各个视图的投影。[param tracker_name] 指要查询的相机跟踪器。
+@@489
+创建空间容器时添加额外的数据结构。
+@@490
+为 [param spatial_container] 指定的空间容器向 [code]XrSpatialContainerViewsLocateInfoEXT[/code] 添加额外的数据结构。
+只有扩展事先调用 [method OpenXRAPIExtension.register_frame_info_extension] 注册自身时，才会调用本方法。
+[b]注意：[/b] 本虚方法在渲染线程中调用。返回的数据在调用后不久就会被使用，因此必须保持有效，直到下一次运行 [method _on_pre_render]。
+@@491
+此视口用于渲染中央凹嵌入区域。
+@@492
+此视口用于渲染中央凹嵌入区域。如果支持中央凹嵌入渲染，OpenXR 将创建并正确配置此视口，并使用其输出。OpenXR 进入“begun”状态后，此视口才可用。届时可调用 [code]get_tree().get_root().get_node("OpenXRFoveatedInsetViewport")[/code] 访问它。
+@@493
+返回用于渲染中央凹嵌入区域的 [XRCamera3D] 节点。
+@@494
+返回用于跟踪中央凹嵌入区域的 [XROrigin3D] 节点。此节点由内置逻辑定位，它会复制标记为当前的 [XROrigin3D] 节点的位置和朝向。
+@@495
+获取当前生效的视图配置。
+[b]注意：[/b] 只有在 OpenXR 初始化后才会返回有效值。
+@@496
+返回 OpenXR 运行时建议的渲染目标尺寸。
+它可能与 [method XRInterface.get_render_target_size] 返回的当前渲染目标尺寸不同。
+@@497
+XR 输出采用单目配置。
+@@498
+XR 输出采用立体配置。
+@@499
+XR 输出采用带额外中央凹嵌入渲染的立体配置。
+@@500
+尚未确定 XR 输出配置。
+@@501
+未知的 XR 输出配置。
+@@502
+OpenXR 空间实体标记跟踪扩展的空间实体跟踪器。此类跟踪器通过二维码或 ArUco 码等视觉标记识别现实空间中的实体，再将其位置映射到虚拟空间。
+@@503
+此标记的 ID，仅对 ArUco 和 AprilTag 标记返回。对二维码标记请调用 [method get_marker_data]。
+@@504
+获取网格的索引数据。
+@@505
+获取用网格数据或该平面的边界尺寸创建的网格。此网格会被缓存；只要顶点和索引数据未变，多次调用就会返回同一个资源。
+@@506
+获取网格的顶点数据。
+@@507
+ArUco 标记的配置头。
+@@508
+ArUco 标记的配置头。将其传给 [method OpenXRSpatialEntityExtension.create_spatial_context] 即可创建能够检测 ArUco 标记的空间上下文。
+@@509
+用于解码 ArUco 标记的字典。
+[b]注意：[/b] 必须先设置此项，再使用此配置创建空间上下文。
+@@510
+包含 50 个 ID 的 4 × 4 像素 ArUco 标记字典。
+@@511
+包含 100 个 ID 的 4 × 4 像素 ArUco 标记字典。
+@@512
+包含 250 个 ID 的 4 × 4 像素 ArUco 标记字典。
+@@513
+包含 1000 个 ID 的 4 × 4 像素 ArUco 标记字典。
+@@514
+包含 50 个 ID 的 5 × 5 像素 ArUco 标记字典。
+@@515
+包含 100 个 ID 的 5 × 5 像素 ArUco 标记字典。
+@@516
+包含 250 个 ID 的 5 × 5 像素 ArUco 标记字典。
+@@517
+包含 1000 个 ID 的 5 × 5 像素 ArUco 标记字典。
+@@518
+包含 50 个 ID 的 6 × 6 像素 ArUco 标记字典。
+@@519
+包含 100 个 ID 的 6 × 6 像素 ArUco 标记字典。
+@@520
+包含 250 个 ID 的 6 × 6 像素 ArUco 标记字典。
+@@521
+包含 1000 个 ID 的 6 × 6 像素 ArUco 标记字典。
+@@522
+包含 50 个 ID 的 7 × 7 像素 ArUco 标记字典。
+@@523
+包含 100 个 ID 的 7 × 7 像素 ArUco 标记字典。
+@@524
+包含 250 个 ID 的 7 × 7 像素 ArUco 标记字典。
+@@525
+包含 1000 个 ID 的 7 × 7 像素 ArUco 标记字典。
+@@526
+返回索引 [param index] 处标记的 ID。仅适用于 ArUco 或 AprilTag 标记。
+@@527
+基于 ArUco 码的标记。
+@@528
+用于处理空间容器的 OpenXR 扩展。
+@@529
+用于处理空间容器的 OpenXR 扩展。启用此扩展会自动创建主空间容器，并更新 XR 应用的生命周期。
+@@530
+获取主空间容器的边界。
+@@531
+获取主空间容器的 [OpenXRSpatialContainerState]。
+@@532
+返回支持的空间容器边界模式数组，见 [enum OpenXRSpatialContainerState.BoundsMode]。
+@@533
+如果项目设置启用了空间容器，且当前运行时支持该功能，则返回 [code]true[/code]。
+@@534
+如果主空间容器处于活动状态，则返回 [code]true[/code]。
+@@535
+向运行时请求更新主空间容器的边界模式。
+若请求获准，将发出 [signal spatial_container_bounds_changed] 信号，并提供更新后的边界模式。
+否则将发出 [signal spatial_container_bounds_mode_request_denied] 信号。
+@@536
+向运行时请求更新空间容器的可见性。
+若请求获准，将发出 [signal spatial_container_visible_changed] 信号，并提供更新后的可见性。
+否则将发出 [signal spatial_container_visible_request_denied] 信号。
+@@537
+[param spatial_container_rid] 指定的空间容器的边界更新时发出。
+@@538
+运行时拒绝更新 [param spatial_container_rid] 指定的空间容器的边界模式时发出。
+@@539
+[param spatial_container_rid] 指定的空间容器关闭时发出。
+@@540
+[param spatial_container_rid] 指定的空间容器的可交互状态更新时发出。
+@@541
+[param spatial_container_rid] 指定的空间容器的可见性更新时发出。
+@@542
+运行时拒绝更改 [param spatial_container_rid] 指定的空间容器的可见性时发出。
+@@543
+定义空间容器“自行渲染”的 OpenXR 扩展。
+@@544
+定义空间容器“自行渲染”的 OpenXR 扩展。自行渲染的空间容器的所有像素均由应用生成，再借助标准 OpenXR 交换链及合成层提交给运行时。
+@@545
+如果项目设置启用了空间容器自行渲染，且当前运行时支持该功能，则返回 [code]true[/code]。
+@@546
+表示 OpenXR 空间容器状态的对象。
+@@547
+[OpenXRSpatialContainerState] 对象保存空间容器的当前状态，包括是否可见、是否可交互及边界模式。
+@@548
+返回空间容器当前的边界模式。
+@@549
+返回空间容器当前是否可交互。
+@@550
+返回空间容器当前的可见状态。
+@@551
+空间容器处于有界模式。
+@@552
+空间容器处于沉浸模式。
+@@553
+创建一个新的空间上下文，用于处理符合给定能力配置的实体。[param capability_configurations] 是由 [OpenXRSpatialCapabilityConfigurationBaseHeader] 组成的数组，包含所需的能力配置数据。
+可选参数 [param next] 可以包含用于创建空间上下文的额外信息。
+[b]注意：[/b] 这是异步方法，返回 [OpenXRFutureResult] 对象以供跟踪状态。丢弃该对象不会取消创建过程。
+成功时，如果指定了 [param user_callback]，则会调用它。此函数的结果数据为空间上下文的 [RID]，回调参数为 OpenXR 结果码（整数）。
+失败时，如果指定了 [param failed_callback]，则会调用它。回调参数为 OpenXR 结果码（整数）以及一个布尔值，用来区分是请求结果失败还是执行失败。
+@@554
+基于 ArUco 标记的跟踪能力。
+@@555
+创建用于跟踪的空间上下文时，提供了不受支持的能力。
+@@556
+缺少跟踪逻辑所需的权限。
+@@557
+跟踪逻辑初始化失败，详情见日志。
+@@558
+当前未在跟踪。
+@@559
+正在初始化跟踪。
+@@560
+跟踪已启用并正在运行。
+@@561
+返回内置跟踪系统的状态。
+@@562
+当前设备支持 ArUco 标记跟踪时，返回 [code]true[/code]。
+@@563
+针对指定的标记类型启动内置标记跟踪逻辑。如果内置跟踪已启用，则启动失败。
+@@564
+停止内置标记跟踪逻辑。
+@@565
+二维码。
+@@566
+微型二维码。
+@@567
+ArUco 标记。
+@@568
+AprilTag 标记。
+@@569
+启动内置平面跟踪逻辑。如果内置跟踪已启用，则启动失败。
+@@570
+停止内置平面跟踪逻辑。
+@@571
+返回此结构所使用的结构指针（可指向任何包含 [code]XrStructureType[/code] 的 OpenXR 结构）。只要实例仍存在，该指针就有效。
+@@572
+创建一个独立运行的 Godot 实例。[param arguments] 按给定顺序使用，以空格分隔。
+如果进程创建成功，本方法返回新进程的 ID，可据此监控进程，也可以通过 [method kill] 终止进程。如果无法创建进程，则返回 [code]-1[/code]。
+如果要运行其他进程，请参阅 [method create_process]。
+[b]注意：[/b] 此方法在 Android、Linux、macOS 和 Windows 上实现。
+@@573
+以 [String] 的形式返回宿主操作系统的区域设置，格式为 [code]language_Script_COUNTRY_VARIANT@extra[/code]。[code]language[/code] 之后的每一部分都是可选的。
+- [code]language[/code]：2 或 3 个字母的小写[url=https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes]语言代码[/url]。
+- [code skip-lint]Script[/code]：4 个字母、首字母大写的[url=https://en.wikipedia.org/wiki/ISO_15924]文字代码[/url]。
+- [code]COUNTRY[/code]：2 或 3 个字母的大写[url=https://en.wikipedia.org/wiki/ISO_3166-1]国家代码[/url]。
+- [code]VARIANT[/code]：语言变体、地区和排序顺序。变体可以包含任意数量的以下划线分隔的关键字。
+- [code]extra[/code]：用分号分隔的附加关键字列表，可能包括货币、历法、排序顺序和数字系统等信息。
+如果只需要操作系统的语言代码，而非完整的区域设置，可以使用 [method get_locale_language]。
+@@574
+按偏好顺序返回用户首选的区域设置数组。每个区域设置均为 [String]，格式为 [code]language_Script_COUNTRY_VARIANT@extra[/code]。[code]language[/code] 之后的每一部分都是可选的。
+- [code]language[/code]：2 或 3 个字母的小写[url=https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes]语言代码[/url]。
+- [code skip-lint]Script[/code]：4 个字母、首字母大写的[url=https://en.wikipedia.org/wiki/ISO_15924]文字代码[/url]。
+- [code]COUNTRY[/code]：2 或 3 个字母的大写[url=https://en.wikipedia.org/wiki/ISO_3166-1]国家代码[/url]。
+- [code]VARIANT[/code]：语言变体、地区和排序顺序。变体可以包含任意数量的以下划线分隔的关键字。
+- [code]extra[/code]：用分号分隔的附加关键字列表，可能包括货币、历法、排序顺序和数字系统等信息。
+[b]注意：[/b] 此方法在 macOS、iOS 和 Windows 上实现。
+@@575
+返回宿主计算机的 CPU 型号全称（例如 [code]"Intel(R) Core(TM) i7-6700K CPU @ 4.00GHz"[/code]）。
+[b]注意：[/b] 此方法仅在 Windows、macOS、Linux、Android（API 级别 31 及以上）和 iOS 上实现。在 Web 平台上，[method get_processor_name] 返回空字符串。
+@@576
+专用于保存字节（[code]0[/code] 到 [code]255[/code] 之间的整数）的数组。数据紧凑存放，因此在数组较大时更节省内存。
+[PackedByteArray] 还提供了将各种类型编码为字节及从字节解码的方法。具体编码方式是实现细节，不应在与外部应用交互时依赖。
+[b]注意：[/b] 紧缩数组始终按引用传递。要获得可独立修改的数组副本，请使用 [method duplicate]。内置属性和方法[i]不[/i]遵循此规则：它们返回的是副本，修改该副本[i]不会[/i]影响原值。要更新这种类型的内置属性，请修改返回的数组，再将其重新赋给该属性。
+[b]注意：[/b] 在布尔上下文中，空的紧缩数组求值为 [code]false[/code]，非空紧缩数组始终求值为 [code]true[/code]。
+@@577
+从通用 [Array] 构造新的 [PackedByteArray]。
+布尔值 [code]false[/code] 和 [code]true[/code] 分别转换为 [code]0[/code] 和 [code]1[/code]。
+通用数组中超出字节取值范围的整数会溢出回绕。
+通用数组中的浮点数会截去小数部分以转换为整数。结果超出字节取值范围时会溢出回绕。
+通用数组中的字符串通过 [method String.to_int] 转换为整数。若无法从字符串解析出整数，则使用 [code]0[/code]。结果超出字节取值范围时会溢出回绕。
+通用数组中其余无法转换为整数的值均置为 [code]0[/code]。
+[codeblock]
+print(PackedByteArray([true, false])) # Prints [1, 0]
+print(PackedByteArray([-1, 0, 255, 256, 300])) # Prints [255, 0, 255, 0, 44]
+print(PackedByteArray([-1.0, 0.0, 1.0, 1.9, 2.0, 500.0])) # Prints [255, 0, 1, 1, 2, 244]
+print(PackedByteArray(["", "10", "123.456", "-1 but valid", "invalid"])) # Prints [0, 10, 123, 255, 0]
+print(PackedByteArray([Object.new(), Callable(), Signal()])) # Prints [0, 0, 0]
+[/codeblock]
+@@578
+返回一个新的 [PackedByteArray]，其中包含解压后的数据。使用 [enum FileAccess.CompressionMode] 中的常量设置压缩模式。[b]本方法只接受 Brotli、Gzip 和 Deflate 压缩模式。[/b]
+此方法可能比 [method decompress] 慢，因为解压期间可能要多次重新分配输出缓冲区，而 [method decompress] 从一开始就知道输出缓冲区的大小。
+GZIP 的最大压缩比为 1032:1，因此很小的压缩数据也可能解出非常大的结果。为防止这种情况，可以通过 [param max_output_size] 指定本函数允许分配的最大字节数。传入 -1 表示不限输出大小。传入正数时，如果解压后的数据超过指定字节数，则返回错误。
+[b]注意：[/b] 不保证能够解压并非由 Godot 压缩的数据，例如缺少校验和或标头的 Deflate 压缩数据。
+@@579
+在字节偏移 [param byte_offset] 处编码一个 [Variant]。必须按编码后的 Variant 大小分配足够空间。若 [param allow_objects] 为 [code]false[/code]，则不允许编码派生自 [Object] 的值本身，只会序列化其 ID。返回编码结果的字节长度。
+@@580
+按索引移除数组中的元素。如果 [param index] 越界或为负数，本方法将失败。
+@@581
+PacketPeer 是面向数据包的协议（如 UDP）的抽象和基类。它提供以原始数据或变量形式收发数据包的 API，不必手动将数据编码为底层字节，也不必考虑网络字节序。
+[b]注意：[/b] 导出到 Android 时，请在导出项目或使用远程部署前，在 Android 导出预设中启用 [code]INTERNET[/code] 权限。否则，Android 会阻止任何网络通信。
+@@582
+此类表示 DTLS 对等连接，可用于连接 DTLS 服务器，也可由 [method DTLSServer.take_connection] 返回。
+[b]注意：[/b] 导出到 Android 时，请在导出项目或使用远程部署前，在 Android 导出预设中启用 [code]INTERNET[/code] 权限。否则，Android 会阻止任何网络通信。
+[b]警告：[/b] 目前不支持 TLS 证书吊销检查和证书固定。只要其他条件有效，已吊销的证书也会被接受。如果对此有顾虑，可以考虑使用自动管理的短期证书。
+@@583
+PacketStreamPeer 封装了通过流收发数据包的操作，可以让面向数据包的代码使用 StreamPeer。PacketPeerStream 在 StreamPeer 上实现了自定义协议，因此不要直接读写被封装的 StreamPeer。
+[b]注意：[/b] 导出到 Android 时，请在导出项目或使用远程部署前，在 Android 导出预设中启用 [code]INTERNET[/code] 权限。否则，Android 会阻止任何网络通信。
+@@584
+UDP 数据包对等体。可以收发原始 UDP 数据包以及 [Variant]。
+[b]示例：[/b] 发送数据包：
+[codeblock]
+var peer = PacketPeerUDP.new()
+
+# Optionally, you can select the local port used to send the packet.
+peer.bind(4444)
+
+peer.set_dest_address("1.1.1.1", 4433)
+peer.put_packet("hello".to_utf8_buffer())
+[/codeblock]
+[b]示例：[/b] 监听数据包：
+[codeblock]
+var peer
+
+func _ready():
+	peer = PacketPeerUDP.new()
+	peer.bind(4433)
+
+
+func _process(_delta):
+	if peer.get_available_packet_count() > 0:
+		var array_bytes = peer.get_packet()
+		var packet_string = array_bytes.get_string_from_ascii()
+		print("Received message: ", packet_string)
+[/codeblock]
+[b]注意：[/b] 导出到 Android 时，请在导出项目或使用远程部署前，在 Android 导出预设中启用 [code]INTERNET[/code] 权限。否则，Android 会阻止任何网络通信。
+@@585
+[ParallaxLayer] 重复绘制的间距，以像素为单位。可用于制作无限滚动背景。某一轴设为 [code]0[/code] 时，[ParallaxLayer] 在该方向上只绘制一次。
+[b]注意：[/b] 如果重复绘制需要与子节点显示的 [Texture2D] 精确对齐像素，设置间距时应考虑纹理的缩放。例如，子 [Sprite2D] 以 [code]0.5[/code] 的比例显示 600×600 纹理，并且需要让它在水平方向连续重复时，应将镜像值设为 [code]Vector2(300, 0)[/code]。
+[b]注意：[/b] 如果视口在重复轴上的长度大于重复尺寸的两倍，则无法无限重复，因为视差层在同一时刻只绘制两个副本。可见范围根据父 [ParallaxBackground] 的位置计算，而不是视差层自身的位置。如果使用镜像设置，请[b]勿[/b]改变 [ParallaxLayer] 相对于父节点的位置。需要调整背景位置时，请设置父 [ParallaxBackground] 的 [member CanvasLayer.offset] 属性。
+[b]注意：[/b] 尽管此属性名为镜像，但图层只会重复，不会翻转。
+@@586
+若为 [code]true[/code]，则保留手动发射时指定的颜色。适用于调用 [method GPUParticles3D.emit_particle] 或使用子发射器的场合。
+@@587
+配合 [method set_particle_flag] 设置 [member particle_flag_damping_as_friction]。
+@@588
+配合 [method set_particle_flag] 设置 [member particle_flag_inherit_emitter_scale]。
+@@589
+配合 [method set_particle_flag] 设置 [member particle_flag_preserve_color]。
+@@590
+纹理流式加载使用的内存量（字节）。表示流式纹理当前已加载的各级 mipmap 占用的显存。
+@@591
+保存形状运动投射查询的结果。
+@@592
+此类存有 [method PhysicsDirectSpaceState2D.cast_motion_into] 计算出的安全和不安全运动比例。
+[b]注意：[/b] 为获得最佳性能，建议提前创建并保存此对象，在之后的每次查询中重复使用。
+@@593
+不发生碰撞时可完成的最大运动比例。
+@@594
+发生碰撞所需移动的最小距离比例。
+@@595
+此类存有 [method PhysicsDirectSpaceState3D.cast_motion_into] 计算出的安全和不安全运动比例。
+[b]注意：[/b] 为获得最佳性能，建议提前创建并保存此对象，在之后的每次查询中重复使用。
+@@596
+保存形状碰撞查询的碰撞点。
+@@597
+此类存有 [method PhysicsDirectSpaceState2D.collide_shape_into] 计算出的接触点。
+每次碰撞用一对点表示，一个在查询形状上，另一个在与其碰撞的形状上。
+[b]注意：[/b] 为获得最佳性能，建议提前创建并保存此对象，在之后的每次查询中重复使用。
+@@598
+返回查询检测到的点对数量。
+@@599
+返回指定索引处的碰撞在与查询形状发生碰撞的形状上的碰撞点。
+@@600
+返回指定索引处的碰撞在查询形状上的碰撞点。
+@@601
+此对象能保存的最大碰撞数。
+@@602
+此类存有 [method PhysicsDirectSpaceState3D.collide_shape_into] 计算出的接触点。
+每次碰撞用一对点表示，一个在查询形状上，另一个在与其碰撞的形状上。
+[b]注意：[/b] 为获得最佳性能，建议提前创建并保存此对象，在之后的每次查询中重复使用。
+@@603
+检查 [Shape2D] 在不发生碰撞的情况下可以移动多远。查询的所有参数（包括形状和运动）均通过 [PhysicsShapeQueryParameters2D] 对象提供。
+查询成功时，本方法返回 [code]true[/code]，并将运动结果写入 [param result] 传入的 [PhysicsCastMotionResult2D] 对象。如果没有发生碰撞，则返回 [code]false[/code]。
+[b]注意：[/b] 已经与查询形状发生碰撞（例如已将其包在内部）的 [Shape2D] 会被忽略。可通过 [method collide_shape_into] 确定已与之碰撞的 [Shape2D]。
+@@604
+检查通过 [PhysicsShapeQueryParameters2D] 对象给出的形状与空间内物体的相交情况。
+如果发现相交，本方法返回 [code]true[/code]，并将碰撞点写入 [param result] 传入的 [PhysicsCollideShapeResult2D] 对象。没有发现相交时返回 [code]false[/code]。
+可以用 [member PhysicsCollideShapeResult2D.max_collisions] 限制返回结果的数量，以减少处理时间。
+@@605
+检查通过 [PhysicsShapeQueryParameters2D] 对象给出的形状与空间内物体的相交情况。
+如果该形状与一个或多个形状碰撞，本方法返回 [code]true[/code]，并将最近的碰撞信息写入 [param result] 传入的 [PhysicsGetRestInfoResult2D] 对象。如果没有发生碰撞，则返回 [code]false[/code]。
+@@606
+检查一个点是否位于任意实心形状内部。位置及其他参数通过 [PhysicsPointQueryParameters2D] 定义。
+如果有一个或多个形状与该点重叠，本方法返回 [code]true[/code]，并将相交数据写入 [param result] 传入的 [PhysicsIntersectPointResult2D] 对象。没有发现相交时返回 [code]false[/code]。
+可以用 [member PhysicsIntersectPointResult2D.max_intersections] 限制相交结果数量，以减少处理时间。
+[b]注意：[/b] [ConcavePolygonShape2D] 和使用 [code]Segments[/code] 构建模式的 [CollisionPolygon2D] 不是实心形状，因此检测不到。
+@@607
+查询指定空间中射线与物体的相交情况。射线的位置及其他参数通过 [PhysicsRayQueryParameters2D] 定义。
+如果射线命中某个形状，本方法返回 [code]true[/code]，并将相交信息写入 [param result] 传入的 [PhysicsIntersectRayResult2D] 对象。未命中时返回 [code]false[/code]。
+@@608
+检查通过 [PhysicsShapeQueryParameters2D] 对象给出的形状与空间内物体的相交情况。
+如果找到一个或多个相交的形状，本方法返回 [code]true[/code]，并将相交数据写入 [param result] 传入的 [PhysicsIntersectShapeResult2D] 对象。没有发现相交的形状时返回 [code]false[/code]。
+可以用 [member PhysicsIntersectShapeResult2D.max_intersections] 限制相交结果数量，以减少处理时间。
+@@609
+检查 [Shape3D] 在不发生碰撞的情况下可以移动多远。查询的所有参数（包括形状和运动）均通过 [PhysicsShapeQueryParameters3D] 对象提供。
+查询成功时，本方法返回 [code]true[/code]，并将运动结果写入 [param result] 传入的 [PhysicsCastMotionResult3D] 对象。如果没有发生碰撞，则返回 [code]false[/code]。
+[b]注意：[/b] 已经与查询形状发生碰撞（例如已将其包在内部）的 [Shape3D] 会被忽略。可通过 [method collide_shape_into] 确定已与之碰撞的 [Shape3D]。
+@@610
+检查通过 [PhysicsShapeQueryParameters3D] 对象给出的形状与空间内物体的相交情况。
+如果发现相交，本方法返回 [code]true[/code]，并将碰撞点写入 [param result] 传入的 [PhysicsCollideShapeResult3D] 对象。没有发现相交时返回 [code]false[/code]。
+可以用 [member PhysicsCollideShapeResult3D.max_collisions] 限制返回结果的数量，以减少处理时间。
+[b]注意：[/b] 本方法不考虑该对象的 [code]motion[/code] 属性。
+@@611
+检查通过 [PhysicsShapeQueryParameters3D] 对象给出的形状与空间内物体的相交情况。
+如果该形状与一个或多个形状碰撞，本方法返回 [code]true[/code]，并将最近的碰撞信息写入 [param result] 传入的 [PhysicsGetRestInfoResult3D] 对象。如果没有发生碰撞，则返回 [code]false[/code]。
+[b]注意：[/b] 本方法不考虑该对象的 [code]motion[/code] 属性。
+@@612
+检查一个点是否位于任意实心形状内部。位置及其他参数通过 [PhysicsPointQueryParameters3D] 定义。
+如果有一个或多个形状与该点重叠，本方法返回 [code]true[/code]，并将相交数据写入 [param result] 传入的 [PhysicsIntersectPointResult3D] 对象。没有发现相交时返回 [code]false[/code]。
+可以用 [member PhysicsIntersectPointResult3D.max_intersections] 限制相交结果数量，以减少处理时间。
+@@613
+查询指定空间中射线与物体的相交情况。射线的位置及其他参数通过 [PhysicsRayQueryParameters3D] 定义。
+如果射线命中某个形状，本方法返回 [code]true[/code]，并将相交信息写入 [param result] 传入的 [PhysicsIntersectRayResult3D] 对象。未命中时返回 [code]false[/code]。
+@@614
+检查通过 [PhysicsShapeQueryParameters3D] 对象给出的形状与空间内物体的相交情况。
+如果找到一个或多个相交的形状，本方法返回 [code]true[/code]，并将相交数据写入 [param result] 传入的 [PhysicsIntersectShapeResult3D] 对象。没有发现相交的形状时返回 [code]false[/code]。
+可以用 [member PhysicsIntersectShapeResult3D.max_intersections] 限制相交结果数量，以减少处理时间。
+[b]注意：[/b] 本方法不考虑该对象的 [code]motion[/code] 属性。
+@@615
+保存形状查询中最近的碰撞信息。
+@@616
+此类存有 [method PhysicsDirectSpaceState2D.get_rest_info_into] 计算出的碰撞数据。
+如果形状与多个对象碰撞，只保存最近的一次碰撞。
+[b]注意：[/b] 为获得最佳性能，建议提前创建并保存此对象，在之后的每次查询中重复使用。
+@@617
+发生碰撞的对象的 ID。
+@@618
+相交对象的 [RID]。
+@@619
+发生碰撞的形状的索引。
+@@620
+发生碰撞的对象的速度 [Vector2]。如果对象是 [Area2D]，则结果为 [code](0, 0)[/code]。
+@@621
+交点处查询形状的碰撞法线，方向背离相交的对象。
+@@622
+相交点。
+@@623
+此类包含由 [method PhysicsDirectSpaceState3D.get_rest_info_into] 计算出的碰撞数据。
+若形状与多个对象发生碰撞，则仅保存最近的一次碰撞。
+[b]注意：[/b] 为获得最佳性能，建议提前创建并保存此对象，供后续每次查询重复使用。
+@@624
+发生碰撞的对象的速度 [Vector3]。若对象为 [Area3D]，则结果为 [code](0, 0, 0)[/code]。
+@@625
+保存点相交查询的结果。
+@@626
+此类包含由 [method PhysicsDirectSpaceState2D.intersect_point_into] 得出的相交信息。
+可保存的重叠形状数量上限由用户指定。
+[b]注意：[/b] 为获得最佳性能，建议提前创建并保存此对象，供后续每次查询重复使用。
+@@627
+发生碰撞的对象。
+@@628
+返回与查询点相交的形状数量。
+@@629
+此结果对象最多可以保存的相交结果数量。
+@@630
+此类包含由 [method PhysicsDirectSpaceState3D.intersect_point_into] 得出的相交信息。
+可保存的重叠形状数量上限由用户指定。
+[b]注意：[/b] 为获得最佳性能，建议提前创建并保存此对象，供后续每次查询重复使用。
+@@631
+保存射线相交查询的结果。
+@@632
+此对象包含由 [method PhysicsDirectSpaceState2D.intersect_ray_into] 得出的相交信息。
+调用 [method PhysicsDirectSpaceState2D.intersect_ray_into] 后，若射线与形状相交，则会将命中信息填入此对象的各个字段。若没有发生相交，则各字段保留之前的值。
+[b]注意：[/b] 为获得最佳性能，建议提前创建并保存此对象，供后续每次查询重复使用。
+@@633
+对象在交点处的表面法线。若射线从形状内部出发，且 [member PhysicsRayQueryParameters2D.hit_from_inside] 为 [code]true[/code]，则为 [code]Vector2(0, 0)[/code]。
+@@634
+此对象包含由 [method PhysicsDirectSpaceState3D.intersect_ray_into] 得出的相交信息。
+调用 [method PhysicsDirectSpaceState3D.intersect_ray_into] 后，若射线与形状相交，则会将命中信息填入此对象的各个字段。若没有发生相交，则各字段保留之前的值。
+[b]注意：[/b] 为获得最佳性能，建议提前创建并保存此对象，供后续每次查询重复使用。
+@@635
+交点所在面的索引。
+[b]注意：[/b] 仅当相交的形状为 [ConcavePolygonShape3D] 时才会返回有效的索引，否则返回 [code]-1[/code]。
+@@636
+对象在交点处的表面法线。若射线从形状内部出发，且 [member PhysicsRayQueryParameters3D.hit_from_inside] 为 [code]true[/code]，则为 [code]Vector3(0, 0, 0)[/code]。
+@@637
+保存形状相交查询的结果。
+@@638
+此类包含由 [method PhysicsDirectSpaceState2D.intersect_shape_into] 得出的相交信息。
+可保存多条相交结果，数量上限由用户指定。
+[b]注意：[/b] 为获得最佳性能，建议提前创建并保存此对象，供后续每次查询重复使用。
+@@639
+返回与查询形状相交的形状数量。
+@@640
+此类包含由 [method PhysicsDirectSpaceState3D.intersect_shape_into] 得出的相交信息。
+可保存多条相交结果，数量上限由用户指定。
+[b]注意：[/b] 为获得最佳性能，建议提前创建并保存此对象，供后续每次查询重复使用。
+@@641
+可通过更改此对象的点位置等属性来配置 [method PhysicsDirectSpaceState2D.intersect_point] 的查询参数。
+[b]注意：[/b] 为获得最佳性能，建议提前创建并保存此对象，供后续每次查询重复使用。
+@@642
+可通过更改此对象的点位置等属性来配置 [method PhysicsDirectSpaceState3D.intersect_point] 的查询参数。
+[b]注意：[/b] 为获得最佳性能，建议提前创建并保存此对象，供后续每次查询重复使用。
+@@643
+可通过更改此对象的射线位置等属性来配置 [method PhysicsDirectSpaceState2D.intersect_ray] 的查询参数。
+[b]注意：[/b] 为获得最佳性能，建议提前创建并保存此对象，供后续每次查询重复使用。
+@@644
+可通过更改此对象的射线位置等属性来配置 [method PhysicsDirectSpaceState3D.intersect_ray] 的查询参数。
+[b]注意：[/b] 为获得最佳性能，建议提前创建并保存此对象，供后续每次查询重复使用。
+@@645
+用于设置或读取单位距离的常量。在这一距离处，由 [constant AREA_PARAM_GRAVITY] 控制的值就是实际的重力强度。例如，一个半径为 100 像素、地表重力为 4.0 px/s² 的行星，可将重力设为 4.0、单位距离设为 100.0。重力按平方反比定律衰减，因此距离中心 200 像素处的重力为 1.0 px/s²（两倍距离、四分之一重力），50 像素处则为 16.0 px/s²（一半距离、四倍重力），依此类推。
+上述规律仅在单位距离为正数时成立。如果单位距离设为 0.0，重力就不随距离变化。此参数的默认值为 [code]0.0[/code]。
+@@646
+将刚体关联到 [Object] 的某个派生类实例，使其能够存在于节点树中。
+@@647
+返回通用六自由度关节的目标角朝向。结果是一个刚体空间中的四元数，用于描述刚体 B 相对于刚体 A 的预期朝向。
+[b]注意：[/b] 仅适用于 Jolt 后端。其他 3D 物理后端返回单位四元数。
+@@648
+设置通用六自由度关节的目标角朝向。该值为刚体空间中的四元数，用于描述刚体 B 相对于刚体 A 的预期朝向。
+[b]注意：[/b] 仅适用于 Jolt 后端。其他 3D 物理后端可能会忽略此值。
+@@649
+请改用 [constant G6DOF_JOINT_LINEAR_DRIVE_FORCE_LIMIT]，该常量同时适用于弹簧和马达模式。
+@@650
+请改用 [constant G6DOF_JOINT_ANGULAR_DRIVE_TORQUE_LIMIT]，该常量同时适用于弹簧和马达模式。
+@@651
+关节沿此线性轴能施加的最大力。
+弹簧驱动和线性马达均使用此值。设置此值后，它会取代 [constant G6DOF_JOINT_LINEAR_MOTOR_FORCE_LIMIT]。
+[b]注意：[/b] 仅适用于 Jolt 后端。其他 3D 物理后端可能会忽略此值。
+@@652
+关节绕此旋转轴能施加的最大扭矩。
+弹簧驱动和角马达均使用此值。设置此值后，它会取代 [constant G6DOF_JOINT_ANGULAR_MOTOR_FORCE_LIMIT]。
+[b]注意：[/b] 仅适用于 Jolt 后端。其他 3D 物理后端可能会忽略此值。
+@@653
+若已设置，则沿这些旋转轴启用角马达。
+@@654
+请改用 [constant G6DOF_JOINT_FLAG_ENABLE_ANGULAR_MOTOR]。
+@@655
+用于设置或读取单位距离的常量。在这一距离处，由 [constant AREA_PARAM_GRAVITY] 控制的值就是实际的重力强度。例如，一个半径为 100 米、地表重力为 4.0 m/s² 的行星，可将重力设为 4.0、单位距离设为 100.0。重力按平方反比定律衰减，因此距离中心 200 米处的重力为 1.0 m/s²（两倍距离、四分之一重力），50 米处则为 16.0 m/s²（一半距离、四倍重力），依此类推。
+上述规律仅在单位距离为正数时成立。如果设为 0.0，重力就不随距离变化。
+@@656
+可通过更改此对象的形状等属性来配置 [PhysicsDirectSpaceState2D] 的方法所用的查询参数。
+[b]注意：[/b] 为获得最佳性能，建议提前创建并保存此对象，供后续每次查询重复使用。
+@@657
+可通过更改此对象的形状等属性来配置 [PhysicsDirectSpaceState3D] 的方法所用的查询参数。
+[b]注意：[/b] 为获得最佳性能，建议提前创建并保存此对象，供后续每次查询重复使用。
+@@658
+可通过更改此对象的运动量等属性来配置 [method PhysicsServer2D.body_test_motion] 的参数。
+[b]注意：[/b] 为获得最佳性能，建议提前创建并保存此对象，供后续每次查询重复使用。
+@@659
+可通过更改此对象的运动量等属性来配置 [method PhysicsServer3D.body_test_motion] 的参数。
+[b]注意：[/b] 为获得最佳性能，建议提前创建并保存此对象，供后续每次查询重复使用。
+@@660
+描述 [method PhysicsServer2D.body_test_motion] 返回的运动和碰撞结果。
+[b]注意：[/b] 为获得最佳性能，建议提前创建并保存此对象，供后续每次查询重复使用。
+@@661
+描述 [method PhysicsServer3D.body_test_motion] 返回的运动和碰撞结果。
+[b]注意：[/b] 为获得最佳性能，建议提前创建并保存此对象，供后续每次查询重复使用。
+@@662
+如果给定 [param index] 处的项目处于不确定状态，则返回 [code]true[/code]。此状态仅适用于可勾选的项目，外观是一条横线，而非对勾或单选按钮。
+有关如何将项目设为不确定状态，详见 [method set_item_indeterminate]。
+[b]注意：[/b] 处于不确定状态的项目只会显示一条横线，没有内置行为，且必须手动设置为该状态。
+@@663
+设置给定 [param index] 处的项目是否处于不确定状态。此状态仅适用于可勾选的项目，外观是一条横线，而非对勾或单选按钮。
+[b]注意：[/b] 处于不确定状态的项目只会显示一条横线，没有内置行为，且必须手动设置为该状态。
+@@664
+如果为 [code]true[/code]，则 [code]index[/code] 处的项目处于不确定状态。
+[b]注意：[/b] [code]index[/code] 的取值范围为 [code]0 .. item_count - 1[/code]。
+@@665
+处于不确定状态的复选框项目所用的 [Texture2D] 图标。
+@@666
+处于不确定状态且已禁用的复选框项目所用的 [Texture2D] 图标。
+@@667
+尝试激活已禁用的项目时播放。
+@@668
+激活项目时播放。
+@@669
+如果已设置 [member add_uv2]，则此值指定沿网格接缝添加的像素留边。留边越小，光照贴图纹理的利用率越高（纹素密度也越高），但边缘可能出现明显的光照贴图渗色。
+如果生成网格时无法确定光照贴图纹理的尺寸，则计算 UV2 时假定纹理尺寸为 1024×1024。
+@@670
+保存可从任何位置访问的变量。可使用 [method get_setting]、[method set_setting] 或 [method has_setting] 访问这些变量。[code]project.godot[/code] 中保存的变量也会加载到 [ProjectSettings]，因此可用此对象读取自定义游戏配置选项。
+引用项目设置的属性时，请使用包括类别在内的完整设置路径。例如，项目名称的路径为 [code]"application/config/name"[/code]。可在“项目设置”对话框查看类别和属性名称。
+[b]特性标签：[/b] 可使用 [url=$DOCS_URL/tutorials/export/feature_tags.html]特性标签[/url]为特定平台和配置（调试版、发布版等）覆盖项目设置。
+[b]覆盖设置：[/b] 在项目根目录下创建名为 [code]override.cfg[/code] 的文件，即可覆盖任意项目设置。该文件与 [code]project.godot[/code] 使用相同的格式，也可以通过 [ConfigFile] 写入。对于导出的项目，将此文件放在项目可执行文件所在的目录即可。覆盖设置时，仍会考虑原有项目设置的 [url=$DOCS_URL/tutorials/export/feature_tags.html]特性标签[/url]。因此，如果希望在所有平台和配置中覆盖原有项目设置，请[i]同时[/i]覆盖所需特性标签对应的设置。注意，此文件只会在运行期间读取，例如运行导出的项目或在编辑器中运行项目时。因此，不能用它启用或禁用仅在编辑器中使用的插件。
+@@671
+播放 GUI 主题音效所用的音频总线名称（区分大小写）。通过 [Control] 主题项目播放的所有音效均经过 [member audio/buses/gui_theme_bus] 指定的总线。可为 UI 音效指定专用总线，以便单独调整其音量，而不影响项目中的其他声音。
+如果指定的音频总线不存在，则改用 [code]Master[/code] 总线播放。
+@@672
+指定使用的音频驱动。此设置取决于平台，因为各平台支持的音频驱动不同。留空时使用默认音频驱动。
+[code]Dummy[/code] 音频驱动会禁用所有音频播放和录制，从而降低 CPU 占用，适合非游戏应用使用。使用该驱动时，操作系统的音量混合器也不会将引擎列为正在播放音频的应用。
+要查询运行时使用的值（可能已被命令行参数或无头模式覆盖），请使用 [method AudioServer.get_driver_name]。
+[b]注意：[/b] 可以使用 [code]--audio-driver[/code] [url=$DOCS_URL/tutorials/editor/command_line_tutorial.html]命令行参数[/url]在运行时覆盖当前驱动。
+@@673
+如果为 [code]true[/code]，则允许麦克风输入。导出至 Android 或 iOS 时，需要设置相应权限。
+[b]注意：[/b] 如果操作系统因用户的隐私设置而阻止访问音频输入设备，采集到的音频将是静音。在 Windows 上，请在系统的隐私设置中确认应用可访问麦克风。
+@@674
+所有 [AudioStreamPlayer2D] 节点的声像调节基础强度。还可以通过各节点的 [member AudioStreamPlayer2D.panning_strength] 进一步缩放该强度。值为 [code]0.0[/code] 时，完全禁用立体声声像调节，只保留音量衰减。值为 [code]1.0[/code] 时，若声源恰好位于听者的正左方或正右方，另一侧声道将完全静音。
+默认值 [code]0.5[/code] 针对耳机调校：远离声源一侧的声道音量不会低于靠近声源一侧的 50%。使用扬声器时，由于双耳都能听到每个扬声器的声音，可以尝试调高此值来获得同样的效果。
+@@675
+设为 [b]Warn[/b] 或 [b]Error[/b] 时，如果 [code]@onready[/code] 初始化表达式对 [code]$GetNodeLiteral[/code] 进行了类型转换，则分别发出警告或报错，因为该表达式可能意外赋值为 [code]null[/code]。
+@@676
+避障代理半径的颜色。仅在“调试”菜单中启用“可见避障”时可见。
+@@677
+如果启用，则在“调试”菜单中启用“可见避障”时显示避障代理的半径。
+@@678
+如果为 [code]true[/code]，则用户可以按下 [member input/ui_toggle_fullscreen] 中定义的快捷键切换全屏模式（默认为 [kbd]Alt + Enter[/kbd]）。
+@@679
+包含 [code].sln[/code] 文件的目录。默认情况下，[code].sln[/code] 文件位于项目根目录，与 [code]project.godot[/code] 和 [code].csproj[/code] 文件并列。
+可更改此值来配置含有多个 [code].csproj[/code] 文件的多项目工作区。请注意，Godot 项目是工作区中的 C# 项目之一，其根目录下应同时存放 [code]project.godot[/code] 和 [code].csproj[/code] 文件。
+@@680
+根据场景根节点生成场景文件名时，指定此项目采用的大小写命名风格。此设置主要用于编辑器。可用选项与 [enum ScriptLanguage.ScriptNameCasing] 相同。
+@@681
+根据选定节点生成脚本文件名时，指定此项目采用的大小写命名风格。此设置主要用于编辑器。可用值见 [enum ScriptLanguage.ScriptNameCasing]。
+@@682
+未指定焦点邻居时，决定如何推断上、左、右或下方向上应获得焦点的 [Control]。
+- [b]Legacy[/b] 是 Godot 4.8 之前使用的旧焦点策略。不建议新项目使用，因为新的默认策略（Balloon）结果更符合直觉。
+- [b]Balloon[/b] 在输入方向上寻找距离最近且最对齐的 [Control] 节点，类似逐渐膨胀的气球：找到第一个节点就停止。
+@@683
+如果设为 [code]true[/code]，多通道有符号距离场（MSDF）字形将使用 Godot 4.8 之前的除数来缩放。该除数有误，会导致 MSDF 文字的渲染尺寸比预期大约 6.67%。
+此设置用于兼容依赖错误缩放的现有项目，避免修正后布局发生偏移。新项目应保持此设置禁用。
+@@684
+在 [GraphEdit] 中删除 [GraphNode] 的 macOS 专用快捷键覆盖项。
+@@685
+用于切换主窗口全屏模式的默认 [InputEventAction]。仅当 [member display/window/size/enable_toggle_fullscreen_shortcut] 为 [code]true[/code] 时，此输入动作才会生效。嵌入式游戏目前不支持全屏，因此不使用此快捷键。
+[b]注意：[/b] 默认的 [code]ui_*[/code] 动作是多个 [Control] 的内部逻辑所必需的，不能移除，但可以修改绑定到动作上的事件。
+@@686
+切换主窗口全屏模式的 macOS 专用快捷键覆盖项。
+@@687
+如果为 [code]true[/code]，则禁用原始输入的批量处理。如果需要直接处理 [code]WM_INPUT[/code] 消息，可启用此设置。启用后，高轮询率设备会显著降低性能。
+[b]注意：[/b] 此属性仅在 Windows 上实现。
+@@688
+请改用 [member InputEventScreenTouch.long_press]。
+@@689
+如果为 [code]true[/code]，则会将 Android 触摸屏的长按事件转换为右键单击事件。
+[b]注意：[/b] 部分控件节点可能忽略此事件，请改用 [member InputEventScreenTouch.long_press]。
+@@690
+如果为 [code]true[/code]，则启用设备朝向传感器，[method Input.get_device_orientation] 会返回有效数据。此功能使用硬件层的传感器融合（Android 上的旋转向量，iOS 上的 [code]CMDeviceMotion.attitude[/code]），提供稳定且无漂移的设备朝向四元数。
+[b]注意：[/b] 在 Android 上，优先注册 [code]TYPE_GAME_ROTATION_VECTOR[/code]（不使用磁力计），不可用时回退到 [code]TYPE_ROTATION_VECTOR[/code]。在 iOS 上，从已启用的 [code]CMMotionManager.deviceMotion[/code] 读取姿态。
+@@691
+如果为 [code]true[/code]，则启用屏幕空间接触阴影。它能补足阴影贴图遗漏的小尺度阴影，例如植被、缝隙以及物体与表面接触的位置。将 [member GeometryInstance3D.cast_shadow] 属性设为 [constant GeometryInstance3D.SHADOW_CASTING_SETTING_OFF] 的对象也会投射接触阴影，可用于降低开销。
+[b]注意：[/b] 只有屏幕上可见的对象才能投射屏幕空间接触阴影。处于视口之外、被其他几何体遮挡，或将 [member GeometryInstance3D.cast_shadow] 设为 [constant GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY] 的对象均不会投射这种阴影。
+[b]注意：[/b] 只有 Forward+ 渲染器支持屏幕空间接触阴影，Mobile 和 Compatibility 渲染器均不支持。
+[b]注意：[/b] 屏幕空间接触阴影仅作用于已启用阴影的 [DirectionalLight3D] 节点；该 [DirectionalLight3D] 节点的 [member Light3D.shadow_contact_shadows_allow] 也必须设为 [code]true[/code]。
+@@692
+控制接触阴影相对于投影物的最远距离。值越高，沿阴影射线采样的距离越远，但性能开销也会适度提高。请注意，实际最远距离取决于相机到对象的距离以及 3D 渲染分辨率（即视口分辨率乘以 [member rendering/scaling_3d/scale]）。
+@@693
+假定的表面深度厚度，以深度范围的比例表示。值越大，遮挡物被视为阻挡光线的深度区间就越宽，有助于填补较薄几何体中的阴影缺口；但值过高时，阴影可能渗到表面另一侧。
+@@694
+[DirectionalLight3D] 投射的阴影的质量设置。质量越高，读取阴影贴图时采用的样本越多，渲染也就越慢。质量较低时，阴影可能带有颗粒感。
+[b]注意：[/b] [b]Soft Very Low[/b] 选项会自动将所有[i]恒定[/i]阴影模糊量乘以 [code]0.75[/code]，以减少肉眼可见的噪点。这种自动调整仅影响 [member Light3D.shadow_blur] 定义的恒定模糊系数，不影响 [DirectionalLight3D] 的 [member Light3D.light_angular_distance] 产生的可变模糊。
+[b]注意：[/b] Soft High 和 Soft Ultra 会分别将[i]恒定[/i]阴影模糊量自动增至 1.5 倍和 2 倍，以充分利用增加的样本数。更强的模糊也能改善动态对象阴影的稳定性。
+@@695
+如果为 [code]true[/code]，则将反照率信息纳入环境光遮蔽计算，近似模拟局部多次反弹的全局光照。
+[b]注意：[/b] 多次反弹遮蔽仅受 Forward+ 渲染方式支持。
+@@696
+[OmniLight3D] 和 [SpotLight3D] 投射的阴影的质量设置。质量越高，读取阴影贴图时采用的样本越多，渲染也就越慢。质量较低时，阴影可能带有颗粒感。
+[b]注意：[/b] [b]Soft Very Low[/b] 选项会自动将所有[i]恒定[/i]阴影模糊量乘以 [code]0.75[/code]，以减少肉眼可见的噪点。这种自动调整仅影响 [member Light3D.shadow_blur] 定义的恒定模糊系数，不影响 [DirectionalLight3D] 的 [member Light3D.light_angular_distance] 产生的可变模糊。
+[b]注意：[/b] Soft High 和 Soft Ultra 会分别将阴影模糊量自动增至 1.5 倍和 2 倍，以充分利用增加的样本数。更强的模糊也能改善动态对象阴影的稳定性。
+@@697
+每帧可渲染的贴花数量上限，也会受硬件支持能力限制。调小此值可减少内存用量，可能缩短着色器编译时间，也可能使低端设备、移动设备或 Web 环境下的渲染更快。
+[b]注意：[/b] 此设置仅在使用 Compatibility 渲染方式时生效，在 Forward+ 和 Mobile 下不生效。
+[b]注意：[/b] 不论此设置取值如何，每个表面最多显示 8 张贴花。
+@@698
+[CanvasItem] 内置纹理的默认纹理过滤模式。在着色器中可用 [code]TEXTURE[/code] 访问该纹理。
+[b]注意：[/b] 如果要保留像素画风格，另请参阅 [member rendering/2d/snap/snap_2d_vertices_to_pixel] 和 [member rendering/2d/snap/snap_2d_transforms_to_pixel]。
+@@699
+[CanvasItem] 内置纹理的默认纹理重复模式。在着色器中可用 [code]TEXTURE[/code] 访问该纹理。
+@@700
+如果为 [code]true[/code]，则启用纹理流式加载。该系统根据可见性动态加载和卸载纹理的 mipmap 层级，从而减少显存用量。适用于包含大量大尺寸纹理的项目。
+@@701
+纹理不再可见后，每降低一级 mipmap 画质所需的时间（毫秒）。当流式加载的纹理不再被反馈系统请求时（例如已经移出屏幕或被遮挡），每经过这么长时间，纹理分辨率就会逐步下降一级 mipmap。
+例如，默认值为 [code]5000[/code] 毫秒时，连续 10 秒不可见的纹理画质会下降两个 mipmap 层级。
+设为 [code]0[/code] 可完全禁用闲置降级，纹理将始终保持上一次请求的分辨率。
+@@702
+流式加载纹理可加载的最大 LOD（mipmap 层级）。数值越小，允许的纹理分辨率越高，但占用的显存越多。可用取值为 [code]0[/code]（完整分辨率）至 [code]13[/code]（最低分辨率）。
+@@703
+每秒最多执行的纹理流式加载操作数（加载或卸载 mipmap）。值越大，适应场景变化的速度就越快，但可能影响性能。
+@@704
+如果为 [code]true[/code]，则将流式加载纹理的显存占用限制为 [member rendering/textures/streaming/memory_budget_mb] 指定的值。如果超出限额，系统会降低纹理的分辨率以控制用量。
+@@705
+流式加载纹理可占用的显存上限（以 MB 为单位）。超出限额时，系统会降低不太重要的纹理的分辨率以控制用量。
+@@706
+流式加载的纹理初次载入时采用的最低 LOD（mipmap 层级）。数值越大，初始分辨率越低，加载速度越快。可用取值为 [code]0[/code]（完整分辨率）至 [code]13[/code]（最低分辨率）。
+@@707
+如果为 [code]true[/code]，且 [member xr/openxr/view_configuration] 设为 [code]Stereo with Foveated Inset[/code] 并受到支持，Godot 就会添加并配置一个 [OpenXRFoveatedInsetViewport] 节点，用于渲染注视点内嵌区域。
+@@708
+如果为 [code]true[/code]，则对提交给帧合成扩展的运动向量翻转 Y 分量。
+[b]注意：[/b] 只有部分平台需要此设置，通常应通过特性标签进行配置。例如针对 Android XR 使用 [code]xr/openxr/extensions/frame_synthesis/flip_y.androidxr[/code]。
+@@709
+指定主空间容器的初始边界，以米为单位。
+@@710
+指定主空间容器的边界模式：[code]bounded[/code]（有边界）或 [code]immersive[/code]（沉浸式）。
+@@711
+启用空间容器扩展。
+@@712
+内置标记追踪功能应识别的 April Tag 标记类型（前提是支持并已启用 April Tag 标记追踪）。
+@@713
+内置标记追踪功能应识别的 ArUco 标记类型（前提是支持并已启用 ArUco 标记追踪）。
+@@714
+如果为 [code]true[/code]，则请求使用标记追踪扩展。如果此扩展受到支持，就可以查询 XR 运行时检测到的标记信息，例如二维码、ArUco 标记和 April Tag 标记。
+[b]注意：[/b] XR 运行时必须支持 OpenXR 空间实体扩展和标记追踪扩展，否则将忽略此设置。此外，必须启用 [member xr/openxr/extensions/spatial_entity/enabled] 才能使用此设置。
+@@715
+对每种所选的标记类型启用内置标记追踪逻辑。Godot 会为你查询标记并管理 [OpenXRMarkerTracker] 实例。如果禁用，则需要自行创建空间上下文并执行发现查询。
+[b]注意：[/b] 此功能要求支持并已启用标记追踪。
+@@716
+如果为 [code]true[/code]，且已启用注视点渲染，Vulkan 将使用子采样图像。这可以扩大注视点渲染带来的性能收益，尤其是在注视点渲染级别较高时。
+[b]注意：[/b] 子采样图像与许多屏幕空间渲染特性或后处理效果不兼容，例如 FXAA 或辉光。启用此类效果时，系统会自动禁用子采样图像，并在日志中显示警告。
+@@717
+如果为 [code]true[/code]，则为 visionOS XR 模块启用动态渲染质量。启用后，可以根据场景的渲染复杂度动态设置渲染质量。渲染质量越高，visionOS XR 模块提供的纹理分辨率就越高。
+@@718
+请将此值设为应用实际需要的最低值。支持的范围为 [code]0.0[/code]（不含）至 [code]1.0[/code]（含）。如果设置的渲染质量上限在运行时根本不会用到，却会占用多余的内存。
+@@719
+启用并初始化 visionOS 控制器追踪。
+@@720
+启用并初始化 visionOS 手部追踪。
+@@721
+visionOS XR 模块的沉浸式场景中，主屏幕指示条等系统叠加界面的初始可见性。可在运行时使用 [member VisionOSXRInterface.persistent_system_overlays] 修改。另见 [url=https://developer.apple.com/documentation/swiftui/view/persistentsystemoverlays(_:)]persistentSystemOverlays(_:)[/url]。
+@@722
+visionOS XR 模块的沉浸式场景中，用户上肢的初始可见性。可在运行时使用 [member VisionOSXRInterface.upper_limb_visibility] 修改。另见 [url=https://developer.apple.com/documentation/swiftui/scene/upperlimbvisibility(_:)]upperLimbVisibility(_:)[/url]。
+@@723
+按给定的 [param weight]，在四元数 [param pre_a]、当前四元数、[param b] 和 [param post_b] 之间做球面三次插值。
+@@724
+按给定的 [param weight]，在四元数 [param pre_a]、当前四元数、[param b] 和 [param post_b] 之间做球面三次插值。
+借助各个时间值，它可以实现比 [method spherical_cubic_interpolate] 更平滑的插值。
+@@725
+应用于各多边形深度斜率的恒定比例系数。在应用 [member depth_bias_constant_factor] 前生效。
+@@726
+正则表达式（regex）是一种简洁的模式描述语言，可用来识别符合特定规律的字符串，例如网址、电子邮件地址或完整的句子。例如，正则表达式 [code]ab[0-9][/code] 可以查找由 [code]ab[/code] 后接 [code]0[/code] 到 [code]9[/code] 任一数字构成的字符串。要深入了解，可以在网上找到各类教程和详细说明。
+要使用 RegEx 对象，首先需要用 [method compile] 编译要搜索的模式。也可以调用静态方法 [method create_from_string]，一次完成 RegEx 对象的创建和编译。
+[codeblock]
+var regex = RegEx.new()
+regex.compile("\\w-(\\d+)")
+# Shorthand to create and compile a regex (used in the examples below):
+var regex2 = RegEx.create_from_string("\\w-(\\d+)")
+[/codeblock]
+搜索模式需要先按 GDScript 的规则转义，再按正则表达式的规则转义。例如，[code]compile("\\d+")[/code] 会被 RegEx 读作 [code]\d+[/code]；同理，[code]compile("\"(?:\\\\.|[^\"])*\"")[/code] 会被读作 [code]"(?:\\.|[^"])*"[/code]。在 GDScript 中也可以使用原始字符串字面量（r 字符串），例如，[code]compile(r'"(?:\\.|[^"])*"')[/code] 的读取结果相同。
+可使用 [method search] 在给定文本中查找模式。找到匹配项时会返回 [RegExMatch]，可通过 [method RegExMatch.get_string] 和 [method RegExMatch.get_start] 等方法获取结果的详细信息。
+[codeblock]
+var regex = RegEx.create_from_string("\\w-(\\d+)")
+var result = regex.search("abc n-0123")
+if result:
+	print(result.get_string()) # Prints "n-0123"
+[/codeblock]
+要获取捕获组 [code]()[/code] 的结果，可将组编号传给 [RegExMatch] 的相应方法。第 0 组是默认分组，始终代表整个模式的匹配结果。在上例中，调用 [code]result.get_string(1)[/code] 会得到 [code]0123[/code]。
+此版本的 RegEx 也支持命名捕获组，可以用名称取回结果。如果有两个或更多捕获组同名，则该名称只指向其中第一个成功匹配的组。
+[codeblock]
+var regex = RegEx.create_from_string("d(?<digit>[0-9]+)|x(?<digit>[0-9a-f]+)")
+var result = regex.search("the number is x2f")
+if result:
+	print(result.get_string("digit")) # Prints "2f"
+[/codeblock]
+如果需要处理多个结果，[method search_all] 会返回所有不重叠的匹配项。可配合 [code]for[/code] 循环处理。
+[codeblock]
+# Prints "01 03 0 3f 42"
+for result in regex.search_all("d01, d03, d0c, x3f and x42"):
+	print(result.get_string("digit"))
+[/codeblock]
+[b]示例：[/b] 使用 RegEx 拆分字符串：
+[codeblock]
+var regex = RegEx.create_from_string("\\S+") # Negated whitespace character class.
+var results = []
+for result in regex.search_all("One  Two \n\tThree"):
+	results.push_back(result.get_string())
+print(results) # Prints ["One", "Two", "Three"]
+[/codeblock]
+[b]注意：[/b] Godot 的正则表达式基于 [url=https://pcre2project.github.io/pcre2/]PCRE2[/url] 库。可在[url=https://pcre2project.github.io/pcre2/doc/pcre2pattern/]这里[/url]查看完整的模式参考。
+[b]提示：[/b] 可使用 [url=https://regexr.com/]Regexr[/url] 在线测试正则表达式。
+@@727
+返回 [param index] 指定的渲染步骤的 GPU 时间戳（自引擎启动以来经过的纳秒数）。另见 [method get_captured_timestamp_cpu_time] 和 [method capture_timestamp]。
+@@728
+使用指定的 [param view] 以及 [param with_texture] 中 [param layer] 层和 [param mipmap] 层级的纹理信息，创建共享纹理。可以通过 [param mipmaps] 参数控制要包含多少个原纹理的 mipmap 层级。对于二维纹理数组，[param layers] 参数决定包含的原纹理层数；对于所有其他纹理类型，该参数均须为 [code]0[/code]。对于二维纹理数组，如果 [param layers] 为 [code]0[/code]，则 [param layer] 也必须为 [code]0[/code]，并包含所有可用层。此方法仅适用于具有多层的纹理，例如 3D 纹理、纹理数组和立方体贴图。对于单层纹理，请使用 [method texture_create_shared]。
+对于仅有一层的 2D 纹理，[param layer] 必须为 [code]0[/code]。
+当 [param with_texture] 释放时，所创建的共享纹理也会自动释放。
+@@729
+返回 [method texture_create] 对 [param format] 实际采用的采样数。如果驱动支持该格式和用途下的采样数，则返回 [member RDTextureFormat.samples]，否则返回最接近且较小的受支持采样数。可用此方法提前知道实际采样数，例如为着色器或管线选择匹配的采样数。
+@@730
+二维纹理数组切片。
+@@731
+允许将此缓冲区用作构建加速结构时的输入。必须先检查 GPU 是否支持该功能：
+[codeblocks]
+[gdscript]
+rd = RenderingServer.get_rendering_device()
+
+if rd.has_feature(RenderingDevice.SUPPORTS_RAYTRACING_PIPELINE):
+	storage_buffer = rd.storage_buffer_create(bytes.size(), bytes, RenderingDevice.BUFFER_CREATION_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT)
+[/gdscript]
+[/codeblocks]
+@@732
+支持光栅化速率图。当前实现面向 Apple 平台的 Metal，由此可以实现 visionOS XR 模块使用的注视点渲染。
+@@733
+设置相机使用任意一组 [param projections]。视口上设置的每个视图均可指定一个投影。如果视图有偏移（例如因双眼间距）和/或倾斜，可通过 [param offsets] 提供相应数据。
+@@734
+如果操作系统支持某项 [param feature]，则返回 [code]true[/code]。特性可以是 [code]s3tc[/code]、[code]rgtc[/code]、[code]bptc[/code]、[code]etc[/code]、[code]etc2[/code]、[code]astc[/code] 和 [code]astc_hdr[/code]。
+@@735
+如果为 [code]true[/code]，则允许此灯光产生屏幕空间接触阴影。仅在启用了 [member ProjectSettings.rendering/lights_and_shadows/contact_shadow/enabled] 时使用。等效于 [member Light3D.shadow_contact_shadows_allow]。
+@@736
+在给定的 [param mesh] 上创建新表面。等效于 [method mesh_add_surface_from_arrays]，但它接受一个 [Dictionary] 参数，而不是多个单独的参数。字典结构必须如下：
+[codeblock]
+{
+	# Required:
+	"primitive": RenderingServer.PrimitiveType,
+	"format": RenderingServer.ArrayFormat,
+	"vertex_data": PackedByteArray,
+	"vertex_count": int,
+	"aabb": AABB,
+
+	# Optional:
+	"attribute_data": PackedByteArray,
+	"skin_data": PackedByteArray,
+	"index_data": PackedByteArray,
+	"index_count": int, # Required if `index_data` is specified.
+	"uv_scale": Vector4,
+	"lods": [
+		# Both values are required for each LOD level.
+		{
+			"edge_length": float,
+			"index_data": PackedByteArray,
+		},
+	],
+	"bone_aabbs": Array[AABB],
+	"blend_shape_data": PackedByteArray,
+	"material": Material,
+}
+[/codeblock]
+另见 [method mesh_get_surface]，其返回的数据使用与上面所定义的相同结构。
+@@737
+返回给定网格表面的属性缓冲区（Color、UV、UV2、Custom0–3）对应的 [RenderingDevice] [RID] 句柄。返回的 [RID] 可像 [RenderingDevice] 上的其他缓冲区一样使用，因此可以直接在计算着色器中读写表面属性，无须经 CPU 往返传输。
+要在计算着色器中绑定为存储缓冲区，创建表面时必须在其格式中设置 [constant ARRAY_FLAG_USE_STORAGE_BUFFER] 标志。
+如果表面没有属性缓冲区，或渲染后端不公开 [RenderingDevice] 的 [RID]（如 OpenGL 后端），则返回无效的 [RID]。
+@@738
+返回给定网格表面的索引缓冲区对应的 [RenderingDevice] [RID] 句柄。返回的 [RID] 可像 [RenderingDevice] 上的其他缓冲区一样使用，因此可以直接在计算着色器中读写索引，无须经 CPU 往返传输。
+要在计算着色器中绑定为存储缓冲区，创建表面时必须在其格式中设置 [constant ARRAY_FLAG_USE_STORAGE_BUFFER] 标志。
+如果表面未使用索引，或渲染后端不公开 [RenderingDevice] 的 [RID]（如 OpenGL 后端），则返回无效的 [RID]。
+@@739
+返回给定网格表面的蒙皮缓冲区（Bones、Weights）对应的 [RenderingDevice] [RID] 句柄。返回的 [RID] 可像 [RenderingDevice] 上的其他缓冲区一样使用，因此可以直接在计算着色器中读写蒙皮数据，无须经 CPU 往返传输。
+只要表面含有蒙皮数据，创建此缓冲区时便会设置存储缓冲区用途位。因此，不设置 [constant ARRAY_FLAG_USE_STORAGE_BUFFER] 也能在计算着色器中将它绑定为存储缓冲区。
+如果表面没有蒙皮缓冲区，或渲染后端不公开 [RenderingDevice] 的 [RID]（如 OpenGL 后端），则返回无效的 [RID]。
+@@740
+返回给定网格表面的顶点缓冲区（Vertex、Normal、Tangent）对应的 [RenderingDevice] [RID] 句柄。返回的 [RID] 可像 [RenderingDevice] 上的其他缓冲区一样使用，因此可以直接在计算着色器中读写表面顶点，无须经 CPU 往返传输。这是 [method multimesh_get_buffer_rd_rid] 在 [Mesh] 上的对应方法，面向通过 [GDExtension] 实现的 GPU 驱动网格工作流，如程序化网格、带状拖尾、布料、头发和草。
+要在计算着色器中绑定为存储缓冲区，创建表面时必须在其格式中设置 [constant ARRAY_FLAG_USE_STORAGE_BUFFER] 标志。
+如果表面没有顶点缓冲区，或渲染后端不公开 [RenderingDevice] 的 [RID]（如 OpenGL 后端），则返回无效的 [RID]。
+@@741
+将 [param texture] 的纹理数据替换为 [param by_texture] RID 指定的纹理的数据，但不会改变 [param texture] 的 RID。
+与 [method texture_replace] 不同，此方法会自动更新引用 [param texture] 的所有 uniform 集合，使它们指向新的底层资源。因此，它适合替换已绑定到材质或着色器的纹理，不会使现有绘制状态失效。新纹理的尺寸可以不同，例如用于改变流式加载纹理的 mip 层级。
+不兼容的纹理很可能导致渲染错误，因此建议只在互相兼容的纹理之间使用此方法，例如格式和用途标志相同的纹理。
+@@742
+模糊接触阴影的边缘。[code]0.0[/code] 会产生轮廓锐利的阴影；较高的值会加大噪点幅度。
+@@743
+Resource 是所有 Godot 专用资源类型的基类，主要用于存放数据。资源继承自 [RefCounted]，因此采用引用计数，在不再使用时释放。资源也可以嵌套在其他资源中，或保存到磁盘。[PackedScene] 是 Godot 项目中最常见的 [Object] 类型之一，也是一种资源。其特殊之处在于，可以保存其中的 [Node]，并按需多次实例化这些节点。
+在 GDScript 中，可以使用 [method @GDScript.load] 或 [method @GDScript.preload]，按资源的 [member resource_path] 从磁盘加载资源。
+引擎会维护一个按路径索引的全局缓存，存放所有已加载的资源（见 [method ResourceLoader.has_cached]）。首次加载资源时会将其加入缓存；所有引用均被释放后，则从缓存移除。资源仍在缓存中时，后续按同一路径加载会返回缓存中的引用。
+[b]注意：[/b] 在 C# 中，资源不再使用后不会立即释放，而是由定期运行的垃圾回收机制释放。因此，不再使用的资源在被移除前仍会在内存中保留一段时间。
+@@744
+控制启用 [member compress/high_quality] 时显存压缩的优先级。
+[b]自动：[/b] 根据图像中的有效颜色通道数自动选择质量级别。对于 ASTC，检测到一个通道时（R、L）选择 8×8，检测到两个通道时（RG、LA）选择 6×6，其他情况选择 4×4。
+[b]最高质量：[/b] 优先保证最高质量，其次才考虑压缩率。对于 ASTC，采用 4×4 块尺寸。
+[b]压缩：[/b] 适度优先考虑压缩率而非质量。对于 ASTC，采用 6×6 块尺寸。
+[b]最大压缩：[/b] 优先保证最高压缩率，其次才考虑质量。对于 ASTC，采用 8×8 块尺寸。
+[b]注意：[/b] 目前只有 ASTC 压缩器使用此设置，其他压缩器会忽略它。
+@@745
+如果为 [code]true[/code]，则根据节点层级结构自动设置分类，分类名取自父节点名称。
+@@746
+将图像导入为支持流式传输的纹理，以便动态加载各级 mipmap。
+@@747
+此导入器会创建支持 mipmap 动态流式加载的 [StreamedTexture2D] 资源。在项目设置中启用纹理流式加载（[member ProjectSettings.rendering/textures/streaming/enabled]）后，可按使用情况动态加载和卸载这些纹理的各级 mipmap。对于包含大量大纹理的项目，这可以大幅降低显存用量。
+流式加载系统会监测每一帧中可见的纹理，据此加载相应级别的 mipmap。离相机较远或当前不可见的纹理会卸载较高分辨率的 mipmap；近处可见的纹理则会按更高分辨率加载。
+对于无需流式加载的纹理，请改用 [ResourceImporterTexture]。
+@@748
+纹理用作法线贴图时只需红、绿两个通道。常规的纹理压缩算法容易在法线贴图中产生明显瑕疵，因此 RGTC 压缩格式更适合这类数据。将此选项设为“启用”会强制 Godot 以 RGTC 压缩格式导入图像。默认值为“检测”，即一旦检测到该纹理用作法线贴图，就会自动将此选项改为“启用”并重新导入纹理。
+@@749
+将此纹理的哪个颜色通道用作粗糙度贴图。仅当“粗糙度 > 源法线”不为空时才生效。
+@@750
+指定导入时用于粗糙度过滤的法线贴图纹理路径。设置此项可以略微减轻 3D 场景中的镜面高光锯齿。
+@@751
+此纹理允许加载的最大 LOD（mipmap 级别）。值越小，允许的分辨率越高。[code]0[/code] 表示使用 [member ProjectSettings.rendering/textures/streaming/max_lod] 中的全局设置。[code]1[/code] 至 [code]14[/code] 分别对应 LOD 级别 [code]0[/code] 至 [code]13[/code]。
+@@752
+加载此纹理时采用的初始最低 LOD（mipmap 级别）。值越大，初始分辨率越低。[code]0[/code] 表示使用 [member ProjectSettings.rendering/textures/streaming/min_lod] 中的全局设置。[code]1[/code] 至 [code]14[/code] 分别对应 LOD 级别 [code]0[/code] 至 [code]13[/code]。
+@@753
+用于在各级 mipmap 之间维持 Alpha 测试覆盖率的 Alpha 阈值。系统先按此阈值测量第 0 级 mipmap 的覆盖率，再调整分辨率较低的各级 mipmap，使覆盖率与之相符。值越大，保留的细节越多；值越小，边缘越柔和。此阈值独立于材质中设置的 [code]Alpha Scissor Threshold[/code]，可能需要分别调整才能达到最佳效果。
+@@754
+如果为 [code]true[/code]，则在使用 Alpha 测试时自动调整 Alpha 值，以维持一致的覆盖率。这对于头发、树叶等使用 Alpha 测试的材质尤其有用，可防止切换 mipmap 级别（LOD）时出现淡化或突变。此选项用于颜色纹理，并会将 Alpha 通道限制在 0.0 至 1.0 的范围内。
+@@755
+返回给定资源路径对应的资源类型。
+@@756
+如果为 [code]true[/code]，则通过 [method Skeleton3D.get_bone_skin_scale] 将源骨架骨骼的蒙皮缩放复制到子骨架中与之映射的骨骼。
+如果为 [code]false[/code]，则将各子骨架中映射骨骼的蒙皮缩放一次性重置为 [code]Vector3(1, 1, 1)[/code]，此后不再覆盖。
+[b]注意：[/b] 如果要对子骨架中映射的骨骼调用 [method Skeleton3D.set_bone_skin_scale]，请将此项设为 [code]false[/code]。即使没有对父骨架调用 [method Skeleton3D.set_bone_skin_scale]，也始终会将子骨架中映射骨骼的蒙皮缩放设为 [code]Vector3(1, 1, 1)[/code]。
+@@757
+用于显示文本的控件，支持自定义字体、图像和基本排版。[RichTextLabel] 在内部通过标签栈管理这些内容，并会自动适应给定的宽度和高度。
+[b]注意：[/b] [method newline]、[method push_paragraph]、[code]"\n"[/code]、[code]"\r\n"[/code]、[code]p[/code] 标签以及对齐标签都会开始新的段落。每个段落都在自己的双向文本上下文中独立处理。如果要在段落内强制换行，可用其他换行字符，如换页符（U+000C）、下一行（U+0085）或行分隔符（U+2028）。
+[b]注意：[/b] 为 [member text] 赋值会清空标签栈，并根据该属性的内容重新构建。对 [member text] 的任何修改都会抹除此前通过其他方式手动做出的修改，例如使用 [method append_text]、[code]push_*[/code] 或 [method pop] 方法。
+[b]注意：[/b] RichTextLabel 不支持交错嵌套的 BBCode 标签。例如，应将 [code skip-lint][b]bold[i]bold italic[/b]italic[/i][/code] 改为 [code skip-lint][b]bold[i]bold italic[/i][/b][i]italic[/i][/code]。
+[b]注意：[/b] [code]push_*/pop_*[/code] 方法不会影响 BBCode。
+[b]注意：[/b] 启用 [member bbcode_enabled] 时，[code skip-lint][center][/code] 等对齐标签优先于决定默认文本对齐方式的 [member horizontal_alignment] 设置。
+@@758
+返回给定字符位置所在的行号。行号和字符索引均从 0 开始。
+[b]注意：[/b] 如果启用了 [member threaded]，此方法会返回文档已加载部分的结果。请使用 [method is_finished] 或 [signal finished] 判断文档是否已完全加载。
+@@759
+返回给定字符位置所在的段落编号。段落编号和字符索引均从 0 开始。
+[b]注意：[/b] 如果启用了 [member threaded]，此方法会返回文档已加载部分的结果。请使用 [method is_finished] 或 [signal finished] 判断文档是否已完全加载。
+@@760
+返回内容的高度。
+[b]注意：[/b] 此方法始终返回完整内容的尺寸，不受 [member visible_ratio] 和 [member visible_characters] 影响。要获取可见内容的尺寸，请使用 [method get_visible_content_rect]。
+[b]注意：[/b] 如果启用了 [member threaded]，此方法会返回文档已加载部分的结果。请使用 [method is_finished] 或 [signal finished] 判断文档是否已完全加载。
+@@761
+返回内容的宽度。
+[b]注意：[/b] 此方法始终返回完整内容的尺寸，不受 [member visible_ratio] 和 [member visible_characters] 影响。要获取可见内容的尺寸，请使用 [method get_visible_content_rect]。
+[b]注意：[/b] 如果启用了 [member threaded]，此方法会返回文档已加载部分的结果。请使用 [method is_finished] 或 [signal finished] 判断文档是否已完全加载。
+@@762
+返回文本的总行数。自动换行后的文本按多行计数。
+[b]注意：[/b] 如果启用了 [member threaded]，此方法会返回文档已加载部分的结果。请使用 [method is_finished] 或 [signal finished] 判断文档是否已完全加载。
+@@763
+返回给定索引处的行在竖直方向上的偏移量。
+[b]注意：[/b] 如果启用了 [member threaded]，此方法会返回文档已加载部分的结果。请使用 [method is_finished] 或 [signal finished] 判断文档是否已完全加载。
+@@764
+以 [Vector2i] 的形式返回给定行 [param line] 中首个和末个可见字符的索引。
+[b]注意：[/b] 如果 [member visible_characters_behavior] 设为 [constant TextServer.VC_CHARS_BEFORE_SHAPING]，则只计算自动换行后可见的行。
+[b]注意：[/b] 如果启用了 [member threaded]，此方法会返回文档已加载部分的结果。请使用 [method is_finished] 或 [signal finished] 判断文档是否已完全加载。
+@@765
+返回给定索引处的段落在竖直方向上的偏移量。
+[b]注意：[/b] 如果启用了 [member threaded]，此方法会返回文档已加载部分的结果。请使用 [method is_finished] 或 [signal finished] 判断文档是否已完全加载。
+@@766
+有选区时返回当前选区首个字符的索引，否则返回 [code]-1[/code]。BBCode 标签不计入索引。
+@@767
+有选区时返回当前选区所在行在竖直方向上的偏移量，否则返回 [code]-1.0[/code]。
+@@768
+有选区时返回当前选区末个字符的索引，否则返回 [code]-1[/code]。BBCode 标签不计入索引。
+@@769
+返回可见行数。
+[b]注意：[/b] 此方法只有在标签绘制完成后才会返回正确的值。
+[b]注意：[/b] 如果启用了 [member threaded]，此方法会返回文档已加载部分的结果。请使用 [method is_finished] 或 [signal finished] 判断文档是否已完全加载。
+@@770
+返回可见段落数。段落中只要有一行可见，该段落即视为可见。
+[b]注意：[/b] 此方法只有在标签绘制完成后才会返回正确的值。
+[b]注意：[/b] 如果启用了 [member threaded]，此方法会返回文档已加载部分的结果。请使用 [method is_finished] 或 [signal finished] 判断文档是否已完全加载。
+@@771
+若启用了 [member threaded]，则在后台线程完成文本处理后返回 [code]true[/code]；否则始终返回 [code]true[/code]。
+@@772
+从标签中移除一段内容。如果该段落存在，则返回 [code]true[/code]。
+参数 [param paragraph] 为要移除的段落索引，取值范围为 [code][0, get_paragraph_count() - 1][/code]。
+如果将 [param no_invalidate] 设为 [code]true[/code]，后续段落的缓存不会失效。如果删除的是完整的独立段落（没有未闭合标签），或者此调用只是复杂编辑操作的一环，且操作结束时会调用 [method invalidate_paragraph]，则可启用此选项加快更新。
+@@773
+滚动视图，使视图最上方的一行与 [param paragraph] 的首行对齐。
+@@774
+选中全部文本。
+如果 [member selection_enabled] 为 [code]false[/code]，则不选中任何文本。
+@@775
+设置表格单元格边框的颜色。
+@@776
+设置表格单元格的颜色。可为交替行分别指定不同的颜色。
+@@777
+启用 [member resize_font_to_fit] 时使用的最小字号。也决定此 [RichTextLabel] 的最小高度，父级 [Container] 可能会用到该值。如果 [member minimum_font_size] 大于 [member maximum_font_size]，以最小字号为准。
+@@778
+显示加载进度条前的等待时间，单位为毫秒。设为 [code]-1[/code] 可完全禁用进度条。
+[b]注意：[/b] 仅在启用 [member threaded] 时才会显示进度条。
+@@779
+如果为 [code]true[/code]，文字会自动缩小或放大，以适应节点的包围矩形。它会在 [member minimum_font_size] 和 [member maximum_font_size] 之间选取不会截断文本的最大字号。
+使用 [code skip-lint][font_size][/code] 标签指定的字号会按主题字号的比例缩放。例如，主题字号为 [code]16[/code]，使用了 [code skip-lint][font_size=24][/code]，且自动选出的字号为 [code]32[/code] 时，指定字号的这一段文字将以 [code]48[/code] 显示。
+@@780
+允许 BBCode 从中加载资源文件的位置集合。
+@@781
+标签的 BBCode 文本。不反映手动修改内部标签栈所产生的变化。编辑此属性会清除由其他方法作出的修改。
+[b]注意：[/b] 当 [member bbcode_enabled] 为 [code]true[/code] 时，不建议对 [member text] 使用 [code]+=[/code] 运算符（例如 [code]text += "some string"[/code]）。该操作会替换整段文本，可能造成卡顿，还会清除通过 [code]push_*[/code] 方法压入栈的全部 BBCode。追加文本应改用 [method append_text]，除非确实需要闭合先前调用中打开的标签。
+@@782
+要显示的字符数占总字符数的比例（见 [method get_total_character_count]）。设为 [code]1.0[/code] 时显示全部字符，设为 [code]0.5[/code] 时只显示一半。可用于制作对话框文字逐渐出现的动画。
+[b]注意：[/b] 设置此属性会相应更新 [member visible_characters]。
+@@783
+列表的每一项都以罗马数字标记。
+@@784
+元数据标签始终不显示下划线，即使 [member meta_underlined] 为 [code]true[/code]。
+@@785
+如果 [member meta_underlined] 为 [code]true[/code]，元数据标签始终显示下划线。
+@@786
+如果 [member meta_underlined] 为 [code]true[/code]，鼠标指针悬停在元数据标签上时会显示下划线。
+@@787
+允许访问 [Resource] 路径（[code]res://[/code]）下的文件。
+@@788
+允许访问用户数据路径（[code]user://[/code]）下的文件。
+@@789
+允许访问整个本地文件系统中的文件。
+@@790
+允许访问命名管道（[code]pipe://[/code]）。
+@@791
+允许访问网络共享中的文件。
+@@792
+图像大小以像素为单位。
+@@793
+图像大小以 [RichTextLabel] 宽度的百分比表示。
+@@794
+图像大小以周围文字字号的倍数表示。
+@@795
+返回物体在指定相对位置处的速度。
+[param local_position] 是以全局坐标表示的、相对于物体原点的偏移量。
+另见 [method get_velocity_at_position]。
+@@796
+返回物体在指定全局位置处的速度。
+等价于 [code]get_velocity_at_local_position(global_point - global_position)[/code]。
+另见 [method get_velocity_at_local_position]。
+@@797
+此类是 [MultiplayerAPI] 的默认实现，为 Godot 引擎提供多人游戏功能。
+此实现通过 [method Node.rpc] 和 [method Node.rpc_id] 支持远程过程调用（RPC），并要求向 [method MultiplayerAPI.rpc] 传入一个 [Node]（传入其他对象类型会失败）。
+此实现还通过 [MultiplayerSpawner]、[MultiplayerSynchronizer] 节点和 [SceneReplicationConfig] 资源支持 [SceneTree] 的复制同步。
+[b]注意：[/b] 高级多人游戏 API 的协议属于实现细节，不面向非 Godot 服务器，可能在不另行通知的情况下变更。
+[b]注意：[/b] 导出到 Android 时，务必先在 Android 导出预设中启用 [code]INTERNET[/code] 权限，再导出项目或进行远程部署，否则 Android 会阻止一切网络通信。
+@@798
+用于与二维编辑器的场景绘制模式交互的类。
+@@799
+此类仅在编辑器中可用，无法实例化。请通过 [method EditorInterface.get_scene_paint_2d] 访问。
+它提供了供编辑器插件与场景绘制工具交互的方法。
+插件可以注册自定义场景提供程序，并设置要绘制的场景。
+@@800
+返回用于绘制的场景；若未选择场景则返回 [code]null[/code]。可以编辑返回场景的属性。
+[b]警告：[/b] 移除并释放此节点会使编辑器无法继续使用，还可能导致崩溃。
+@@801
+注册自定义场景提供程序。
+场景拾取工具处于活动状态时，如果用户单击 [param control]，就会调用 [param callback]；此回调必须返回一个 [Node2D]。
+返回的场景将作为新的绘制样本。
+@@802
+设置要绘制的场景样本。
+@@803
+移除先前注册的场景提供程序。
+@@804
+绘制过程中每创建一个新节点，就会发出此信号。
+[b]示例：[/b]
+[codeblocks]
+[gdscript]
+@tool
+extends EditorPlugin
+
+func _enter_tree():
+	EditorInterface.get_scene_paint_2d().scene_painted.connect(_on_scene_painted)
+
+func _on_scene_painted(node: Node2D):
+	# Set random rotation when drawing nodes.
+	node.rotation = randf_range(0, 360)
+[/gdscript]
+[/codeblocks]
+@@805
+如果为 [code]true[/code]，在编辑器中运行游戏时会显示碰撞形状，以便调试。
+@@806
+返回指定属性的默认值。
+[b]注意：[/b] 在 GDScript 和 C# 中，如果不是编辑器构建，此方法返回 [code]null[/code]。
+@@807
+此信号仅供内部使用。
+@@808
+此信号仅供内部使用。请改用 [method ScriptEditor.goto_help]。
+@@809
+此信号仅供内部使用。请改用 [method EditorInterface.edit_script]。
+@@810
+编辑器请求保存新的历史导航位置时发出。
+@@811
+编辑器请求更新其导航位置时发出。
+@@812
+供 [member ProjectSettings.editor/naming/script_name_casing] 使用，将默认脚本命名格式设为该脚本语言偏好的格式。
+@@813
+供 [member ProjectSettings.editor/naming/script_name_casing] 使用，将默认脚本命名格式设为 [code]PascalCase[/code]。
+@@814
+供 [member ProjectSettings.editor/naming/script_name_casing] 使用，将默认脚本命名格式设为 [code]snake_case[/code]。
+@@815
+供 [member ProjectSettings.editor/naming/script_name_casing] 使用，将默认脚本命名格式设为 [code]kebab-case[/code]。
+@@816
+供 [member ProjectSettings.editor/naming/script_name_casing] 使用，将默认脚本命名格式设为 [code]camelCase[/code]。
+@@817
+从磁盘重新加载所有 [param scripts]。具体如何重新加载取决于 [ScriptLanguageExtension] 的实现。
+[param soft_reload] 始终为 [code]true[/code]。
+@@818
+从磁盘重新加载指定的 [param script]。具体如何重新加载取决于 [ScriptLanguageExtension] 的实现。
+[param soft_reload] 始终为 [code]true[/code]。
+@@819
+[ScrollBar] 的增大与减小按钮图标所允许的最大尺寸。纹理会等比缩小，使较长的一边尺寸等于 [theme_item icon_max_size]。
+@@820
+鼠标或触摸拖动结束时播放。
+@@821
+鼠标或触摸拖动开始时播放。
+@@822
+通过键盘或手柄输入试图改变数值，但数值已经达到最小值（或最大值）时播放。
+@@823
+通过键盘或手柄输入改变数值时播放。如果已达到最小值（或最大值），则改为播放 [theme_item value_change_rejected_sound]。
+@@824
+滚动提示的显示方式。该提示用于表明内容在某个方向上仍可继续滚动。
+[b]注意：[/b] 如果内容既能垂直滚动又能水平滚动，则不会显示两条提示互相垂直的模式。
+@@825
+在左侧和右侧显示滚动提示。
+@@826
+在顶部显示滚动提示。
+@@827
+在底部显示滚动提示。
+@@828
+在左侧显示滚动提示。
+@@829
+在右侧显示滚动提示。
+@@830
+设置此着色器的包含路径。仅在着色器未设置资源路径的情况下使用，例如着色器由代码创建时。
+@@831
+将此信号连接到指定的 [param callable]。也可指定可选的 [param flags] 来配置连接行为（详见 [enum Object.ConnectFlags] 常量）。可通过 [method Callable.bind] 为连接的 [param callable] 提供额外参数。连接成功时返回 [constant OK]；如果 [Callable] 为空或无效，则返回 [constant ERR_INVALID_PARAMETER]。
+同一信号只能连接到同一个 [Callable] 一次。除非连接时使用了 [constant Object.CONNECT_REFERENCE_COUNTED]，否则重复连接会返回 [constant ERR_INVALID_PARAMETER] 并输出错误。为避免这种情况，请先用 [method is_connected] 检查是否已经连接。
+[codeblock]
+for button in $Buttons.get_children():
+	button.pressed.connect(_on_pressed.bind(button))
+
+func _on_pressed(button):
+	print(button.name, " was pressed")
+[/codeblock]
+[b]注意：[/b] 如果 [param callable] 所属的对象被释放，该连接也会失效。
+@@832
+断开此信号与指定 [Callable] 的连接。如果该连接不存在，则输出错误。可用 [method is_connected] 确认连接是否存在。
+@@833
+返回 [param bone_idx] 所指骨骼的姿势位置。返回的 [Vector3] 采用 [Skeleton3D] 节点的局部坐标。
+@@834
+返回 [param bone_idx] 所指骨骼的蒙皮缩放量。
+@@835
+将 [param bone_idx] 所指骨骼的姿势位置设为 [param position]。[param position] 是一个 [Vector3]，表示 [Skeleton3D] 节点局部坐标系中的位置。
+@@836
+将 [param bone_idx] 所指骨骼的蒙皮缩放设为 [param skin_scale]。此缩放不会影响子骨骼，可用于调整蒙皮视觉上的厚度。
+即使蒙皮发生了可见形变，骨骼也不会缩放或移动。因此，你可能需要使用 [BoneSpaceAdjuster3D] 调整子骨骼的原点，使关节位置与缩放后的蒙皮对齐。
+[b]注意：[/b] 有些 SkeletonModifier 类（例如 SpringBoneSimulator 和 IKModifier3D）依赖骨骼长度进行蒙皮，蒙皮缩放可能导致它们的辅助图形显示异常。
+@@837
+IK 链首选的目标，用于确定末端骨骼的放置位置；如果 [member override_tip_basis] 为 [code]true[/code]，也用于确定末端骨骼的旋转。如果 [member target_node] 指向有效节点，则使用该节点的变换，并忽略此属性。
+@@838
+用于绘制[b]仅限编辑器[/b]的修改辅助图形。此函数只在 Godot 编辑器中调用，可重写以绘制自定义辅助图形。
+[b]注意：[/b] [SkeletonModification2D] 资源无法自行绘制，因此需要使用 [method SkeletonModificationStack2D.get_skeleton] 返回的 Skeleton2D 及其绘制函数。
+@@839
+如果为 [code]true[/code]，则会调用栈中的各项修改。此过程由 [Skeleton2D] 节点自动处理。
+@@840
+重定向区域的 [BoneMap] 编辑器中的骨骼数量。例如，[SkeletonProfileHumanoid] 有 56 根骨骼。
+在已分配的 [SkeletonProfile] 中更改此属性时，[BoneMap] 的元素数量也会更新。
+@@841
+逆绑定姿势及其对应骨骼的列表。
+@@842
+[Skin] 包含一组绑定姿势矩阵，以及一组骨骼名称（骨骼有名称时）或骨骼索引（骨骼无名称时）。绑定姿势矩阵也称偏移矩阵或逆绑定矩阵，是一个 [Transform3D] 偏移变换，与骨骼变换相乘可将顶点空间转换到骨骼空间。
+@@843
+将绑定姿势矩阵 [param pose] 及对应的骨骼索引 [param bone] 加入绑定姿势列表，并将绑定数量增加 1。
+@@844
+与 [method add_bind] 类似，但添加的是骨骼名称 [param name]，而不是骨骼索引。
+@@845
+清空绑定姿势列表。
+@@846
+返回绑定姿势 [param bind_index] 对应的骨骼索引。
+@@847
+返回绑定姿势列表的长度。
+@@848
+返回绑定姿势 [param bind_index] 对应的骨骼名称。
+@@849
+返回索引 [param bind_index] 处的绑定姿势矩阵。
+@@850
+将绑定姿势 [param bind_index] 的骨骼索引设为指定的 [param bone]。
+@@851
+将绑定姿势列表的长度调整为 [param bind_count]。
+@@852
+将绑定姿势 [param bind_index] 中的骨骼名称设为 [param name]。
+@@853
+使用指定的偏移矩阵 [param pose] 设置绑定姿势 [param bind_index]。
+@@854
+[Slider] 滑块图标允许的最大尺寸。滑块纹理会等比缩小，使较长的一边尺寸等于 [theme_item grabber_max_size]。
+@@855
+[Slider] 刻度图标允许的最大尺寸。刻度纹理会等比缩小，使较长的一边尺寸等于 [theme_item tick_max_size]。
+@@856
+鼠标或触摸拖动结束时播放。[SpinBox] 的箭头上拖动结束时，以及 [ColorPicker] 的色轮或颜色矩形上拖动结束时，也会播放此音效。
+@@857
+鼠标或触摸拖动开始时播放。[SpinBox] 的箭头上开始拖动时，以及 [ColorPicker] 的色轮或颜色矩形上开始拖动时，也会播放此音效。
+@@858
+此 [Slider] 通过键盘或手柄获得焦点时播放。通过鼠标或触摸获得焦点时不播放焦点音效。
+@@859
+可变形的三维物理网格，用于创建布料、橡胶等具有弹性或可变形的物体。
+此外，[SoftBody3D] 会受到 [Area3D] 所定义的风力影响（详见 [member Area3D.wind_source_path]、[member Area3D.wind_force_magnitude] 和 [member Area3D.wind_attenuation_factor]）。
+[b]注意：[/b] 使用 [SoftBody3D] 时，建议选用 Jolt Physics 而非 GodotPhysics3D，因为 Jolt Physics 的软体实现更快、更可靠。用 Godot 4.6 及更新版本创建的项目默认使用 Jolt Physics。较旧版本创建的项目可以通过项目设置 [member ProjectSettings.physics/3d/physics_engine] 切换物理引擎。
+@@860
+软体网格的顶点（点）数量。
+@@861
+[SpinBox] 是用于输入数值的文本框，可以输入整数和浮点数。[SpinBox] 还带有向上和向下的按钮，单击可增减数值。也可在 [SpinBox] 的箭头上向上或向下拖动鼠标来改变数值。
+还可以输入数学表达式。在 [SpinBox] 的文本框中编辑时，按下 [kbd]Enter[/kbd] 即可求值。此过程使用 [Expression] 类来解析表达式并求值，所得结果将设为 [SpinBox] 的数值。有效的表达式例如 [code]5 + 2 * 3[/code]、[code]pow(2, 4)[/code] 和 [code]PI + sin(0.5)[/code]。表达式区分大小写。
+[b]示例：[/b] 创建一个 [SpinBox]，禁用其右键菜单并将文本设为右对齐。
+[codeblocks]
+[gdscript]
+var spin_box = SpinBox.new()
+add_child(spin_box)
+var line_edit = spin_box.get_line_edit()
+line_edit.context_menu_enabled = false
+spin_box.horizontal_alignment = LineEdit.HORIZONTAL_ALIGNMENT_RIGHT
+[/gdscript]
+[csharp]
+var spinBox = new SpinBox();
+AddChild(spinBox);
+var lineEdit = spinBox.GetLineEdit();
+lineEdit.ContextMenuEnabled = false;
+spinBox.AlignHorizontal = LineEdit.HorizontalAlignEnum.Right;
+[/csharp]
+[/codeblocks]
+有关 [SpinBox] 的更多选项，请参阅 [Range] 类。
+[b]注意：[/b] 禁用 [SpinBox] 的右键菜单后，右键单击该控件的下半部分可将数值设为最小值，右键单击上半部分可将数值设为最大值。
+[b]注意：[/b] [SpinBox] 内部使用 [LineEdit] 节点。要为 [SpinBox] 的文本框设置背景和音频反馈，请为 [LineEdit] 添加并自定义主题项。该 [LineEdit] 使用 [code]SpinBoxInnerLineEdit[/code] 主题变体，可以将它的外观与普通 [LineEdit] 分开设置。
+[b]注意：[/b] 如需为内部的 [LineEdit] 实现拖放，可在 [method get_line_edit] 返回的节点上使用 [method Control.set_drag_forwarding]。
+@@862
+所显示数值的格式。格式规则与 [String] 的 [code]%[/code] 运算符相同，见 [url=$DOCS_URL/tutorials/scripting/gdscript/gdscript_format_string.html]GDScript 格式字符串[/url]。若为空，则直接显示数值，不进行特殊格式化。若格式字符串无效，[SpinBox] 将显示 [code]"<Invalid>"[/code]，错误消息可在配置警告中查看。
+例如，可使用下列格式字符串：
+- [code]"(%s)"[/code] 将数值放在括号内（例如 [code](6.9)[/code]）。
+- [code]"%d ms"[/code] 将数值显示为以毫秒为单位的整数（例如 [code]420 ms[/code]）。
+- [code]"%0.2f%%"[/code] 将数值显示为保留两位小数的百分比（例如 [code]21.37%[/code]）。
+@@863
+[member format] 的自动翻译模式。格式字符串中有需要翻译的词时很有用。
+@@864
+[member format] 的复数形式。仅在 [member format] 非空且未禁用 [member format_auto_translate_mode] 时使用。如果 [member format] 和此属性中任意一个包含 [code]%s[/code]，另一个也必须包含它。另见 [method Object.tr_n]。
+@@865
+请改用 [member format]。
+@@866
+在 [SpinBox] 的数值前添加指定的前缀字符串。仅当 [member format] 为空时使用。
+@@867
+在 [SpinBox] 的数值后添加指定的后缀字符串。仅当 [member format] 为空时使用。
+@@868
+[SpinBox] 向上和向下箭头图标允许的最大宽度。高度按图标的宽高比调整。
+@@869
+此 [SpinBox] 通过键盘或手柄获得焦点时播放。通过鼠标或触摸获得焦点时不播放焦点音效。
+@@870
+由于 [member editable] 为 [code]false[/code]，使得 [SpinBox] 已禁用时，按下向上或向下按钮会播放此音效。
+@@871
+按下向上或向下按钮时播放。
+@@872
+根据当前的骨骼姿势重置模拟状态。
+可用于防止模拟结果突然剧烈变化。例如，在调用 [method AnimationPlayer.play] 且未进行淡入淡出后立即调用此方法；如果条件发生了明显变化，也可在前一次 [signal SkeletonModifier3D.modification_processed] 信号的处理过程中调用。
+@@873
+应用程序状态指示器，也称通知区域图标或托盘图标。
+@@874
+在可见时于系统托盘显示图标。图标和工具提示均可自定义，该指示器也支持自定义菜单。
+[b]注意：[/b] 状态指示器已在 macOS 和 Windows 中实现。
+@@875
+支持动态流式加载 mipmap 的纹理，用于优化显存占用。
+@@876
+StreamedTexture2D 是一种支持动态流式加载 mipmap 的纹理。在项目设置（[member ProjectSettings.rendering/textures/streaming/enabled]）中启用纹理流送后，可根据使用情况动态加载和卸载这些纹理的各个 mipmap 层级。
+纹理流送系统会监测每一帧中哪些纹理可见，以及它们以多高的分辨率显示。离摄像机较远或当前不可见的纹理会卸载较高分辨率的 mipmap 层级以节省显存，而近处显示的纹理则会加载较高分辨率的层级。
+使用支持流送的导入器导入图像时，会自动创建此类型的纹理。
+@@877
+[StreamedTexture2D] 对应的 [code].stex[/code] 文件路径。
+@@878
+覆盖此纹理可加载的最高 LOD（mipmap 层级）。较小的值允许使用较高分辨率。值为 [code]0[/code] 时使用 [member ProjectSettings.rendering/textures/streaming/max_lod] 的全局设置。值 [code]1[/code] 至 [code]14[/code] 分别对应 LOD 层级 [code]0[/code] 至 [code]13[/code]。
+@@879
+覆盖此纹理加载时的初始最低 LOD（mipmap 层级）。较大的值意味着初始分辨率更低。值为 [code]0[/code] 时使用 [member ProjectSettings.rendering/textures/streaming/min_lod] 的全局设置。值 [code]1[/code] 至 [code]14[/code] 分别对应 LOD 层级 [code]0[/code] 至 [code]13[/code]。
+@@880
+StreamPeer 是一个抽象基类，主要用于基于数据流的协议（例如 TCP）。它提供了用于通过流收发原始数据或字符串的 API。
+[b]注意：[/b] 导出到 Android 时，务必先在 Android 导出预设中启用 [code]INTERNET[/code] 权限，再导出项目或进行远程部署，否则 Android 会阻止一切网络通信。
+@@881
+处理 TCP 连接的流对等体。此对象可用于连接 TCP 服务器，也可以由 TCP 服务器返回。
+[b]注意：[/b] 导出到 Android 时，务必先在 Android 导出预设中启用 [code]INTERNET[/code] 权限，再导出项目或进行远程部署，否则 Android 会阻止一切网络通信。
+@@882
+处理 TLS 连接的流对等体。此对象可用于连接 TLS 服务器，也可用于接受一个 TLS 客户端连接。
+[b]注意：[/b] 导出到 Android 时，务必先在 Android 导出预设中启用 [code]INTERNET[/code] 权限，再导出项目或进行远程部署，否则 Android 会阻止一切网络通信。
+@@883
+显示下属 [SubViewport] 子节点内容的容器。未启用 [member stretch] 时，以这些 [SubViewport] 合在一起的尺寸作为最小尺寸。
+[b]注意：[/b] 更改 [SubViewportContainer] 的 [member Control.scale] 会使其中的内容失真。如果它不在其他容器中，可改为调整节点的偏移量属性，在不引起失真的情况下调整视觉尺寸。
+[b]注意：[/b] [SubViewportContainer] 会将鼠标进入和离开的通知转发给其子视口。
+@@884
+返回索引为 [param line] 的行的语法高亮数据。如果该行还未缓存，则先调用 [method _get_line_syntax_highlighting] 计算高亮数据。
+每一项的键是列号，值是一个嵌套的 [Dictionary]。列号表示一个区域的起点，该区域到下一个区域的起点或行尾结束。嵌套的 [Dictionary] 保存该区域的数据。目前只支持 [code]"color"[/code] 键。
+[b]示例：[/b] 下面是一种可能的返回值，表示第 [code]0[/code] 列至第 [code]4[/code] 列应为红色，而从第 [code]5[/code] 列到行尾应为绿色：
+[codeblock]
+{
+	0: {
+		"color": Color(1, 0, 0)
+	},
+	5: {
+		"color": Color(0, 1, 0)
+	}
+}
+[/codeblock]
+[b]示例：[/b] 以下示例实现将单词 [code]Godot[/code] 标为蓝色。
+[codeblocks]
+[gdscript]
+func _get_line_syntax_highlighting(line: int) -> Dictionary:
+	var pattern_text = "Godot"
+	var result = Dictionary()
+	var text_edit = get_text_edit()
+	var line_text = text_edit.get_line(line)
+
+	var pos = line_text.find(pattern_text)
+	while pos != -1:
+		result[pos] = { "color": Color(0.0, 0.0, 1.0) }
+		var end_pos = pos + pattern_text.length()
+		pos = line_text.find(pattern_text, end_pos)
+		if pos != end_pos:
+			result[end_pos] = { "color": Color(1.0, 1.0, 1.0) }
+
+	return result
+
+[/gdscript]
+[csharp]
+public override Dictionary _GetLineSyntaxHighlighting(int line)
+{
+	string patternText = "Godot";
+	Dictionary result = new Dictionary();
+	TextEdit textEdit = GetTextEdit();
+	string lineText = textEdit.GetLine(line);
+
+	var pos = lineText.Find(patternText);
+	while (pos != -1)
+	{
+		result[pos] = new Dictionary()
+		{
+			{ "color", new Color(0.0f, 0.0f, 1.0f) }
+		};
+		var endPos = pos + patternText.Length;
+		pos = lineText.Find(patternText, endPos);
+		if (pos != endPos)
+		{
+			result[endPos] = new Dictionary()
+			{
+				{ "color", new Color(1.0f, 1.0f, 1.0f) }
+			};
+		}
+	}
+
+	return result;
+}
+[/csharp]
+[/codeblocks]
+@@885
+用于确定选项卡宽度的调整策略。
+@@886
+根据各选项卡自身的内容尺寸分别确定其宽度。
+@@887
+统一调整选项卡尺寸，以最宽的选项卡为准。由于选项卡整体变宽，与其他尺寸模式相比，可能更早出现裁剪。
+@@888
+根据各选项卡自身的内容分别确定尺寸，并扩展到占满选项卡栏的宽度。
+@@889
+各选项卡等宽。空间充足时扩展到占满选项卡栏，否则回退到 [constant TAB_SIZING_FIT_CONTENT]。
+@@890
+表示 [enum SizingMode] 枚举的大小。
+@@891
+拖动选项卡以重新排序并结束拖动时播放。仅当 [member drag_to_rearrange_enabled] 为 [code]true[/code] 时才能听到。
+@@892
+开始拖动选项卡以重新排序时播放。仅当 [member drag_to_rearrange_enabled] 为 [code]true[/code] 时才能听到。
+@@893
+此 [TabBar] 通过键盘或手柄获得焦点时播放。通过鼠标或触摸获得焦点时不播放焦点音效。
+@@894
+鼠标悬停在选项卡上时播放。
+@@895
+选项卡处于禁用状态时按下其关闭按钮，或已到达列表开头或末尾时继续按下上一个或下一个选项卡的导航按钮，都会播放此音效。
+@@896
+按下选项卡关闭按钮或上一个、下一个选项卡的导航按钮时播放。
+@@897
+当前选项卡的索引。设置后，该索引对应的 [Control] 节点的 [code]visible[/code] 属性将设为 [code]true[/code]，其他节点的这一属性均设为 [code]false[/code]。
+值为 [code]-1[/code] 表示未选中任何选项卡。
+[b]注意：[/b] 如果在 [TabContainer] 进入场景树前设置此属性，即使索引有效，也不会立即切换当前选项卡（但属性仍会被赋值）。容器进入场景树时才会实际切换。
+@@898
+TCP 服务器。在指定端口上侦听连接，收到连接请求时返回一个 [StreamPeerTCP]。
+[b]注意：[/b] 导出到 Android 时，务必先在 Android 导出预设中启用 [code]INTERNET[/code] 权限，再导出项目或进行远程部署，否则 Android 会阻止一切网络通信。
+@@899
+多行文本编辑器。也提供语法高亮等有限的代码编辑功能。若需要更高级的代码编辑功能，请参阅 [CodeEdit]。
+输入文本时，可用 Unicode、OEM 或 Windows 的 Alt 代码插入特殊字符：
+- 要输入 Unicode 码位，请按住 [kbd]Alt[/kbd]，用数字小键盘输入码位。例如，要输入字符 [code]á[/code]（U+00E1），请按住 [kbd]Alt[/kbd]，用数字小键盘输入 [kbd]+E1[/kbd]（开头的零可以省略）。
+- 要输入 OEM 码位，请按住 [kbd]Alt[/kbd]，用数字小键盘输入代码。例如，要输入字符 [code]á[/code]（OEM 160），请按住 [kbd]Alt[/kbd]，用数字小键盘输入 [code]160[/code]。
+- 要输入 Windows 码位，请按住 [kbd]Alt[/kbd]，用数字小键盘输入代码。例如，要输入字符 [code]á[/code]（Windows 0225），请按住 [kbd]Alt[/kbd]，依次按数字小键盘上的 [kbd]0[/kbd]、[kbd]2[/kbd]、[kbd]2[/kbd] 和 [kbd]5[/kbd]。此处开头的零[b]不能[/b]省略，用它来区分 Windows 码位与 OEM 码位。
+[b]注意：[/b] 大多数与视口、插入光标和编辑有关的方法都有一个 [code]caret_index[/code] 参数，以支持 [member caret_multiple]。参数应为以下值之一：[code]-1[/code] 表示所有插入光标，[code]0[/code] 表示主插入光标，大于 [code]0[/code] 的值按创建顺序表示次要插入光标。
+[b]注意：[/b] 按住 [kbd]Alt[/kbd] 时，竖直滚轮的滚动速度为平时的 5 倍。Godot 脚本编辑器中也可使用此功能。
+[note]就像数组元素的下标一样，行号和列号均[i]从零开始[/i]。例如，[code]get_line(0)[/code] 获取第一行文本，[code]get_line(1)[/code] 获取第二行，以此类推。[/note]
+@@900
+清除全部文本及相关状态，包括文本内容、选区、插入光标和行侧栏数据。如果 [member editable] 为 [code]false[/code]，还会清除撤销历史，否则保留撤销历史。[b]不会[/b]将其他值（例如 [member placeholder_text]、字体和颜色）重置为默认值。
+@@901
+剪切当前选区。可通过重写 [method _cut] 自定义行为。
+@@902
+返回 [TextEdit] 的制表符宽度。
+@@903
+返回像素位置 [param position] 处的单词。
+@@904
+如果为 [code]true[/code]，则启用用于选择文本的控制柄。这些控制柄只在触摸屏上可见，可以拖动以调整文本选区。
+@@905
+使用方向键、[kbd]Home[/kbd]、[kbd]End[/kbd]、[kbd]Page Up[/kbd] 或 [kbd]Page Down[/kbd] 试图移动插入光标，但所有光标都已处于文本的开头或末尾，实际没有移动时播放。
+@@906
+使用方向键、[kbd]Home[/kbd]、[kbd]End[/kbd]、[kbd]Page Up[/kbd]、[kbd]Page Down[/kbd] 或鼠标单击移动插入光标时播放。
+@@907
+此 [TextEdit] 通过键盘或手柄获得焦点时播放。通过鼠标或触摸获得焦点时不播放焦点音效。
+@@908
+文本修改被拒绝时播放，例如在没有文本的情况下按退格键。
+@@909
+通过实体或虚拟键盘成功修改文本时播放。调用方法以编程方式修改文本也会播放此音效，但直接设置 [member text] 属性或调用 [method clear] 不会播放。
+@@910
+返回服务器接口的简称。该简称可用作 [code]--text-driver[/code] [url=$DOCS_URL/tutorials/editor/command_line_tutorial.html]命令行参数[/url]的值。为兼容旧用法，也支持完整名称，但如果名称含有空格，必须用引号括起来。
+@@911
+如果字体数据有效，则返回 [code]true[/code]。
+@@912
+返回服务器接口的简称。按惯例，该方法应返回遵循 [code]snake_case[/code] 命名格式的小写字符串。
+@@913
+用于显示纹理的控件，例如在图形界面中显示图标。可使用 [member stretch_mode] 属性控制纹理的摆放方式。纹理可在控件的包围矩形内缩放、平铺或居中显示。
+默认情况下，[TextureRect] 的最小尺寸等于为其分配的 [member texture] 的尺寸。若希望尺寸更小，请将 [member expand_mode] 设为 [constant EXPAND_IGNORE_SIZE]。
+@@914
+管理纹理 mipmap 的动态流送，以优化显存占用。
+@@915
+TextureStreaming 单例根据当前帧中可见的内容，动态加载和卸载纹理的 mipmap 层级。这样，使用大量大尺寸纹理的项目在保持可见纹理画质的同时，也能显著降低显存占用。
+纹理流送会分析着色器的反馈，以确定哪些纹理正在使用，以及它们以多高的分辨率显示。离摄像机较远或当前不可见的纹理会卸载较高分辨率的 mipmap 层级，而近处显示的纹理则会加载较高分辨率的层级。
+该系统提供显存预算功能，可自动管理纹理分辨率，使显存占用保持在指定上限内。超出预算时，会根据各纹理上次使用的时间和占用的屏幕面积来决定其优先级。
+[b]注意：[/b] 要使用此功能，必须在项目设置（[member ProjectSettings.rendering/textures/streaming/enabled]）中启用纹理流送，并在导入纹理时启用流送支持。
+@@916
+强制立即完成所有已排队的纹理流送操作，不等待正常的逐步过渡，也不受 I/O 限速约束。该操作会立即加载或卸载相关的 mipmap 层级，使所有受管理的纹理达到目标分辨率，然后发出 [signal flush_completed] 信号。可在加载画面期间或传送玩家时使用，确保所有纹理都已达到最佳分辨率，且看不到逐渐变清晰的过程。
+@@917
+返回流送纹理当前占用的显存字节数。该值是所有流送纹理当前已加载的 mipmap 层级所占用的显存总量。
+@@918
+在运行时覆盖流送纹理可以加载的最高 LOD（mipmap 层级）。较小的值允许使用较高分辨率的纹理。有效值为 [code]0[/code]（完整分辨率）至 [code]13[/code]（最低分辨率）。设置范围之外的值会清除覆盖，恢复使用 [member ProjectSettings.rendering/textures/streaming/max_lod] 的默认值。没有有效覆盖时，此属性返回 [code]-1[/code]。
+@@919
+在运行时覆盖流送纹理的显存预算，单位为 MB。超出预算时，系统会降低纹理分辨率以保持在上限以内。设为 [code]UINT32_MAX[/code]（[code]4294967295[/code]，32 位无符号整数的最大值）将禁用覆盖并使用 [member ProjectSettings.rendering/textures/streaming/memory_budget_mb] 的默认值。
+@@920
+覆盖纹理加载时的初始最低 LOD（mipmap 层级）。值越大，初始分辨率越低。有效值为 [code]0[/code]（完整分辨率）至 [code]13[/code]（最低分辨率）。设置范围之外的值会清除覆盖，恢复使用 [member ProjectSettings.rendering/textures/streaming/min_lod] 的默认值。没有有效覆盖时，此属性返回 [code]-1[/code]。
+@@921
+调用 [method flush_texture_streaming] 后，所有受管理的纹理均达到目标分辨率、纹理流送刷新完成时发出。
+@@922
+移除由 [param name] 和 [param theme_type] 指定的音频属性（如果存在）。
+该属性不存在时操作失败。使用 [method has_sound] 检查该属性是否存在。
+@@923
+返回由 [param name] 和 [param theme_type] 指定的音频属性（如果存在）。
+该属性不存在时，返回引擎的后备音频值（见 [member ThemeDB.fallback_sound]）。使用 [method has_sound] 检查该属性是否存在。
+@@924
+返回以 [param theme_type] 定义的音频属性名称列表。使用 [method get_sound_type_list] 获取可用的主题类型名称。
+@@925
+返回所有音频属性对应的主题类型名称，不包含重复项。使用 [method get_type_list] 获取所有主题类型。
+@@926
+由 [param name] 和 [param theme_type] 指定的音频属性存在时返回 [code]true[/code]。
+该属性不存在时返回 [code]false[/code]。使用 [method set_sound] 定义该属性。
+@@927
+如果由 [param old_name] 和 [param theme_type] 指定的音频属性存在，将其重命名为 [param name]。
+原属性不存在或新名称已被同类属性使用时，操作失败。使用 [method has_sound] 检查属性是否存在，使用 [method clear_sound] 移除已有属性。
+@@928
+创建或更改由 [param name] 和 [param theme_type] 指定的音频属性值。使用 [method clear_sound] 移除该属性。
+@@929
+将 [param theme_type] 标记为 [param base_type] 的变体。
+对于类型为 [param base_type] 的 [Control]，[param theme_type] 会成为 [member Control.theme_type_variation] 的建议选项。
+变体可以嵌套，即 [param base_type] 也可以是另一个变体。如果变体链末端的 [param base_type] 与该 [Control] 的类型相匹配，整条变体链都会成为建议选项。
+@@930
+主题中的 [AudioStream] 项目类型。
+@@931
+所有 [Control] 节点和 [Theme] 资源的后备音频。在控件无法获取其他音频值时使用。
+@@932
+请改用多个 [TileMapLayer] 节点。要将 TileMap 转换为一组 TileMapLayer 节点，请选中该节点并打开底部的 TileMap 面板，点击工具栏上的工具箱图标，再选择“将 TileMap 的图层提取为独立的 TileMapLayer 节点”。
+@@933
+此 [TileMapLayer] 的属性发生变化时发出，包括分配给它的 [TileSet] 发生变化。
+[b]注意：[/b] 批量修改 [TileMapLayer] 时，此信号可能频繁发出。请避免在连接的函数中执行复杂运算，可考虑将处理推迟到帧末尾（即调用 [method Object.call_deferred]）。
+@@934
+返回给定标识符对应的备选图块级代理。返回的数组包含三个代理目标标识符：来源 ID、图集坐标 ID 和备选图块 ID。
+如果 TileSet 没有对应这些标识符的代理，则返回空 Array。
+@@935
+在移动物体身后绘制线条的节点。
+@@936
+[Trail3D] 节点在空间中绘制平面线条，并可选择启用公告板模式。
+[b]注意：[/b] 此节点用于视觉特效。对于实体线条、管道或管状物，请使用处于 [constant CSGPolygon3D.MODE_PATH] 模式的 [CSGPolygon3D] 节点。
+@@937
+清除拖尾。
+@@938
+返回拖尾的当前长度。
+@@939
+拖尾的颜色。
+[b]注意：[/b] 不支持分量值超过 [code]1.0[/code] 的过亮颜色。
+[b]注意：[/b] 要使此颜色在 [BaseMaterial3D] 上可见，[member BaseMaterial3D.vertex_color_use_as_albedo] [i]必须[/i]为 [code]true[/code]。对于 [ShaderMaterial]，必须在着色器的 [code]fragment()[/code] 函数中插入 [code]ALBEDO *= COLOR.rgb;[/code]。否则，[member color] 不会产生可见效果。
+@@940
+沿拖尾全长的颜色渐变。
+[b]注意：[/b] 不支持分量值超过 [code]1.0[/code] 的过亮颜色。
+[b]注意：[/b] 要使渐变在 [BaseMaterial3D] 上可见，[member BaseMaterial3D.vertex_color_use_as_albedo] [i]必须[/i]为 [code]true[/code]。对于 [ShaderMaterial]，必须在着色器的 [code]fragment()[/code] 函数中插入 [code]ALBEDO *= COLOR.rgb;[/code]。否则，[member color] 不会产生可见效果。
+@@941
+如果为 [code]true[/code]，拖尾会从头部生成新的点。
+[b]注意：[/b] 仅支持一条活动的拖尾。将此属性设为 [code]true[/code] 会清除已有的拖尾网格。
+@@942
+[member limit_mode] 为 [constant LIMIT_MODE_LIFETIME] 时，拖尾的存续时间。
+@@943
+选择按存续时间或长度限制拖尾。
+@@944
+[member material_mode] 为 [constant LineBase3D.MATERIAL_MODE_CUSTOM] 时，分配给拖尾网格的材质。
+[b]提示：[/b] 要保留公告板效果，请以下面的着色器为基础：
+[codeblock]
+shader_type spatial;
+render_mode blend_mix, depth_draw_never, unshaded, skip_vertex_transform, cull_disabled;
+
+void vertex() {
+	// Billboarding code for trails
+	// CUSTOM0 contains the tangent of the trail and the width.
+	if (dot(CUSTOM0.xyz, CUSTOM0.xyz) > 0.0) {
+		vec3 p = (inverse(MODELVIEW_MATRIX) * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+		p = VERTEX - p;
+		vec3 t = CUSTOM0.xyz;
+		vec3 binormal = normalize(cross(p, t));
+		vec3 normal = normalize(cross(t, binormal));
+		vec3 tangent = normalize(cross(binormal, normal));
+		VERTEX += CUSTOM0.w * binormal;
+		NORMAL = normal;
+		TANGENT = tangent;
+		BINORMAL = binormal;
+	}
+}
+
+void fragment() {
+	ALBEDO = COLOR.rgb;
+	ALPHA = COLOR.a;
+}
+[/codeblock]
+@@945
+拖尾的材质模式。
+@@946
+[member limit_mode] 为 [constant LIMIT_MODE_MAX_LENGTH] 时，拖尾的最大长度。
+@@947
+拖尾的对齐方式。可以选用 [constant LineBase3D.MESH_ALIGNMENT_LOCAL] 绘制三维线条，或选用 [constant LineBase3D.MESH_ALIGNMENT_BILLBOARD] 绘制作为公告板的线条。
+@@948
+新增一段拖尾所需的最短距离。
+@@949
+如果为 [code]true[/code]，将 UV 固定在其空间位置。
+@@950
+UV 沿拖尾长度方向的平铺方式。
+@@951
+沿拖尾长度方向的 UV 倍率。
+@@952
+拖尾的宽度。
+@@953
+沿拖尾长度方向的宽度分布。
+@@954
+按时间限制拖尾的长度。
+@@955
+按空间长度限制拖尾的长度。
+@@956
+表示 [enum LimitMode] 枚举中的值的数量。
+@@957
+此 [Tree] 通过键盘或手柄取得焦点时播放。通过鼠标或触摸取得焦点不会播放焦点音效。
+@@958
+指针悬停在项目上时播放。
+@@959
+如果 [param parallel] 为 [code]true[/code]，在调用此方法后追加的 [Tweener] 默认同时执行，而不是按顺序执行。
+[b]注意：[/b] 和 [method parallel] 一样，紧接在此方法调用之前追加的 Tweener 也属于并行步骤。
+[codeblocks]
+[gdscript]
+tween.tween_property(self, "position", Vector2(300, 0), 0.5)
+tween.set_parallel()
+tween.tween_property(self, "modulate", Color.GREEN, 0.5) # Runs together with the position tweener.
+[/gdscript]
+[csharp]
+tween.TweenProperty(this, "position", new Vector2(300, 0), 0.5f);
+tween.SetParallel();
+tween.TweenProperty(this, "modulate", Colors.Green, 0.5f); // Runs together with the position tweener.
+[/csharp]
+[/codeblocks]
+@@960
+设置此方法调用后追加的 [PropertyTweener] 和 [MethodTweener] 的默认过渡类型。
+在调用此方法之前，默认的过渡类型是 [constant TRANS_LINEAR]。
+[codeblocks]
+[gdscript]
+var tween = create_tween()
+tween.tween_property(self, "position", Vector2(300, 0), 0.5) # Uses TRANS_LINEAR.
+tween.set_trans(Tween.TRANS_SINE)
+tween.tween_property(self, "rotation_degrees", 45.0, 0.5) # Uses TRANS_SINE.
+[/gdscript]
+[csharp]
+Tween tween = CreateTween();
+tween.TweenProperty(this, "position", new Vector2(300, 0), 0.5f); // Uses TransitionType.Linear.
+tween.SetTrans(Tween.TransitionType.Sine);
+tween.TweenProperty(this, "rotation_degrees", 45.0f, 0.5f); // Uses TransitionType.Sine.
+[/csharp]
+[/codeblocks]
+@@961
+停止补间，并将 [Tween] 重置为初始状态。不会移除已追加的 [Tweener]。
+[b]注意：[/b] 此操作[i]不会[/i]将 [PropertyTweener] 的目标属性重置为 [Tween] 最初开始时的值。
+[codeblocks]
+[gdscript]
+var tween = create_tween()
+
+# Will move from 0 to 500 over 1 second.
+position.x = 0.0
+tween.tween_property(self, "position:x", 500, 1.0)
+
+# Will be at (about) 250 when the timer finishes.
+await get_tree().create_timer(0.5).timeout
+
+# Will now move from (about) 250 to 500 over 1 second,
+# thus at half the speed as before.
+tween.stop()
+tween.play()
+[/gdscript]
+[csharp]
+Tween tween = CreateTween();
+
+// Will move from 0 to 500 over 1 second.
+Position = Position with { X = 0.0f };
+tween.TweenProperty(this, "position:x", 500.0f, 1.0f);
+
+// Will be at (about) 250 when the timer finishes.
+await ToSignal(GetTree().CreateTimer(0.5f), Timer.SignalName.Timeout);
+
+// Will now move from (about) 250 to 500 over 1 second,
+// thus at half the speed as before.
+tween.Stop();
+tween.Play();
+[/csharp]
+[/codeblocks]
+[b]注意：[/b] 如果 Tween 已停止且未绑定到任何节点，则它会一直存在，直到被手动启动或变为无效。如果丢失了此类 Tween 的引用，可以用 [method SceneTree.get_processed_tweens] 找回。
+@@962
+创建并追加一个 [AwaitTweener]。此方法可用于等待信号发出，以制作异步动画或过场演出。
+在等待的信号发出或连接失效（例如由于目标对象被释放）之前，动画不会进入下一步。如果知道信号可能不会发出，请使用 [method AwaitTweener.set_timeout]。
+[b]注意：[/b] 等待的信号应在 [AwaitTweener] 处于活动状态的步骤中发出。
+[b]示例：[/b] 对象自行发射，在发生碰撞或经过 4 秒后爆炸。
+[codeblocks]
+[gdscript]
+var tween = create_tween()
+tween.tween_callback(launch)
+tween.tween_await(collided).set_timeout(4.0)
+tween.tween_callback(explode)
+[/gdscript]
+[csharp]
+Tween tween = CreateTween();
+tween.TweenCallback(Callable.From(Launch));
+tween.TweenAwait(new Signal(this, SignalName.Collided)).SetTimeout(4.0f);
+tween.TweenCallback(Callable.From(Explode));
+[/csharp]
+[/codeblocks]
+[b]示例：[/b] 角色走到指定位置，说完几句台词，等玩家关闭对话框后再走回去。
+[codeblocks]
+[gdscript]
+var tween = create_tween()
+tween.tween_callback(walk_to.bind(600.0))
+tween.tween_await(destination_reached)
+tween.tween_callback(say_dialogue.bind("Good day, sir!"))
+tween.tween_await(dialogue_closed)
+tween.tween_callback(walk_to.bind(0.0))
+[/gdscript]
+[csharp]
+Tween tween = CreateTween();
+tween.TweenCallback(Callable.From(() => WalkTo(600.0f)));
+tween.TweenAwait(new Signal(this, SignalName.DestinationReached));
+tween.TweenCallback(Callable.From(() => SayDialogue("Good day, sir!")));
+tween.TweenAwait(new Signal(this, SignalName.DialogueClosed));
+tween.TweenCallback(Callable.From(() => WalkTo(0.0f)));
+[/csharp]
+[/codeblocks]
+[b]注意：[/b] 如果等待的信号由同一个 [Tween] 调用的回调发出，务必确保信号在开始等待之[i]后[/i]发出。如果无法可靠地保证执行顺序，可以在同一步骤中等待和发出：
+[codeblocks]
+[gdscript]
+var tween = create_tween()
+tween.tween_await(signal)
+tween.parallel().tween_callback(method_that_emits_signal)
+[/gdscript]
+[csharp]
+Tween tween = CreateTween();
+tween.TweenAwait(new Signal(this, SignalName.Signal));
+tween.Parallel().TweenCallback(Callable.From(MethodThatEmitsSignal));
+[/csharp]
+[/codeblocks]
+@@963
+创建并追加一个 [SubtweenTweener]。此方法用于将 [param subtween] 嵌套在当前 [Tween] 中，从而创建更复杂且可组合的序列。
+[codeblocks]
+[gdscript]
+# Subtween will rotate the object.
+var subtween = create_tween()
+subtween.tween_property(self, "rotation_degrees", 45.0, 1.0)
+subtween.tween_property(self, "rotation_degrees", 0.0, 1.0)
+
+# Parent tween will execute the subtween as one of its steps.
+var tween = create_tween()
+tween.tween_property(self, "position:x", 500, 3.0)
+tween.tween_subtween(subtween)
+tween.tween_property(self, "position:x", 300, 2.0)
+[/gdscript]
+[csharp]
+// Subtween will rotate the object.
+Tween subtween = CreateTween();
+subtween.TweenProperty(this, "rotation_degrees", 45.0f, 1.0f);
+subtween.TweenProperty(this, "rotation_degrees", 0.0f, 1.0f);
+
+// Parent tween will execute the subtween as one of its steps.
+Tween tween = CreateTween();
+tween.TweenProperty(this, "position:x", 500.0f, 3.0f);
+tween.TweenSubtween(subtween);
+tween.TweenProperty(this, "position:x", 300.0f, 2.0f);
+[/csharp]
+[/codeblocks]
+[b]注意：[/b] 调用 [method pause]、[method stop] 和 [method set_loops] 可能使父 [Tween] 卡在子补间所在的步骤；详见这些方法各自的文档。
+[b]注意：[/b] 在 [param subtween] 上通过 [method set_pause_mode] 和 [method set_process_mode] 设置的暂停模式和处理模式，会被父 [Tween] 的设置覆盖。
+@@964
+获取版本号。每次提交新操作时，[UndoRedo] 的版本号都会自动递增。
+主要用于检查内容相对于已保存的版本是否发生变化。初始版本号为 [code]1[/code]。
+@@965
+在此向量和 [param b] 之间执行三次插值，将 [param pre_a] 和 [param post_b] 用作控制点，并返回位置 [param weight] 处的结果。[param weight] 的取值范围为 [code]0.0[/code] 到 [code]1.0[/code]，表示插值量。
+@@966
+在此向量和 [param b] 之间执行三次插值，将 [param pre_a] 和 [param post_b] 用作控制点，并返回位置 [param weight] 处的结果。[param weight] 的取值范围为 [code]0.0[/code] 到 [code]1.0[/code]，表示插值量。
+借助时间值，此方法能比 [method cubic_interpolate] 实现更平滑的插值。
+@@967
+返回此向量逐分量取倒数的结果。等同于 [code]Vector2(1.0 / v.x, 1.0 / v.y)[/code]。
+@@968
+返回视频播放纹理。
+播放视频时，该纹理会持续更新。如需获取静止画面，请调用 [method Texture2D.get_image]。
+@@969
+如果视频尚未在播放，则从头开始播放。
+[b]注意：[/b] 如果视频已暂停，此方法不会解除暂停。
+@@970
+返回视口纹理。
+[b]注意：[/b] 若要保存当前纹理（例如写入文件），过早获取纹理时可能得到全黑画面或上一帧，尤其是在 [method Node._ready] 等位置调用时。为确保获取正确的纹理，可以等待 [signal RenderingServer.frame_post_draw] 信号。
+[codeblocks]
+[gdscript]
+func _ready():
+	await RenderingServer.frame_post_draw
+	$Viewport.get_texture().get_image().save_png("user://Screenshot.png")
+[/gdscript]
+[csharp]
+public async override void _Ready()
+{
+	await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+	var viewport = GetNode<Viewport>("Viewport");
+	viewport.GetTexture().GetImage().SavePng("user://Screenshot.png");
+}
+[/csharp]
+[/codeblocks]
+[b]注意：[/b] [member use_hdr_2d] 为 [code]true[/code] 时，返回的纹理为采用线性编码的 HDR 图像。
+@@971
+若为 [code]true[/code]，该视口中渲染的对象可以参与鼠标拾取。
+[b]注意：[/b] 单次输入最多能拾取 64 个 [CanvasItem]，且候选对象的选取顺序不固定。可拾取的三维对象数量不受此限制。
+@@972
+若为 [code]true[/code]，鼠标拾取过程中只会向一个物理对象发送 input_event 信号。若只想拾取最上方的对象，还必须启用 [member physics_object_picking_sort]。
+若为 [code]false[/code]，鼠标拾取过程中会向所有拾取到的物理对象发送 input_event 信号。
+此设置仅影响 [CanvasItem] 的拾取。
+@@973
+若为 [code]true[/code]，对象接收鼠标拾取事件时，先按 [member CanvasItem.z_index] 排序，再按对象在场景树中的位置排序。若为 [code]false[/code]，处理顺序不固定。
+[b]注意：[/b] 由于可能带来较高的计算开销，此设置默认禁用。
+[b]注意：[/b] 排序发生在选出可拾取对象之后。如果单次输入可拾取的 [CanvasItem] 超过 64 个，则不能保证 [member CanvasItem.z_index] 最大的对象能收到拾取事件。
+@@974
+阴影图集的分辨率（用于全向光和聚光灯）。最终值会向上舍入至最接近的 2 的幂。
+[b]注意：[/b] 如果设为 [code]0[/code]，所有位置光源的阴影都不可见。不绘制阴影时，场景所需的绘制调用较少，能同时降低 CPU 和 GPU 的负载，从而明显改善低端设备的性能。
+@@975
+[ViewportTexture] 将 [Viewport] 的内容作为动态 [Texture2D] 提供，可用于组合 [Control]、[Node2D] 和 [Node3D] 节点的渲染结果。例如，可用此纹理在 [TextureRect] 中显示三维场景，或在 [Sprite3D] 中显示二维叠加内容。
+要在代码中获取 [ViewportTexture]，请在目标视口上调用 [method Viewport.get_texture] 方法。
+[b]注意：[/b] [ViewportTexture] 始终是其场景的局部资源（见 [member Resource.resource_local_to_scene]）。如果场景根节点尚未就绪，可能返回错误的数据（见 [signal Node.ready]）。
+[b]注意：[/b] 实例化包含高分辨率 [ViewportTexture] 的场景可能造成明显的卡顿。
+[b]注意：[/b] 使用 [Viewport] 时，如果 [member Viewport.use_hdr_2d] 设为 [code]true[/code]，返回的纹理将是采用线性编码的 HDR 图像。直接在屏幕上显示时，图像可能比平常更暗。要转换成非线性 sRGB 编码，请使用 [method Image.linear_to_srgb]。
+[b]注意：[/b] [Decal]、[Light3D] 和 [PointLight2D] 等某些节点不能直接使用 [ViewportTexture]。要将 [ViewportTexture] 的纹理数据用于这些节点，需要先对 [ViewportTexture] 调用 [method Texture2D.get_image]，并将结果传给 [method ImageTexture.create_from_image]，以创建一个 [ImageTexture]。此转换较慢，不应每帧执行。
+@@976
+用于沉浸模式渲染、手部跟踪和控制器跟踪的 visionOS XR 实现。
+@@977
+这是 visionOS 的 XR 实现，共有三个模块：
+- CompositorServices 模块，用于在沉浸模式下通过 Godot 进行渲染；
+- 手部跟踪模块，使用 Apple 的 ARKit；
+- 空间控制器模块，使用 Apple 的 ARKit 和 GCController。
+这些模块可以单独启用或禁用。渲染模块使用 CompositorServices 框架渲染沉浸式场景，支持完全沉浸和混合沉浸模式。要使用此模块，必须将 [member EditorExportPlatformVisionOS.application/app_role] 导出设置设为 [code]Immersive[/code]。可以通过 [member EditorExportPlatformVisionOS.application/immersion_style] 导出设置选择沉浸样式。必须使用 Metal 渲染驱动程序，目前仅支持移动端渲染器。可在任一节点的 [method Node._ready] 方法中按以下方式初始化此接口：
+[codeblock]
+func _ready() -> void:
+	var interface = XRServer.find_interface("visionOS")
+	if interface and interface.initialize():
+		var viewport : Viewport = get_viewport()
+		viewport.use_xr = true
+		viewport.vrs_mode = Viewport.VRS_XR
+		viewport.use_hdr_2d = true
+[/codeblock]
+请勿在 [method Node._process] 方法中初始化 XR 接口，否则会在帧渲染过程中的不确定时刻初始化，可能导致 visionOS API 使用有误。
+使用 [member ProjectSettings.xr/visionos/enable_hand_tracking] 项目设置启用手部跟踪模块。该模块会填充 [code]"/user/hand_tracker/left"[/code] 和 [code]"/user/hand_tracker/right"[/code] 两个 XRHandTracker。
+使用 [member ProjectSettings.xr/visionos/enable_controller_tracking] 项目设置启用空间控制器模块。该模块会填充 [code]"left_hand"[/code] 和 [code]"right_hand"[/code] 两个保留的 XRController 跟踪器。
+@@978
+沉浸式场景的沉浸样式。初始值取自 [member EditorExportPlatformVisionOS.application/immersion_style] 导出设置。
+@@979
+主屏幕指示条等系统叠加层的可见性。初始值取自 [member ProjectSettings.xr/visionos/persistent_system_overlays] 项目设置。见 [url=https://developer.apple.com/documentation/swiftui/view/persistentsystemoverlays(_:)]persistentSystemOverlays(_:)[/url]。
+@@980
+用户上肢的可见性。初始值取自 [member ProjectSettings.xr/visionos/upper_limb_visibility] 项目设置。见 [url=https://developer.apple.com/documentation/swiftui/scene/upperlimbvisibility(_:)]upperLimbVisibility(_:)[/url]。
+@@981
+渲染内容会替代透视显示的现实环境画面。
+@@982
+渲染内容会与透视显示的现实环境画面同时呈现。
+@@983
+渲染内容显示在一个视窗内，用户可通过数码表冠调整该视窗的沉浸程度。
+@@984
+由系统决定该元素是否可见。
+@@985
+该元素可见。
+@@986
+该元素隐藏。
+@@987
+如果指定的节点与端口之间存在连接，则返回 [code]true[/code]。
+@@988
+可重复使用的一组 [VisualShaderNode]，类似编程中的函数。
+@@989
+[VisualShaderGroup] 将一张由 [VisualShaderNode] 组成的图封装为可重复使用的组件。它定义自己的输入和输出端口；在 [VisualShader] 或另一个 [VisualShaderGroup] 中用作 [VisualShaderNodeGroup] 节点时，这些端口构成该组的接口。
+由于每个 [VisualShaderGroup] 都会生成实际的着色器函数，因此只能使用全局内置变量，不能使用与参数或 Varying 有关的节点。
+如果组内包含与使用场景的着色器上下文不兼容的节点（例如在空间着色器中使用粒子节点），该组会在不发出警告的情况下改用默认输出值。
+@@990
+将指定的 [param node] 添加到组中。
+@@991
+如果指定的节点和端口可以连接，则返回 [code]true[/code]。
+@@992
+连接指定的节点和端口，即使它们通常无法连接。
+@@993
+断开指定节点和端口之间的连接。
+@@994
+返回给定 [param id] 对应的输入端口名称。
+@@995
+返回给定 [param id] 对应的输入端口类型。
+@@996
+返回指定 [param id] 对应的着色器节点实例。
+@@997
+返回已连接节点的列表。
+@@998
+返回组内所有节点的列表。
+@@999
+返回给定 [param id] 对应的输出端口名称。
+@@1000
+返回给定 [param id] 对应的输出端口类型。
+@@1001
+返回可添加到着色器图中的下一个有效节点 ID。
+@@1002
+在给定的 [param id] 处插入具有指定 [param type] 和 [param name] 的输入端口。
+返回验证后的端口名称。如果同名端口已经存在，返回值可能与 [param name] 不同。输入和输出端口共用同一个命名空间，名称不得重复。
+@@1003
+在给定的 [param id] 处插入具有指定 [param type] 和 [param name] 的输出端口。
+返回验证后的端口名称。如果同名端口已经存在，返回值可能与 [param name] 不同。输入和输出端口共用同一个命名空间，名称不得重复。
+@@1004
+将索引 [param from] 处的输入端口移到索引 [param to]。组内从输入节点引出的连接会随之更新。
+@@1005
+将索引 [param from] 处的输出端口移到索引 [param to]。组内接入输出节点的连接会随之更新。
+@@1006
+移除给定 [param id] 对应的输入端口。
+@@1007
+从组中移除指定的节点。
+@@1008
+移除给定 [param id] 对应的输出端口。
+@@1009
+将指定的节点替换为新类型的节点。
+@@1010
+设置给定 [param id] 对应的输入端口名称。
+@@1011
+设置给定 [param id] 对应的输入端口类型。
+@@1012
+设置给定 [param id] 对应的输出端口名称。
+@@1013
+设置给定 [param id] 对应的输出端口类型。
+@@1014
+此组的显示名称。它在编辑器中显示为 [VisualShaderNodeGroup] 节点的标题。
+@@1015
+此组定义的输入端口数量。缩短数组会移除末尾的端口及与之相连的所有连接。
+@@1016
+索引 [code]index[/code] 处的输入端口名称。该名称用作生成的着色器函数的参数名称，因此会转换为有效的标识符，并确保在组内唯一。
+@@1017
+索引 [code]index[/code] 处输入端口的 [enum VisualShaderNode.PortType]。
+@@1018
+此组定义的输出端口数量。缩短数组会移除末尾的端口及与之相连的所有连接。
+@@1019
+索引 [code]index[/code] 处的输出端口名称。该名称用作生成的着色器函数的参数名称，因此会转换为有效的标识符，并确保在组内唯一。
+@@1020
+索引 [code]index[/code] 处输出端口的 [enum VisualShaderNode.PortType]。
+@@1021
+可视化着色器图由各种节点组成。图中的每个节点都是一个独立的资源，以矩形框显示，其中包含标题及若干相关属性。节点还可以通过连接端口连接其他节点，以控制着色器的执行流程。
+@@1022
+将 [VisualShaderGroup] 实例化的可视化着色器节点。
+@@1023
+在 [VisualShader] 或另一个 [VisualShaderGroup] 中表示一个 [VisualShaderGroup]。其输入和输出端口由分配给它的 [member group] 资源定义。
+如果组内包含与当前着色器上下文不兼容的节点，输出会改用默认值，并显示警告。
+@@1024
+由此节点实例化的 [VisualShaderGroup] 资源。
+@@1025
+在 [VisualShaderGroup] 的图内部表示该组的输入端口。
+@@1026
+此节点会在每个 [VisualShaderGroup] 内部自动创建。它没有输入端口，其输出端口对应父级 [VisualShaderGroup] 中定义的输入端口。
+@@1027
+在 [VisualShaderGroup] 的图内部表示该组的输出端口。
+@@1028
+此节点会在每个 [VisualShaderGroup] 内部自动创建。它没有输出端口，其输入端口对应父级 [VisualShaderGroup] 中定义的输出端口。
+@@1029
+此节点调用内部的 [code]emit_subparticle[/code] 方法，从配置好的子发射器中发射一个粒子，并允许自定义其发射方式。使用此着色器的粒子节点必须分配子发射器。
+@@1030
+此类构建由 [WebRTCPeerConnection] 组成的全互连网状网络（每个对等端对应一条连接），可用作 [member MultiplayerAPI.multiplayer_peer]。
+可通过 [method add_peer] 添加各条 [WebRTCPeerConnection]，或通过 [method remove_peer] 移除。添加对等端时，对等端必须处于 [constant WebRTCPeerConnection.STATE_NEW] 状态，以便创建所需的通道。此类不会生成协商提议或设置会话描述，只轮询各连接并通知连接成功或断开。
+通过 [method create_client] 或 [method create_server] 创建对等端时，[method MultiplayerPeer.is_server_relay_supported] 方法会返回 [code]true[/code]；如果 [MultiplayerAPI] 的实现支持，就可进行对等端交换与数据包中继。
+[b]注意：[/b] 导出到 Android 时，请在导出项目或使用远程部署前，在 Android 导出预设中启用 [code]INTERNET[/code] 权限。否则，Android 会阻止一切网络通信。
+@@1031
+以给定的 [param peer_id] 向网状网络添加一个新对等端。[WebRTCPeerConnection] 必须处于 [constant WebRTCPeerConnection.STATE_NEW] 状态。
+此操作会为可靠传输、不可靠传输和有序传输创建三个通道。创建不可靠和有序通道时，[param unreliable_lifetime] 的值会传给 [code]"maxPacketLifeTime"[/code] 选项（见 [method WebRTCPeerConnection.create_data_channel]）。
+@@1032
+返回一个使用给定 [param label] 新建的 [WebRTCDataChannel]（失败时返回 [code]null[/code]），可选用 [param options] 字典进行配置。只有连接处于 [constant STATE_NEW] 状态时，才能调用此方法。
+创建可用的数据通道有两种方式：只在一个对等端上调用 [method create_data_channel]，并在另一端监听 [signal data_channel_received]；或者在两个对等端调用 [method create_data_channel]，传入相同的值并将 [code]"negotiated"[/code] 选项设为 [code]true[/code]。
+有效的 [param options] 包括：
+[codeblock]
+{
+	"negotiated": true, # When set to true (default off), means the channel is negotiated out of band. "id" must be set too. "data_channel_received" will not be called.
+	"id": 1, # When "negotiated" is true this value must also be set to the same value on both peer.
+
+	# Only one of maxRetransmits and maxPacketLifeTime can be specified, not both. They make the channel unreliable (but also better at real time).
+	"maxRetransmits": 1, # Specify the maximum number of attempt the peer will make to retransmits packets if they are not acknowledged.
+	"maxPacketLifeTime": 100, # Specify the maximum amount of time before giving up retransmitions of unacknowledged packets (in milliseconds).
+	"ordered": true, # When in unreliable mode (i.e. either "maxRetransmits" or "maxPacketLifeTime" is set), "ordered" (true by default) specify if packet ordering is to be enforced.
+
+	"protocol": "my-custom-protocol", # A custom sub-protocol string for this channel.
+}
+[/codeblock]
+[b]注意：[/b] 必须保留对以这种方式创建的通道的引用，否则通道会关闭。
+@@1033
+WebSocket 服务端和客户端的基类，允许它们用作 [MultiplayerAPI] 的多人游戏对等端。
+[b]注意：[/b] 导出到 Android 时，请在导出项目或使用远程部署前，在 Android 导出预设中启用 [code]INTERNET[/code] 权限。否则，Android 会阻止一切网络通信。
+@@1034
+以 WebSocket 服务端身份接受对等端的连接，并执行 HTTP 握手。[param stream] 必须是通过 [method TCPServer.take_connection] 取得的有效 TCP 流，或通过 [method StreamPeerTLS.accept_stream] 接受的 TLS 流。
+[b]注意：[/b] 由于浏览器的限制，不支持在 Web 导出中使用此功能。
+@@1035
+WebSocket 握手期间要发送的额外 HTTP 请求头。
+[b]注意：[/b] 由于浏览器的限制，不支持在 Web 导出中使用此功能。
+@@1036
+如果为 [code]true[/code]，即使浏览器支持 WebXR Layers API，也不使用该 API。
+如果浏览器不支持 WebXR Layers 且未使用兼容性填补程序，Godot 会自动退回此模式。
+此设置不会影响已经初始化的接口。
+@@1037
+由 [method XRInterface.initialize] 在设置 WebXR 会话时成功启用的功能列表，以逗号分隔。
+列表可能包括通过 [member required_features] 和 [member optional_features] 请求的功能，仅在发出 [signal session_started] 后可用。
+[b]注意：[/b] 并非所有 Web 浏览器都支持获取此列表。不支持时，返回空字符串。
+@@1038
+[method XRInterface.initialize] 在设置 WebXR 会话时使用的可选功能列表，以逗号分隔。
+如果用户的浏览器或设备不支持所列的某项功能，初始化会继续，但无法使用该功能。
+此设置不会影响已经初始化的接口。
+有关可用取值，请参阅 MDN 文档中的 [url=https://developer.mozilla.org/en-US/docs/Web/API/XRSystem/requestSession#session_features]WebXR 会话功能[/url]。
+@@1039
+[method XRInterface.initialize] 在设置 WebXR 会话时使用的参考空间类型列表，以逗号分隔。
+按顺序请求各参考空间类型，并使用用户设备或浏览器支持的第一个类型。[member reference_space_type] 属性保存最终选中的类型。
+此设置不会影响已经初始化的接口。
+可用取值来自 [url=https://developer.mozilla.org/en-US/docs/Web/API/XRReferenceSpaceType]WebXR 的 XRReferenceSpaceType[/url]。若要使用某种参考空间类型，必须将其列入 [member required_features] 或 [member optional_features]。
+@@1040
+[method XRInterface.initialize] 在设置 WebXR 会话时使用的必需功能列表，以逗号分隔。
+如果用户的浏览器或设备不支持所列的任意一项功能，初始化会失败，并发出 [signal session_failed]。
+此设置不会影响已经初始化的接口。
+有关可用取值，请参阅 MDN 文档中的 [url=https://developer.mozilla.org/en-US/docs/Web/API/XRSystem/requestSession#session_features]WebXR 会话功能[/url]。
+@@1041
+如果树中第一个匹配的 [Theme] 中包含指定 [param name] 和 [param theme_type] 的颜色项，则从该 [Theme] 返回一个 [Color]。
+详见 [method Control.get_theme_color]。
+@@1042
+如果树中第一个匹配的 [Theme] 中包含指定 [param name] 和 [param theme_type] 的常量项，则从该 [Theme] 返回一个常量。
+详见 [method Control.get_theme_color]。
+@@1043
+如果树中第一个匹配的 [Theme] 中包含指定 [param name] 和 [param theme_type] 的音频项，则从该 [Theme] 返回一项音频。
+详见 [method Control.get_theme_color]。
+@@1044
+如果树中存在匹配的 [Theme]，且其中包含指定 [param name] 和 [param theme_type] 的字体项，则返回 [code]true[/code]。
+详见 [method Control.get_theme_font]。
+@@1045
+如果树中存在匹配的 [Theme]，且其中包含指定 [param name] 和 [param theme_type] 的字号项，则返回 [code]true[/code]。
+详见 [method Control.get_theme_font_size]。
+@@1046
+如果树中存在匹配的 [Theme]，且其中包含指定 [param name] 和 [param theme_type] 的图标项，则返回 [code]true[/code]。
+详见 [method Control.get_theme_icon]。
+@@1047
+如果树中存在匹配的 [Theme]，且其中包含指定 [param name] 和 [param theme_type] 的音频项，则返回 [code]true[/code]。
+详见 [method Control.get_theme_sound]。
+@@1048
+如果树中存在匹配的 [Theme]，且其中包含指定 [param name] 和 [param theme_type] 的样式盒项目，则返回 [code]true[/code]。
+详见 [method Control.get_theme_stylebox]。
+@@1049
+设置一个不应被 [url=https://en.wikipedia.org/wiki/Input_method]输入法编辑器[/url]弹窗遮挡的矩形区域。
+[b]注意：[/b] 此方法仅在 Windows 上实现。
+@@1050
+如果为 [code]true[/code]，用户可按 [member ProjectSettings.input/ui_toggle_fullscreen] 中定义的快捷键（默认为 [kbd]Alt + Enter[/kbd]）切换全屏模式。主窗口是否启用此功能取决于 [member ProjectSettings.display/window/size/enable_toggle_fullscreen_shortcut] 项目设置。
+@@1051
+如果为 [code]true[/code]，则禁用 [Window] 的最大化按钮。
+[b]注意：[/b] 如果同时禁用最小化和最大化按钮，这两个按钮会彻底隐藏，只显示关闭按钮。
+[b]注意：[/b] 此属性已在 Linux（X11）、macOS 和 Windows 上实现。
+@@1052
+如果为 [code]true[/code]，则禁用 [Window] 的最小化按钮。
+[b]注意：[/b] 如果同时禁用最小化和最大化按钮，这两个按钮会彻底隐藏，只显示关闭按钮。
+[b]注意：[/b] 此属性已在 Linux（X11）、macOS 和 Windows 上实现。
+@@1053
+设置窗口中接收鼠标事件的多边形区域。区域之外的鼠标事件会穿透窗口。
+传入空数组会禁用穿透（所有鼠标事件都会被窗口拦截，这是默认行为）。
+[codeblocks]
+[gdscript]
+# Set region, using Path2D node.
+$Window.mouse_passthrough_polygon = $Path2D.curve.get_baked_points()
+
+# Set region, using Polygon2D node.
+$Window.mouse_passthrough_polygon = $Polygon2D.polygon
+
+# Reset region to default.
+$Window.mouse_passthrough_polygon = []
+[/gdscript]
+[csharp]
+// Set region, using Path2D node.
+GetNode<Window>("Window").MousePassthroughPolygon = GetNode<Path2D>("Path2D").Curve.GetBakedPoints();
+
+// Set region, using Polygon2D node.
+GetNode<Window>("Window").MousePassthroughPolygon = GetNode<Polygon2D>("Polygon2D").Polygon;
+
+// Reset region to default.
+GetNode<Window>("Window").MousePassthroughPolygon = [];
+[/csharp]
+[/codeblocks]
+[b]注意：[/b] 如果 [member mouse_passthrough] 设为 [code]true[/code]，则忽略此属性。
+[b]注意：[/b] 在 Windows 上，窗口位于区域之外的部分不会绘制；在 Linux（X11）和 macOS 上则仍会绘制。
+[b]注意：[/b] 此属性已在 Linux（X11/Wayland）、macOS 和 Windows 上实现。
+@@1054
+窗口的标题。如果 [Window] 是原生窗口，在 [Theme] 中设置的标题样式不会生效。如果标题为空，某些对话框可能会使用默认标题。
+@@1055
+将文件从操作系统的文件管理器拖放到游戏窗口时发出。参数为文件路径列表。
+[codeblock]
+func _ready():
+	get_window().files_dropped.connect(on_files_dropped)
+
+func on_files_dropped(files):
+	print(files)
+[/codeblock]
+[b]注意：[/b] 此信号仅对原生窗口有效，即主窗口，以及主视口禁用 [member Viewport.gui_embed_subwindows] 时从 [Window] 派生的节点。
+[b]注意：[/b] 在 Web 平台上，拖放的文件会放到临时目录中，并在发出信号后自动删除。请立即处理，或将文件移到其他可持久保存的位置（例如 [code]user://[/code]）。
+@@1056
+所有鼠标事件均传递到同一应用程序中位于其下方的窗口。
+[b]注意：[/b] 此标志在嵌入式窗口中不起作用。
+[b]注意：[/b] 此标志已在 Linux（X11/Wayland）、macOS 和 Windows 上实现。
+@@1057
+根据 XR 跟踪数据自动定位的相机节点。
+[b]注意：[/b] 由于头戴设备的特性，即使游戏已暂停，相机位置也必须逐帧更新。必须将 [member Node.process_mode] 设为 [constant Node.PROCESS_MODE_ALWAYS]。
+@@1058
+此相机所绑定的相机跟踪器名称。只有在运行时才能知道有哪些跟踪器可用。
+默认跟踪器对应主玩家头戴显示器的位置。有关其他跟踪器的信息，请参阅 [XRInterface] 的文档。多人系统中可能会跟踪额外的头戴设备，混合现实场景中也可能有实体相机的跟踪器。
+@@1059
+获取跟踪器 [param tracker_name] 各个视图的偏移变换数组。[param tracker_name] 必须指向用作相机的 [XRPositionalTracker]。如果此接口不负责该跟踪器，则返回空数组。
+@@1060
+获取跟踪器 [param tracker_name] 各个视图的投影矩阵数组。[param tracker_name] 必须指向用作相机的 [XRPositionalTracker]。如果此接口不负责该跟踪器，则返回空数组。
+@@1061
+请使用 get_camera_projections。
+@@1062
+请使用 get_camera_offsets。
+@@1063
+该纹理包含用于 Apple 平台注视点渲染的 Metal [code]rasterizationRateMap[/code]。它不是真正的纹理，而是 [code]MTLRasterizationRateMap[/code] 对象的不透明包装。
+@@1064
+请实现 _get_camera_projections。
+@@1065
+请实现 _get_camera_offsets。
+@@1066
+获取跟踪器 [param tracker_name] 各个视图的偏移变换数组。[param tracker_name] 必须指向用作相机的 [XRPositionalTracker]。
+此方法会先检查主接口，再检查各个活动接口。如果没有接口管理该跟踪器，则返回空数组。
+@@1067
+获取跟踪器 [param tracker_name] 各个视图的投影矩阵数组。[param tracker_name] 必须指向用作相机的 [XRPositionalTracker]。
+此方法会先检查主接口，再检查各个活动接口。如果没有接口管理该跟踪器，则返回空数组。
+@@1068
+该跟踪器用于跟踪 XR 相机的位置，例如头戴显示器、外接相机，或手机 AR 使用的手机相机。
+@@1069
+请使用 TRACKER_CAMERA。

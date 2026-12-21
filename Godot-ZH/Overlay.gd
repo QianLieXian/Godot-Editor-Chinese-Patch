@@ -1,0 +1,85 @@
+# Godot 4.8 editor localization overlay: use public TranslationDomain APIs.
+# This script only runs as a SceneTree for explicitly launched editor/manager sessions.
+extends SceneTree
+
+const LOCALE := "zh_Hans"
+const GROUPS := {
+	"editor": "godot.editor",
+	"extractable": "godot.editor",
+	"properties": "godot.properties",
+	"doc": "godot.documentation",
+}
+
+func _initialize() -> void:
+	# EditorNode/ProjectManager have initialized the original language packs at this point.
+	var ci := "--zh-overlay-self-test" in OS.get_cmdline_user_args()
+	if not Engine.is_editor_hint():
+		_fail("This overlay must be launched in editor or project manager mode.", ci)
+		return
+	var file_path: String = get_script().resource_path.get_base_dir().path_join("data/overlay.json")
+	var file := FileAccess.open(file_path, FileAccess.READ)
+	if file == null:
+		_fail("Could not open the overlay data.", ci)
+		return
+	var parsed = JSON.parse_string(file.get_as_text())
+	if not parsed is Dictionary:
+		_fail("The overlay data is not a dictionary.", ci)
+		return
+	var updated := 0
+	var checked := 0
+	for group in GROUPS:
+		var domain := TranslationServer.get_or_add_domain(GROUPS[group])
+		if domain == null or not parsed.get(group) is Dictionary:
+			_fail("Missing translation domain: " + group, ci)
+			return
+		var records: Dictionary = parsed[group]
+		var translations := domain.find_translations(LOCALE, true)
+		if translations.is_empty():
+			# Start.ps1 uses -l zh_Hans and a private settings preset.
+			# Keep built-in entries untouched rather than quietly applying a partial language.
+			_fail("No official zh_Hans translations loaded for " + group, ci)
+			return
+		for raw: String in records:
+			var fields := raw.split("\t", true, 1)
+			var context := StringName(fields[0]) if fields.size() == 2 else &""
+			var source := StringName(fields[-1])
+			var dest := StringName(records[raw])
+			var patched_existing := false
+			for translation: Translation in translations:
+				if not translation.get_message(source, context).is_empty():
+					translation.add_message(source, dest, context)
+					patched_existing = true
+			if not patched_existing:
+				translations[0].add_message(source, dest, context)
+			if domain.translate(source, context) != dest:
+				_fail("Readback mismatch: " + group + " / " + str(source).left(80), ci)
+				return
+			updated += 1
+			checked += 1
+	get_root().propagate_notification(Node.NOTIFICATION_TRANSLATION_CHANGED)
+	if ci:
+		var configuration := EditorInterface.get_editor_settings()
+		var inspector_style = configuration.get_setting("interface/inspector/default_property_name_style")
+		if int(inspector_style) != 2:
+			_fail("Inspector property names are not localized.", true)
+			return
+		var prop := TranslationServer.get_or_add_domain(&"godot.properties")
+		var snapshots: Dictionary = {
+			"Transform": "变换", "Position": "位置", "Rotation": "旋转", "Scale": "缩放",
+			"Skew": "偏斜", "Visibility": "可见性", "Ordering": "排序", "Texture": "纹理",
+			"Material": "材质", "Z Index": "Z 索引", "Z as Relative": "Z 为相对量",
+			"Y Sort Enabled": "启用 Y 排序", "Node": "节点", "Process": "处理", "Script": "脚本",
+		}
+		for source in snapshots:
+			if str(prop.translate(source)) != snapshots[source]:
+				_fail("Official inspector term mismatch: " + str(source) + " => " + str(prop.translate(source)), true)
+				return
+			checked += 1
+		var mode := "project-manager" if get_root().get_child_count() > 0 and get_root().get_child(0).get_class() == "ProjectManager" else "editor"
+		print("ZH_OVERLAY_OK ", mode, " updated=",updated," verified=",checked," locale=",TranslationServer.get_locale()," inspector=",inspector_style)
+		quit(0)
+
+func _fail(message: String, exit_on_failure: bool) -> void:
+	push_error("Godot-ZH: " + message)
+	if exit_on_failure:
+		quit(2)

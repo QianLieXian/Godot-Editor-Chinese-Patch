@@ -1,6 +1,8 @@
 # Localize only editor display labels. Never replace property hints, values, or callbacks.
 extends RefCounted
 
+const ClassHeaderZh = preload("ClassHeaderZh.gd")
+
 const PROPERTY_DOMAIN := &"godot.properties"
 const EDITOR_DOMAIN := &"godot.editor"
 var _pending := {}
@@ -29,7 +31,7 @@ func _discover(branch: Node) -> void:
 
 func _queue(node: Node) -> void:
 	match node.get_class():
-		"EditorPropertyEnum", "EditorPropertyFlags", "EditorInspectorSection", "Tree":
+		"EditorPropertyEnum", "EditorPropertyFlags", "EditorInspectorSection", "EditorInspectorCategory", "Tree":
 			_pending[node.get_instance_id()] = true
 		_:
 			return
@@ -48,6 +50,8 @@ func _flush() -> void:
 		match node.get_class():
 			"Tree":
 				_hook_tree(node as Tree)
+			"EditorInspectorCategory":
+				ClassHeaderZh.install(node)
 			"EditorInspectorSection":
 				_localize_section(node)
 			"EditorPropertyEnum", "EditorPropertyFlags":
@@ -68,7 +72,22 @@ func _localize_property(row: EditorProperty) -> void:
 	var obj := row.get_edited_object()
 	if not is_instance_valid(obj):
 		return
+	if obj is CanvasItem and row.get_edited_property() == &"oversampling_with_scale" and row.get_label() == "按缩放比例进行过采样":
+		row.set_label("随缩放过采样")
 	var native_class := obj.get_class()
+	var is_multi := native_class == &"MultiNodeEdit"
+	if is_multi:
+		if EditorInterface.get_inspector().get_edited_object() != obj:
+			return
+		var selected := EditorInterface.get_selection().get_selected_nodes()
+		if selected.size() < 2:
+			return
+		native_class = selected[0].get_class()
+		for selected_node in selected:
+			while not native_class.is_empty() and selected_node.get_class() != native_class and not ClassDB.is_parent_class(selected_node.get_class(), native_class):
+				native_class = ClassDB.get_parent_class(native_class)
+		if native_class.is_empty():
+			return
 	if not _native_properties.has(native_class):
 		var known := {}
 		for d in ClassDB.class_get_property_list(native_class):
@@ -77,6 +96,16 @@ func _localize_property(row: EditorProperty) -> void:
 		_native_properties[native_class] = known
 	var property := String(row.get_edited_property())
 	var info: Dictionary = _native_properties[native_class].get(property, {})
+	if is_multi:
+		if info.is_empty():
+			return
+		var exact := false
+		for actual in obj.get_property_list():
+			if actual.name == property:
+				exact = actual.type == info.type and actual.hint == info.hint and actual.hint_string == info.hint_string
+				break
+		if not exact:
+			return
 	if info.is_empty() and native_class in ["ProjectSettings", "EditorSettings", "SectionedInspectorFilter"]:
 		var setting := _setting_key(row, native_class, property)
 		if not setting.is_empty():

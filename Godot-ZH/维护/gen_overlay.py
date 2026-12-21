@@ -16,11 +16,15 @@ official={d:loadpo(f'{d}-zh.po') for d in domains}
 missing=[e for k,e in source['doc'].items() if k not in official['doc']]
 blocks=re.split(r'(?m)^@@(\d+)[ \t]*\n',Path('doc_rows.txt').read_text())[1:]
 edits['doc']={(lambda e:f'{e.msgctxt}\t{e.msgid}' if e.msgctxt else e.msgid)(missing[int(n)-1]):v.strip() for n,v in zip(blocks[::2],blocks[1::2],strict=True)}
+translated_official={
+ d:{k:e for k,e in official[d].items() if k in source[d] and e.translated()}
+ for d in domains
+}
 cover={}
 remaining=[]
 errors=[]
 for d,t in source.items():
- final=set(official[d])
+ final=set(translated_official[d])
  revisions=0
  for s,tr in edits[d].items():
   context,msgid=s.split('\t',1) if '\t' in s else ('',s)
@@ -32,13 +36,13 @@ for d,t in source.items():
   revisions+=k in final and official[d][k].msgstr!=tr
   final.add(k)
  remain=set(t)-final
- cover[d]=dict(source=len(t),official=len(official[d]),patched=len(final),revised=revisions,new=len(final)-len(official[d]),remaining=len(remain))
+ cover[d]=dict(source=len(t),official=len(translated_official[d]),patched=len(final),revised=revisions,new=len(final)-len(translated_official[d]),remaining=len(remain))
  for k in t:
   if k in remain: remaining.append((d,k[0],k[1]," ".join(r[0] for r in t[k].occurrences)))
 if errors:
  for e in errors:print(e)
  raise SystemExit(1)
-cover['editor_domain_missing_real_before']=len(set(source['extractable'])-set(official['extractable'])-set(official['editor']))
+cover['editor_domain_missing_real_before']=len(set(source['extractable'])-set(translated_official['extractable'])-set(translated_official['editor']))
 output=Path('deliver/Godot-ZH/data')
 def save(path,data):path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 save(output/'overlay.json',edits)

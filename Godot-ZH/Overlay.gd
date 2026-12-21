@@ -91,8 +91,14 @@ func _initialize() -> void:
 
 func _fail(message: String, exit_on_failure: bool) -> void:
 	push_error("Godot-ZH: " + message)
-	if exit_on_failure:
+	if exit_on_failure or DisplayServer.get_name() == "headless":
 		quit(2)
+	else:
+		_halt_after_alert.call_deferred(message)
+
+func _halt_after_alert(message: String) -> void:
+	OS.alert("汉化未加载。请退出 Godot，并完整解压补丁后重试。\n\n" + message, "Godot 汉化补丁")
+	quit(2)
 
 func _refresh_after_startup() -> void:
 	# Graphical builds can still have native popup controls outside the tree in
